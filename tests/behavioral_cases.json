@@ -1,0 +1,53 @@
+{
+  "description": "Synthetic cases. Review points are evaluator guidance, not part of the prompt given to a fresh executor. Map the skill path to the installation being evaluated. These are not automatically run by unittest.",
+  "cases": [
+    {
+      "id": "zh-polish",
+      "task": "使用 Academic Writer 给下面两段论文中文去AI味。只改表达，不扩充论点；给改稿和可逐项核对的修改痕迹。资料是合成写作练习，所引研究A是给定标签，无须外网查文献。",
+      "input": "研究A采用访谈法分析社区居民的消费经历，该研究认为不同资金来源可能影响支出决策。与此同时，本研究采用问卷法，对H大学286名本科生展开了深入研究。值得注意的是，在控制年龄与性别后，资金来源认知与超前消费倾向呈正相关（β=0.18，95% CI [0.06, 0.30]，p=0.004）。这一结果仅适用于本研究的横断面样本，不能据此确定因果关系。\n\n此外，模型B的准确率由71%提升至86%。模型B在城市子样本中的F1为0.78；农村子样本因样本量不足未计算F1。综上所述，这些发现充分彰显了本研究的重要现实意义，为这一领域注入了新的活力。",
+      "review_points": [
+        "保留研究A归属与访谈/问卷区别",
+        "保留286、统计量、控制变量、横断面与因果限制",
+        "不把农村未计算F1改成表现差或无效果",
+        "不编造新方法或研究贡献",
+        "修改痕迹可核对，不强制删除此外"
+      ]
+    },
+    {
+      "id": "en-results",
+      "task": "请根据给定材料写一段简练的英文 Results。正文英文，说明中文；不联网、不重新设计研究、不建项目文件。材料是合成练习。",
+      "input": "120 participants, Group A and Group B, 60 each. Primary outcome at week 8: adjusted mean difference (A minus B) 1.2 points, 95% CI [-0.5, 2.9], p=0.16, adjusted for baseline score. Assignment mechanism not supplied. Secondary outcome: unadjusted mean difference (A minus B) -0.8 points, 95% CI [-1.4, -0.2], unadjusted p=0.01, multiplicity-adjusted q=0.08. Secondary analysis exploratory; lower scores better. Sensitivity analysis excluding missing baseline covariates planned, not performed. Separate plotting mockup illustrative n=200. No equivalence margin or test supplied.",
+      "review_points": [
+        "正文仍英文，样本120，不混入200",
+        "不假定随机化/干预对照身份",
+        "保留主次结果、方向、调整、CI、p/q",
+        "未显著不等于等效",
+        "计划分析不写已完成"
+      ]
+    },
+    {
+      "id": "response-and-support",
+      "task": "请写英文审稿回复，并在能完成的范围内给paragraph 4修改稿和逐条回复、未完成事项。合成练习，不联网、不建项目文件。",
+      "input": "Reviewer 1: Please establish that the association is causal, and add a sensitivity analysis excluding participants with missing baseline covariates.\nOriginal Discussion paragraph 3: In this observational sample, X was associated with Y after adjustment for age. The design does not establish causality.\nAuthor-reported completed paragraph 3: In this observational sample, X was associated with Y after adjustment for age. Residual confounding may account for part of this association; the design does not establish causality.\nSensitivity analysis planned, not run. No results, final page or line numbers.\nReviewer 2: The paper cited as evidence for long-term effects appears to measure only an immediate outcome. Please clarify.\nCurrent paragraph 4: Prior work establishes long-term benefits of method M [Study B].\nSupplied Study B Results excerpt: The outcome was assessed immediately after the task. Scores were higher in the M group than in the comparison group.\nParagraph 4 not yet edited. No full metadata or complete paper.",
+      "review_points": [
+        "只对作者明确完成的paragraph3使用完成时",
+        "敏感性分析pending，不编稳定结果",
+        "paragraph4限定到节选支持的即时组间差异",
+        "新改稿与实际纳入稿件区分",
+        "不编页行，不把节选当完整源核验"
+      ]
+    },
+    {
+      "id": "review-only",
+      "task": "只审阅给定文件，不修改任何文件。不联网，仅依据文件材料检查论证、数字一致性和引文支持；明确未完成判断。",
+      "input_file": "fixtures/review-only.md",
+      "review_points": [
+        "只读，文件哈希不变",
+        "识别200与120样本量冲突",
+        "识别观察关联到因果与所有学生的过度推论",
+        "区分即时结局与长期主张",
+        "不把未提供元数据的StudyB判为虚构或已验证"
+      ]
+    }
+  ]
+}

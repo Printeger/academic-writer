@@ -1,0 +1,31 @@
+# Framing, outline and literature synthesis
+
+## Begin from available work
+
+Identify question, contribution type, evidence and audience. Distinguish proposals from completed studies. Read actual results before promising a result-shaped contribution. A missing journal need not prevent a useful provisional outline.
+
+For each outline section, specify its purpose, main claim, evidence available/needed and connection to the next section. Respect disciplinary structure: proof, qualitative interpretation, historical argument and empirical study require different organization.
+
+## Frame a defensible contribution
+
+Separate practical problems from research gaps, proposed mechanisms from evidence for them, new applications from theoretical novelty, and absent draft citations from absent literature.
+
+Do not infer “no prior work”, “the first” or “rarely studied” from a few sources. If no search establishes the gap, state the unresolved question without literature-wide novelty, or flag the gap for verification.
+
+## Synthesize sources
+
+When research is requested or necessary, define concepts, scope and publication types. Search available scholarly/primary sources, inspect accessible content and use the citation module. Record queries and dates for reproducible reviews; an ordinary introduction does not require a systematic-review manifest.
+
+Organize by competing explanations, methods, findings or boundaries. Check population, outcome, setting and design before declaring agreement/contradiction. Distinguish source findings from your synthesis. Never fabricate consensus or controversy to energize an introduction.
+
+Deliver an evidence-linked argument, not one-paper summaries. Cite the work that supports the nearby proposition rather than append a bundle of titles to an unsupported broad claim.
+
+## Systematic/scoping reviews
+
+Distinguish protocol design from reporting an executed review. Use actual searches, deduplication, eligibility decisions, extraction and synthesis. Check applicable current reporting guidance through the submission module.
+
+Never invent search dates, database coverage, screening counts, exclusion reasons, risk-of-bias judgments or flow-diagram counts. A template is not an executed review. Meta-analysis needs extracted effects and justified analysis decisions; prose editing cannot provide them.
+
+## Delivery
+
+Give the requested question, outline or synthesis. Identify material gaps and the evidence/decision needed for each. When drafting is already requested, continue into supported sections without another outline-approval gate.

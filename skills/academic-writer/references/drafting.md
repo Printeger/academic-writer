@@ -1,0 +1,41 @@
+# Drafting and substantive revision
+
+## Evidence before sentences
+
+Read inputs needed for the section. Separate author summaries, directly inspected outputs, independently reproduced results, plans and synthetic illustrations. These provenance states are not interchangeable.
+
+If a result is missing, write supported material and identify the exact missing value or conclusion. Use a specific visible placeholder only when useful, such as `[AUTHOR QUERY: adjusted estimate and 95% CI]`. Never invent data, methods, instruments or participant characteristics. A file with unresolved placeholders is a draft.
+
+## Section functions
+
+| Section | Establish | Watch for |
+|---|---|---|
+| Title | Accurate topic/design/contribution | Unsupported causal or novelty claims |
+| Abstract | Question, actual approach, supported findings, bounded conclusion | Numbers/claims inconsistent with manuscript |
+| Introduction | Problem, relevant evidence, unresolved question, aim | Generic importance; gaps inferred from not searching |
+| Methods | What was actually done and necessary reproducibility details | Backfilled methods; plans written as past actions |
+| Results | Logical findings, estimates/uncertainty, relevant null/negative results | Speculation; selective omission; unclear denominators |
+| Discussion | Interpretation, comparison with evidence, scope and real limits | Repeated results; mechanisms asserted from speculation |
+| Conclusion | What is established and warranted implications | New claims, inflated impact, empty promises |
+
+Use functions flexibly. Do not force IMRaD on theory or humanities papers. In qualitative work, preserve quotation accuracy, attribution and the distinction between participant accounts and interpretation.
+
+## Statistical reporting
+
+Keep outcomes, analysis sets, sample sizes, time points, reference groups, effect scales and uncertainty together. Retain adjustments, multiplicity handling and exploratory/prespecified status. Do not re-label tests or improve p-values from rounded summaries.
+
+Check arithmetic when inputs allow and record meaningful corrections. Prose alone cannot independently verify analysis. Reanalysis requires data, code, design context and suitable task authorization.
+
+Non-significance is not proof of no effect; equivalence needs an appropriate basis. Distinguish effect magnitude and practical meaning from statistical significance.
+
+Draft consistently from supplied summaries and say externally what was not independently checked. Do not repeat a provenance disclaimer after every result.
+
+## Revise coherently
+
+Identify argument problems before moving paragraphs. Retain material contrary evidence and alternatives. Correct only when evidence resolves the issue; otherwise ask the specific missing fact. Inspect affected abstract, conclusion, captions and replies after changing central claims/results. Leave unrelated good text intact.
+
+## Calibrate style
+
+From relevant journal samples infer audience, density, terminology, first-person use, tense, citation integration and data reporting. A small sample gives provisional preferences. Current official author instructions control formal requirements. Neither style samples nor author preferences permit changes to scientific meaning.
+
+Deliver requested prose/files, consequential revisions and unresolved factual questions. Do not provide only a plan when available evidence supports writing the requested draft.
