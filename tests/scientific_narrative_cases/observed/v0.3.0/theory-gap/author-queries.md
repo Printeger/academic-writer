@@ -1,0 +1,9 @@
+# Author queries
+
+The subsection proves only the instantaneous geometric symmetry stated in the supplied synthetic notes. The requested complete-history velocity and universal stopping claims remain unestablished.
+
+1. **Dynamics and IMU:** What are the state equations, drag coefficient and reference frame, thrust-to-acceleration relation, and IMU measurement equation? Specify gravity treatment, sampling, and any measurement or process noise, including its distribution, before analyzing whether acceleration and drag expose velocity.
+2. **Initial information and controls:** Which initial conditions and model parameters are available to the policy? Is the recorded initial orientation supplied to it, and is zero initial velocity known in the zero-velocity pilot? Did the compared trajectories receive identical controls, and how were those controls generated? Supply the aligned observation and control histories.
+3. **Range geometry:** Which runs contain end walls, when are those walls visible, and what range limits apply? Confirm whether the end-wall-removed scene is axially uniform over all geometry sensed by the scanner, rather than relying on the absence of visual texture.
+4. **Intended formal claim:** What initial-state set, observation horizon, and admissible input or policy class should the velocity claim cover? Define stopping, the required deadline or clearance, actuator limits, and disturbances. Is the intended control claim failure in every case, absence of a universal success guarantee, or a quantified lower bound on failure? These require different arguments.
+5. **Reported outcomes:** Define “stopped before impact” and “issued a braking command,” and provide their timing and detection rules. Are the two sets of 20 scenarios matched in initial states and controls? Please report both endpoints in both conditions if a performance comparison is intended; the supplied counts use different endpoints and cannot estimate identifiability.

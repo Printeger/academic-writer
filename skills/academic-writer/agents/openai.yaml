@@ -1,4 +1,4 @@
 interface:
   display_name: "Academic Writer"
-  short_description: "中英文学术写作、自然表达、图表、引用核查与审稿返修的一体化助手"
-  default_prompt: "Use $academic-writer to turn the supplied research evidence into a clear, natural academic manuscript."
+  short_description: "从科学问题到论文成稿，兼顾中英文论证、自然表达、图表与审稿返修"
+  default_prompt: "Use $academic-writer to build a scientific argument from the supplied evidence and write a clear, natural academic manuscript."

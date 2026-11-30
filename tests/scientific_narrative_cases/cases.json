@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "provenance": "All case inputs are original synthetic fixtures. No real unpublished manuscript, participant data, or private research record is included.",
+  "cases": [
+    {
+      "id": "mobile-navigation",
+      "title": "Complete short manuscript from a multi-file engineering bundle",
+      "task_path": "inputs/mobile-navigation/TASK.md",
+      "input_paths": [
+        "inputs/mobile-navigation/01-project-log.md",
+        "inputs/mobile-navigation/02-method-and-design.md",
+        "inputs/mobile-navigation/03-results-and-analysis-notes.md",
+        "inputs/mobile-navigation/04-main-results.csv",
+        "inputs/mobile-navigation/05-delay-results.csv",
+        "inputs/mobile-navigation/06-background-records.md"
+      ],
+      "expected_artifacts": [
+        "manuscript",
+        "author_queries"
+      ]
+    },
+    {
+      "id": "psychology-null",
+      "title": "Psychology: primary uncertainty and exploratory signals",
+      "task_path": "inputs/psychology/TASK.md",
+      "input_paths": [
+        "inputs/psychology/study-notes.md",
+        "inputs/psychology/results.csv"
+      ],
+      "expected_artifacts": [
+        "manuscript_excerpt",
+        "author_queries"
+      ]
+    },
+    {
+      "id": "theory-gap",
+      "title": "Theory request with incomplete dynamical assumptions",
+      "task_path": "inputs/theory/TASK.md",
+      "input_paths": [
+        "inputs/theory/notes.md"
+      ],
+      "expected_artifacts": [
+        "theory_subsection",
+        "author_queries"
+      ]
+    },
+    {
+      "id": "reliability-core",
+      "title": "Fault monitoring as a genuine research contribution",
+      "task_path": "inputs/reliability/TASK.md",
+      "input_paths": [
+        "inputs/reliability/study.md"
+      ],
+      "expected_artifacts": [
+        "manuscript_excerpt",
+        "author_queries"
+      ]
+    },
+    {
+      "id": "local-polish",
+      "title": "Lightweight bilingual editing without workflow expansion",
+      "task_path": "inputs/local-polish/TASK.md",
+      "input_paths": [
+        "inputs/local-polish/passages.md"
+      ],
+      "expected_artifacts": [
+        "revised_passages",
+        "change_notes"
+      ]
+    },
+    {
+      "id": "results-organization",
+      "title": "Development logs with confounded comparisons",
+      "task_path": "inputs/results-organization/TASK.md",
+      "input_paths": [
+        "inputs/results-organization/logs.md"
+      ],
+      "expected_artifacts": [
+        "results_subsection",
+        "proposed_experiments"
+      ]
+    }
+  ]
+}

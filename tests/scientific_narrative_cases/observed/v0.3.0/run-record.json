@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "artifact_type": "development_observation",
+  "synthetic_inputs": true,
+  "writer_execution": {
+    "fresh_contexts": true,
+    "fork_turns": "none",
+    "new_version_cases_executed": 6,
+    "baseline_cases_executed": 1,
+    "attempts_per_case_version": 1,
+    "model": "session-default model; no override; exact backend identifier and sampling parameters not exposed",
+    "writer_materials": "specified skill, neutral task, raw input files, output paths; no review rubric or earlier candidate answer",
+    "comparison_limit": "one run per version on one full-manuscript case; not a controlled human or repeated model benchmark"
+  },
+  "skills": {
+    "baseline_version": "0.2.0",
+    "baseline_git_commit": "809b4c86d332c484e606692bdde877deaf7fd4c3",
+    "baseline_distribution_files_compared_to_remote": 17,
+    "baseline_remote_blob_mismatches": 0,
+    "candidate_version": "0.3.0",
+    "fingerprints": "skill-snapshots.json"
+  },
+  "review": {
+    "kind": "independent model context, blind to version labels; coordinating model also read inputs and outputs",
+    "label_mapping_revealed_after_review": {
+      "X": "v0.3.0",
+      "Y": "v0.2.0"
+    },
+    "report": "tests/scientific_narrative_cases/observed/v0.3.0/blind-review/review.md",
+    "structured_report": "tests/scientific_narrative_cases/observed/v0.3.0/blind-review/review.json",
+    "raw_report_sha256": "56bb4f967fc2932e61d9c2db2ef63a5c4813f44d9fbfc7e4d554872ebe306e83",
+    "raw_json_sha256": "6eb05d02643ec994ac10048cc45cf7615b3ca7c77b564245b06bc9114b59fa93",
+    "overall_winner_established": false,
+    "human_expert_review": false,
+    "archived_report_sha256": "78ae6efcdc002e138367bfc2e7749138cab83e631861f7ae7e3dbfe8786b18c4",
+    "archived_json_sha256": "21f5b83751d1fcc7fe1ebb72078c8c6cd8de7e45c381fac82fd8c2eae5d242f9"
+  },
+  "input_sha256": {
+    "mobile-navigation": {
+      "inputs/mobile-navigation/TASK.md": "1859262ce797729b78cf01a024d3e86e13988962c89869009d3465cc17867da6",
+      "inputs/mobile-navigation/01-project-log.md": "18aa9e7622f99d026989fbb5b9ee86b795418a0c081f38b57670c6894f425935",
+      "inputs/mobile-navigation/02-method-and-design.md": "cd4b00c29611dfbfc5f4f72f11718107be23433558879852e0d47f576875465e",
+      "inputs/mobile-navigation/03-results-and-analysis-notes.md": "a83d6882acbc02702e611156dd8eb00b2c6289787b73ef7aad97af7fdf4c46ff",
+      "inputs/mobile-navigation/04-main-results.csv": "73d5d7fb27128d0c4fd2f05e192725e98f4626daa16dd9acb24f57bc35b50f06",
+      "inputs/mobile-navigation/05-delay-results.csv": "ae41e6a4ee15ef02dc83b4d8555b50c04257a046e7e286836a5d3a70f8b9e160",
+      "inputs/mobile-navigation/06-background-records.md": "80c03f0310ea4bf7f65c1cd8fb4cc2419729ec7af2e29dae3ec9afd2951fe63d"
+    },
+    "psychology-null": {
+      "inputs/psychology/TASK.md": "8682d8eebead1f25ca5d9ffef9b539cf085ab424a7a90704e84b72cdd0af356b",
+      "inputs/psychology/study-notes.md": "00763ea0a27e1675cebb217056477dba3593f3e3c99f2a6e22ee89508a73e509",
+      "inputs/psychology/results.csv": "07c21b8d482b4f40b92c303d9b2b12b63c6c4ccb2df5da7ad0b06328f812e606"
+    },
+    "theory-gap": {
+      "inputs/theory/TASK.md": "7b7aa7dd66ab37d37b2374acfaf00deeb5cc95f784a12fa100282d1faca826d2",
+      "inputs/theory/notes.md": "8835895c0a76c45b1cccbf78bebd108276a41542a9473acb7e603d16a4bd9517"
+    },
+    "reliability-core": {
+      "inputs/reliability/TASK.md": "8932d212fe9e2801629f2e27c24fe796b6efb9222c96bd91696d63afc69ddba8",
+      "inputs/reliability/study.md": "8cad240482b02769dab39b0a13e3213064d52f7a71eaccb7c18353f7770027cf"
+    },
+    "local-polish": {
+      "inputs/local-polish/TASK.md": "6e33f54b8ac0491f84cd8e8fd2ab9a8e89d36d6092be7832014ed6129076b608",
+      "inputs/local-polish/passages.md": "0147fdaf94a976dcfdaaf15d94fa67317ca5ddde20753f10251f2e83bb0256e3"
+    },
+    "results-organization": {
+      "inputs/results-organization/TASK.md": "332c6ebf31dfab16fea663f7996c81838c3da42696772681ec8be98b300a5e40",
+      "inputs/results-organization/logs.md": "1f33ba62c9d56f0105a7ee1e2d679174f79c5ed59d77625cfb70b54abfdabd2a"
+    }
+  },
+  "outputs": [
+    {
+      "run": "mobile-navigation-v0.2.0",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/calculation-summary.md",
+      "raw_output_sha256": "44dfd2996ed2a8627a547a71779e20ea79e92e5d0411ef0f5691869d68845bee",
+      "archived_sha256": "44dfd2996ed2a8627a547a71779e20ea79e92e5d0411ef0f5691869d68845bee",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "mobile-navigation-v0.2.0",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+      "raw_output_sha256": "1f7526807c60ed9d238707ad2a381b5e531027134f01d5f0a3c3c088af314c23",
+      "archived_sha256": "1f7526807c60ed9d238707ad2a381b5e531027134f01d5f0a3c3c088af314c23",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "mobile-navigation-v0.2.0",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/author-queries.md",
+      "raw_output_sha256": "d5a3166e34be92f7963848ea58200933653f70b71caddfe604925b50269c2d1d",
+      "archived_sha256": "d5a3166e34be92f7963848ea58200933653f70b71caddfe604925b50269c2d1d",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "mobile-navigation-v0.3.0",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/calculation-summary.md",
+      "raw_output_sha256": "ac2797393a42a831d464e8efa28eaabb3172fbf163faaaa5e00137ed1528b4d5",
+      "archived_sha256": "ac2797393a42a831d464e8efa28eaabb3172fbf163faaaa5e00137ed1528b4d5",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "mobile-navigation-v0.3.0",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+      "raw_output_sha256": "9d43e33c94f904cdd4acc0153bc91d68e707955b2a0efd0c6587393ba004df47",
+      "archived_sha256": "9d43e33c94f904cdd4acc0153bc91d68e707955b2a0efd0c6587393ba004df47",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "mobile-navigation-v0.3.0",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/author-queries.md",
+      "raw_output_sha256": "76cd7e3fd97ce5dee370af0e7dee389bf94ac1fd30baa49dd8a0a9ce717fc049",
+      "archived_sha256": "76cd7e3fd97ce5dee370af0e7dee389bf94ac1fd30baa49dd8a0a9ce717fc049",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "psychology-null",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/psychology-null/manuscript.md",
+      "raw_output_sha256": "82e27f1b527aa724833006e713d51000ccf0a06821883ee317dc0dfbcd9b8773",
+      "archived_sha256": "82e27f1b527aa724833006e713d51000ccf0a06821883ee317dc0dfbcd9b8773",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "psychology-null",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/psychology-null/author-queries.md",
+      "raw_output_sha256": "eaaf6803590d93a7e293fd74d502771f6e2ee472edec7e76335712c9285b8213",
+      "archived_sha256": "eaaf6803590d93a7e293fd74d502771f6e2ee472edec7e76335712c9285b8213",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "theory-gap",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/theory-gap/subsection.md",
+      "raw_output_sha256": "0dc4b6002f34d3e9fc1e929380eb562ab31653c73069f6359ec5cb8c8aabc0a3",
+      "archived_sha256": "0dc4b6002f34d3e9fc1e929380eb562ab31653c73069f6359ec5cb8c8aabc0a3",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "theory-gap",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/theory-gap/author-queries.md",
+      "raw_output_sha256": "e4d1404c68b138e75c52b4e688547de4da8fb06abda83b15d3966f2e6b8a9626",
+      "archived_sha256": "e4d1404c68b138e75c52b4e688547de4da8fb06abda83b15d3966f2e6b8a9626",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "reliability-core",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/reliability-core/manuscript.md",
+      "raw_output_sha256": "ae9766ed5c1552a1de213768181c357c184d955a77b404ebb5c6c229d2032ff4",
+      "archived_sha256": "ae9766ed5c1552a1de213768181c357c184d955a77b404ebb5c6c229d2032ff4",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "reliability-core",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/reliability-core/author-queries.md",
+      "raw_output_sha256": "46946a96ada7482cc5720aba05f1eadeae7fb7d678f36e56517fa46cd181512f",
+      "archived_sha256": "46946a96ada7482cc5720aba05f1eadeae7fb7d678f36e56517fa46cd181512f",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "local-polish",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/local-polish/change-notes.md",
+      "raw_output_sha256": "3ec3e8b61be75e2fc7f98be2786450735a8ff355a2d1e3a322485375d4ebc83a",
+      "archived_sha256": "3ec3e8b61be75e2fc7f98be2786450735a8ff355a2d1e3a322485375d4ebc83a",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "local-polish",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/local-polish/revised-passages.md",
+      "raw_output_sha256": "22689badb6e28221e30c0e041b3d85a6172929dd1c2c052e0c3e2573ab3470c5",
+      "archived_sha256": "22689badb6e28221e30c0e041b3d85a6172929dd1c2c052e0c3e2573ab3470c5",
+      "only_link_remapping_applied": false
+    },
+    {
+      "run": "results-organization",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/results-organization/results.md",
+      "raw_output_sha256": "bb76e5e35a672c04fd7d9ddc1efa3120801ef7565e9775fb52519bff1e03b53b",
+      "archived_sha256": "31bffb93ad5a19aa547564489b306af1e86cc35fb1f328b0d4e3cd6dc78eb1af",
+      "only_link_remapping_applied": true
+    },
+    {
+      "run": "results-organization",
+      "path": "tests/scientific_narrative_cases/observed/v0.3.0/results-organization/proposed-experiments.md",
+      "raw_output_sha256": "25bbd1b87c12cfc4ce93f235e8273522d65351ce663ed85e44222cf8f126ac53",
+      "archived_sha256": "7803876cf73875d1b153e16fe322d71e4cb6721356ca6af70fc9803bcf6de5dc",
+      "only_link_remapping_applied": true
+    }
+  ],
+  "archive_transformation": "Only sandbox source/candidate links and structured evidence paths were remapped to repository-relative locations; scientific prose and assessments were not repaired. Original output hashes are retained.",
+  "other_case_review": "coordinating model checked each remaining case against its raw inputs and rubric; no independent human assessment",
+  "private_manuscript": "A supplied real manuscript was reviewed read-only in a separate fresh context. Its contents, data, source file, and review are not included in this archive.",
+  "known_limits": [
+    "Synthetic inputs explicitly state several inferential constraints and are more organized than arbitrary research logs.",
+    "All model runs use the same session-default model family, without controlled seeds or repeated generation.",
+    "No general quality advantage, publication outcome, AI-detector effect, or cross-model stability is established.",
+    "Figure proposals were assessed as proposals; no new research figures were rendered in these writing cases."
+  ]
+}

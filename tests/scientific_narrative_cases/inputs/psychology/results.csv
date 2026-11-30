@@ -1,0 +1,4 @@
+group,randomized_n,transfer_n,baseline_accuracy_mean_pct,baseline_accuracy_sd_pct,practice_accuracy_mean_pct,practice_accuracy_sd_pct,transfer_accuracy_mean_pct,transfer_accuracy_sd_pct,transfer_correct_rt_mean_ms,transfer_correct_rt_sd_ms,confidence_mean_1to7,confidence_sd_1to7
+immediate,36,34,70.2,9.1,86.3,7.4,78.1,9.8,641,73,4.9,0.9
+delayed,36,33,70.5,8.8,85.1,7.8,79.8,9.4,633,75,5.4,0.8
+none,36,35,69.9,9.4,82.0,8.5,77.3,10.1,648,79,4.8,1.0

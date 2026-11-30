@@ -6,6 +6,8 @@ Honor scope. A review-only request authorizes inspection and findings, not manus
 
 Evaluate whether the question, argument, design, evidence, interpretation and reporting fit together. Distinguish a problem demonstrated in the materials from a fact that was not supplied. Check actual sources when a finding depends on source accuracy; otherwise label the question precisely.
 
+For a complete manuscript, use [academic-genre-review](academic-genre-review.md). Inspect contribution status, method rationale, question-led experiment order, main-text placement and figure narrative, not only grammar and claim fidelity. Use [theory-and-mechanisms](theory-and-mechanisms.md) or [scientific-evaluation](scientific-evaluation.md) for the relevant substantive claims. Do not require a theorem, a fixed seed count, real-world experiments or an external SOTA comparison solely because of the target journal's name; tie the need to the actual claim and current official requirements.
+
 For each material issue give:
 
 **Location → observed problem → evidence/basis → consequence → smallest effective revision.**

@@ -2,6 +2,8 @@
 
 ## Evidence before sentences
 
+For a full paper, multi-section draft or major reconstruction, use the full-paper route in SKILL.md before writing. Start from a supported question and argument, not the source files' order. For a local section, reuse the established argument and inspect only relevant evidence.
+
 Read inputs needed for the section. Separate author summaries, directly inspected outputs, independently reproduced results, plans and synthetic illustrations. These provenance states are not interchangeable.
 
 If a result is missing, write supported material and identify the exact missing value or conclusion. Use a specific visible placeholder only when useful, such as `[AUTHOR QUERY: adjusted estimate and 95% CI]`. Never invent data, methods, instruments or participant characteristics. A file with unresolved placeholders is a draft.
@@ -20,6 +22,10 @@ If a result is missing, write supported material and identify the exact missing 
 
 Use functions flexibly. Do not force IMRaD on theory or humanities papers. In qualitative work, preserve quotation accuracy, attribution and the distinction between participant accounts and interpretation.
 
+Explain the methodological difficulty and design rationale before enumerating modules. Each essential design choice should connect to the question and its evidential test. Use [argument-architecture](argument-architecture.md); add [theory-and-mechanisms](theory-and-mechanisms.md) when formal or mechanistic claims require it.
+
+Organize Results by scientific questions: main comparison, relevant component analysis, transfer/robustness, and boundary evidence as appropriate. Use [scientific-evaluation](scientific-evaluation.md) to preserve analysis units and fair comparisons. Select meaningful evidence with [evidence-selection](evidence-selection.md); do not put every release, seed or diagnostic number into the abstract.
+
 ## Statistical reporting
 
 Keep outcomes, analysis sets, sample sizes, time points, reference groups, effect scales and uncertainty together. Retain adjustments, multiplicity handling and exploratory/prespecified status. Do not re-label tests or improve p-values from rounded summaries.
@@ -33,6 +39,8 @@ Draft consistently from supplied summaries and say externally what was not indep
 ## Revise coherently
 
 Identify argument problems before moving paragraphs. Retain material contrary evidence and alternatives. Correct only when evidence resolves the issue; otherwise ask the specific missing fact. Inspect affected abstract, conclusion, captions and replies after changing central claims/results. Leave unrelated good text intact.
+
+For substantial rewrites, translate internal experiment codes into verified conceptual names using [conceptual-abstraction](conceptual-abstraction.md). Keep selection history and material negative findings visible. Review the completed manuscript with [academic-genre-review](academic-genre-review.md), then refine local prose.
 
 ## Calibrate style
 

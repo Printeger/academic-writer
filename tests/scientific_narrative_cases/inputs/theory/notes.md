@@ -1,0 +1,9 @@
+# Synthetic theory notes
+
+The robot travels inside a straight corridor of unknown length. Walls appear identical along the axis in a ray-range renderer. For two initial axial speeds, many rendered scans look similar. The developer wants a theorem saying "the complete observation sequence can never identify axial velocity, so every controller must fail to stop."
+
+What is known: the observation API exposes range scans, an IMU acceleration vector, previous commanded thrust, and an episode clock. Initial orientation is recorded; initial velocity is not supplied to the policy. The simulator has linear aerodynamic drag. Corridor ends are removed in one test but present in another. The floor has no visual texture, although the API is a range sensor. A pilot run initialized zero velocity; another initialized nonzero velocity. It is unclear whether these trajectories share the same controls. We have not derived the dynamical equations or specified the process-noise distribution.
+
+We know that a translation of a fixed pose along an infinite uniform corridor preserves an ideal range scan. This is a statement about instantaneous geometric measurement symmetry. It does not alone prove that two distinct velocities produce identical complete observation histories under common controls and stated dynamics. Acceleration measurements, drag transients, known initial conditions, finite boundaries, and policy interventions may affect distinguishability. No formal proof, all-controller lower bound, or real-world experiment exists in the supplied material.
+
+Synthetic observations: with a visible end wall, one controller stopped before impact in 17 of 20 fixed scenarios; with the end wall removed it issued a braking command in 3 of 20 scenarios. These are command events for one controller, not an exhaustive control-theoretic impossibility result. No raw time series are supplied. Do not reinterpret the outcome as an estimate of identifiability.

@@ -1,0 +1,63 @@
+{
+  "baseline_version": "0.2.0",
+  "baseline_git_commit": "809b4c86d332c484e606692bdde877deaf7fd4c3",
+  "baseline": {
+    "payload_sha256": "e892efc7e01b9556acacea66eee8f9e6dd94674ea985d166dc7317ec3dcff1fa",
+    "files": {
+      "SKILL.md": "2b6195e2dc60ceef194c5d1287778a3bb65a9567afca99fb258f3aecebba119b",
+      "assets/paper-context.template.md": "9a8bdfd9cf35855a76f238d27dbe5bc8a1e09bc4f4b704cd2d5e7b549500a482",
+      "assets/review-response.template.md": "dda970fafd85cd527eafb72b8de5022204ce8646217c756ab542bed83295db46",
+      "references/chinese.md": "1b167c1bf7b32e7f3d5226f4f772678bd76154384a29ab2ccfc7113154005a8e",
+      "references/citations.md": "e5d74a9005c6d0ececa819a028c0404bb796433e18280424c5942addcba08358",
+      "references/drafting.md": "0c45478bb770e99416c860ff09b7ba7d7cc12493d3cf772ce3364bbe9c851268",
+      "references/english.md": "35800d6c89d19a164816550ebb6fc9930de4b718234e6beabdbdece5b23b565f",
+      "references/figures-tables.md": "7f9530b4e04cf35fb03733c6b1aaab8c17553fe8902c8a152c60a7d56a260383",
+      "references/maverick.md": "f4e1c0e3ae771d9edcca15a92edb30dd70987693958026f40edc9488fe06646d",
+      "references/natural-prose.md": "5a3be490c650bed793afef8f278aeecbda476b349f8dce7665829936e43f3f2a",
+      "references/planning.md": "7e6e51fb1326918b0e8c8554f5dcedae6a4b5916b387e3230fe93f9ed432734e",
+      "references/project-context.md": "6d365d121e4b5126a0b357e49ccdc1910fd6887c22bed7a010f6530c71c67ca3",
+      "references/review-rebuttal.md": "06390f06997b632d7017a8dfbc371b6c5227a0b6ad1a3107ee6843c100c62f57",
+      "references/submission.md": "587322bb8a486426a7f8335f37b6c5b5445456e80b5ad9bc16ef5344a8461586",
+      "references/translation.md": "21c32fe26f6f9dade5e652ba9e495a5391448cb9e08d2b3ec101c8a800f8908b",
+      "scripts/manuscript_check.py": "43a66f7a7fc129b17267c067949c8407fa070ebfa32f1d8510d9bf13193cc867"
+    }
+  },
+  "candidate_version": "0.3.0",
+  "candidate": {
+    "payload_sha256": "5dfdb57c88e1338dcbd1e1a90ed401fa4ec4263da94c0d3763ce4c7ce4bdb160",
+    "files": {
+      "SKILL.md": "f41aa06786966dcb943e3d92f6dc78d50dbef9643007b53f5a951d291ed57aad",
+      "assets/paper-context.template.md": "723882697774fa65326ecd0ea2f17c87e5de258195c539793f75f21545c0a913",
+      "assets/review-response.template.md": "dda970fafd85cd527eafb72b8de5022204ce8646217c756ab542bed83295db46",
+      "corpus/README.md": "9edc32d3f065dd9f50fc4faa572b687fbc924e9265f5dcb181678d03c8bc2439",
+      "corpus/manifest.json": "2c325b376e21474780c9b2f858b1ad0a18cc0f4a5b73ff56b3d695339b184323",
+      "profiles/biomedical.md": "6bc8b686b3281e42e3229e5ad709c33273937cb8087672cf5757df564517897e",
+      "profiles/empirical.md": "22ddc133e33ff4e43dbc055afe433a94b4d6eb8c312cc2281b02e311fa4c64c8",
+      "profiles/neuroscience.md": "98b9fb96ed482de1180422a0d058b0aad808e8b7b8a8bb9a13dc5c1ad1aa4b8d",
+      "profiles/robotics.md": "18b106d37332196db4b6e1dbda4fac81ea13d7e6d7c4f230c28f4e835f2b8b53",
+      "profiles/theoretical.md": "77b34c73eb29fbe1470bb8232f511722dcfa2a3c09117092d73a16d6807aadbd",
+      "references/academic-genre-review.md": "0a9fa7f45320756ea5e170238258a7dc7a94629753dcb1c074a712253ec37e4b",
+      "references/argument-architecture.md": "eaba4cf36f90e469c2d5dc068ff7749cb88d274b25a2a534d654956bd3e73fe0",
+      "references/chinese.md": "1b167c1bf7b32e7f3d5226f4f772678bd76154384a29ab2ccfc7113154005a8e",
+      "references/citations.md": "e5d74a9005c6d0ececa819a028c0404bb796433e18280424c5942addcba08358",
+      "references/conceptual-abstraction.md": "6b244b08e81a63e1a084c8041a1b53c06f48d074ad22a25eae710779c5ab928a",
+      "references/corpus-guide.md": "ff8633a0bf63d4e1d35290c8b6f4d7a6fc9a07e789e880f0d4b9971d8e4a7d86",
+      "references/drafting.md": "43a4b5ea2713f4a5384ec4e584004eedc0ff84654e3c02897d136cfd87fe6602",
+      "references/english.md": "35800d6c89d19a164816550ebb6fc9930de4b718234e6beabdbdece5b23b565f",
+      "references/evidence-selection.md": "3e8761fed8807fcc289ebf92865fc4becd1f1c22280e1039973ffa5b86f987d5",
+      "references/figure-narrative.md": "eeafa97977e0ab468e1bfeee9b4b254f65d66619e0a1b7a0bbbd077a18ef8e1b",
+      "references/figures-tables.md": "5079e1ab1f5d655d47f91f22e2cc813a0edbf9befbb8c80736510257210be4b1",
+      "references/maverick.md": "f4e1c0e3ae771d9edcca15a92edb30dd70987693958026f40edc9488fe06646d",
+      "references/natural-prose.md": "306e2d2e0f5947bf5802a9ed7639bd70e96018a248664d03f6ec541e32bd8dcf",
+      "references/planning.md": "74a76c722cbc359c2298318faba105f7d1db712a8e168566cb5f158b7130a55c",
+      "references/project-context.md": "3f7349b8a4ee7e0b4e20666e82c3cb2449fb507ae696aaaf1a3a4ff3dc2fbf58",
+      "references/review-rebuttal.md": "bb244ea80b1b95a4a523feeff331cfaf5ebadb7e7abcff981779cd270de17233",
+      "references/scientific-evaluation.md": "fa19a4b536f691a6dc25d7fb4965858753f9dedc8813f80fcd365fe519c2b918",
+      "references/scientific-framing.md": "4293549a08f6a401f91d242d56c83010ff7f7a1aa8f9f6170755087ee6c108fc",
+      "references/submission.md": "587322bb8a486426a7f8335f37b6c5b5445456e80b5ad9bc16ef5344a8461586",
+      "references/theory-and-mechanisms.md": "c9d6ef6bf27194c241fa27ab7c4a908a9011764ef4d4100ed586416e95b4fbd9",
+      "references/translation.md": "21c32fe26f6f9dade5e652ba9e495a5391448cb9e08d2b3ec101c8a800f8908b",
+      "scripts/manuscript_check.py": "43a66f7a7fc129b17267c067949c8407fa070ebfa32f1d8510d9bf13193cc867"
+    }
+  }
+}

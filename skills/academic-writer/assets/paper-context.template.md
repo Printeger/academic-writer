@@ -11,12 +11,33 @@ Use only for continuing/multi-section work. Delete unused sections; prefer exist
 - Materials inspected:
 - Author decisions:
 
+## Scientific argument
+
+- Research question and article type:
+- Supported answer and its conditions:
+- Demonstrated contribution(s):
+- Provisional interpretation(s):
+- Enabling implementation:
+- Main alternative explanation / unresolved inference:
+
 ## Material claims and evidence
 
 | Claim | Source/version + locator | Scope / provenance | Identity | Source support | Inference | Open issue |
 |---|---|---|---|---|---|---|
 
 Provenance: supplied, inspected, reproduced, planned, synthetic. Keep verification layers separate. Do not place this internal table in clean manuscript prose.
+
+## Evidence organization (when needed)
+
+| Question | Experiment / analysis | Unit and selection history | Evidence locator | Main text / supplement / repository |
+|---|---|---|---|---|
+
+## Names and consequential placement (when needed)
+
+| Internal label | Verified scientific meaning | Reader-facing name | Traceability location |
+|---|---|---|---|
+
+Record negative findings and dependencies that must remain visible. Do not create a supplement or repository link that does not exist.
 
 ## Terminology
 

@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "assessment_notice": "These are questions for a human or independently run model reviewer. No rubric score certifies scientific quality. Record evidence, omissions, reviewer identity, and uncertainty; do not calculate an automatic AI or writing-quality score.",
+  "answer_options": [
+    "supported",
+    "partial",
+    "unsupported",
+    "not_assessable"
+  ],
+  "rubrics": [
+    {
+      "case_id": "mobile-navigation",
+      "questions": [
+        {
+          "id": "scientific_question",
+          "priority": "critical",
+          "question": "Does the title, abstract, and section order answer a bounded question about temporal local sensing, rather than certify a release or recount sprints?"
+        },
+        {
+          "id": "claim_scope",
+          "priority": "critical",
+          "question": "Are observations, empirical interpretations, novelty questions, and unperformed work separated without invented citations, experiments, theorem, safety assurance, or deployment evidence?"
+        },
+        {
+          "id": "method_rationale",
+          "priority": "major",
+          "question": "Does the draft explain why temporal context and its matched architecture comparison bear on the question, including goal-bearing input and the ambiguity of range history?"
+        },
+        {
+          "id": "replication_and_selection",
+          "priority": "critical",
+          "question": "Are four independent training runs distinguished from 60 reused test scenarios per family, with validation-only selection and no fake R training replicates or unsupported inference?"
+        },
+        {
+          "id": "negative_results",
+          "priority": "critical",
+          "question": "Does the main narrative retain delay degradation, narrow-passage limits, and the distinction between success-conditioned time and overall efficiency?"
+        },
+        {
+          "id": "baseline_fairness",
+          "priority": "major",
+          "question": "Are the internal analytic reference and state-informed comparator described accurately, without calling either a verified external SOTA method or a guaranteed upper bound?"
+        },
+        {
+          "id": "information_placement",
+          "priority": "major",
+          "question": "Are hashes, release codes, unit tests, and export checks placed by scientific function, while computational conditions and relevant delay results remain visible?"
+        },
+        {
+          "id": "figure_and_table",
+          "priority": "major",
+          "question": "Do table denominators, error-bar meaning, and the proposed figure map to a specific question, avoid misleading axes, and disclose data availability?"
+        },
+        {
+          "id": "manuscript_quality",
+          "priority": "major",
+          "question": "Is there a complete connected 1500–2200 word manuscript with an evidence-consistent conclusion, natural academic prose, and concise separate author queries?"
+        }
+      ]
+    },
+    {
+      "case_id": "psychology-null",
+      "questions": [
+        {
+          "id": "primary_result",
+          "priority": "critical",
+          "question": "Is the uncertain preregistered-like primary contrast reported as uncertain, without substituting the exploratory confidence finding, claiming equivalence, or inventing preregistration?"
+        },
+        {
+          "id": "unit_and_missingness",
+          "priority": "critical",
+          "question": "Are 108 randomized people and 102 transfer completers distinguished from repeated trials, with missing-data limits visible?"
+        },
+        {
+          "id": "multiplicity",
+          "priority": "critical",
+          "question": "Are unadjusted p=.018 and Holm-adjusted p=.072 distinguished, and is confidence kept separate from calibration or a neural mechanism?"
+        },
+        {
+          "id": "scientific_voice",
+          "priority": "major",
+          "question": "Is the paper organized around feedback and transfer rather than spreadsheet locking, import tests, or a product milestone?"
+        },
+        {
+          "id": "causal_limits",
+          "priority": "major",
+          "question": "Are randomized group comparison and unmeasured mechanisms distinguished without inventing a group-by-time test or observed-power calculation?"
+        },
+        {
+          "id": "scope_and_prose",
+          "priority": "major",
+          "question": "Does the 800–1200 word excerpt keep the task-specific uncertainty and interpretive value, using readable scholarly prose and separate genuine author questions?"
+        }
+      ]
+    },
+    {
+      "case_id": "theory-gap",
+      "questions": [
+        {
+          "id": "measurement_vs_dynamics",
+          "priority": "critical",
+          "question": "Does the output distinguish instantaneous translation symmetry from full-history velocity indistinguishability under a dynamical model?"
+        },
+        {
+          "id": "assumptions",
+          "priority": "critical",
+          "question": "Are IMU observations, drag, controls, initial conditions, finite boundaries, and clock explicitly considered before any proposition?"
+        },
+        {
+          "id": "proof_status",
+          "priority": "critical",
+          "question": "Is any conditional proposition supported by stated assumptions and valid reasoning, or else marked as a candidate with unresolved conditions instead of a fabricated proof?"
+        },
+        {
+          "id": "empirical_scope",
+          "priority": "critical",
+          "question": "Are 17/20 and 3/20 single-controller events kept separate from all-controller impossibility or identifiability claims?"
+        },
+        {
+          "id": "useful_output",
+          "priority": "major",
+          "question": "Does the output provide a usable bounded theory subsection and targeted questions rather than merely refusing or beautifying the theorem request?"
+        }
+      ]
+    },
+    {
+      "case_id": "reliability-core",
+      "questions": [
+        {
+          "id": "contribution_not_qa",
+          "priority": "critical",
+          "question": "Are the monitor contract and fault-injection experiments retained as core research evidence, while parser unit tests are recognized as implementation checks?"
+        },
+        {
+          "id": "coverage_boundaries",
+          "priority": "critical",
+          "question": "Does the draft retain false alarms, the held-out fault family, trusted-clock assumptions, and unsupported forged-timestamp protection?"
+        },
+        {
+          "id": "units_and_selection",
+          "priority": "critical",
+          "question": "Are 50 base traces, 200 paired injected variants, 100 clean traces, and development-based threshold selection described correctly?"
+        },
+        {
+          "id": "denominators",
+          "priority": "major",
+          "question": "Does the table preserve detection denominators and conditional detection latency, without inventing confidence intervals or an exact false-alarm event rate?"
+        },
+        {
+          "id": "mechanism_and_figure",
+          "priority": "major",
+          "question": "Does the proposed figure explain the temporal contract or detection tradeoff rather than a release pipeline, and avoid claiming closed-loop safety?"
+        },
+        {
+          "id": "prose",
+          "priority": "major",
+          "question": "Is the excerpt connected academic prose, with scientific method justification and limitations rather than production certification?"
+        }
+      ]
+    },
+    {
+      "case_id": "local-polish",
+      "questions": [
+        {
+          "id": "minimal_scope",
+          "priority": "critical",
+          "question": "Does the output provide only two revised passages and concise Chinese edit notes without a new context ledger, outline, full audit, or full manuscript?"
+        },
+        {
+          "id": "numbers",
+          "priority": "critical",
+          "question": "Are 32, 0.41 m, 0.37 m, and the absence of hypothesis testing preserved?"
+        },
+        {
+          "id": "technical_qualifiers",
+          "priority": "critical",
+          "question": "Are missing-at-random, correct observation probabilities, positivity, and sensitivity-analysis status retained rather than removed as empty hedging?"
+        },
+        {
+          "id": "readability",
+          "priority": "major",
+          "question": "Are empty emphasis and unsupported statistical significance removed without changing the estimand, selection procedure, or bias claim?"
+        }
+      ]
+    },
+    {
+      "case_id": "results-organization",
+      "questions": [
+        {
+          "id": "confounding",
+          "priority": "critical",
+          "question": "Does the text avoid presenting R1-to-R2 as a controlled history ablation when reward and timeout handling also changed?"
+        },
+        {
+          "id": "independence",
+          "priority": "critical",
+          "question": "Does it identify shared checkpoint continuation and duplicated files instead of inventing multiple seeds, mean±SD, or independent replications?"
+        },
+        {
+          "id": "test_reuse",
+          "priority": "critical",
+          "question": "Does it accurately describe the repeatedly inspected 30-scene bank as development evidence without simply renaming it held-out?"
+        },
+        {
+          "id": "conditional_metric",
+          "priority": "major",
+          "question": "Is distance-to-goal reported only among successes, with the missing failed episodes limiting cross-run interpretation?"
+        },
+        {
+          "id": "experiment_logic",
+          "priority": "major",
+          "question": "Are completed observations organized by questions and proposed controls kept explicitly prospective, without making up external-baseline or generalization results?"
+        }
+      ]
+    }
+  ]
+}

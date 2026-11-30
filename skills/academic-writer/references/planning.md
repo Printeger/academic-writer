@@ -2,9 +2,13 @@
 
 ## Begin from available work
 
+For a whole manuscript or major rewrite, complete the full-paper route in SKILL.md first. Use [scientific-framing](scientific-framing.md) to distinguish a research question from a project objective and [argument-architecture](argument-architecture.md) to organize the answer. Do not derive section order from milestones or the sequence in which experiments were run.
+
 Identify question, contribution type, evidence and audience. Distinguish proposals from completed studies. Read actual results before promising a result-shaped contribution. A missing journal need not prevent a useful provisional outline.
 
 For each outline section, specify its purpose, main claim, evidence available/needed and connection to the next section. Respect disciplinary structure: proof, qualitative interpretation, historical argument and empirical study require different organization.
+
+Use [evidence-selection](evidence-selection.md) for extensive source material. Identify which evidence belongs in the main argument and which supports reproducibility elsewhere. A source inventory is not a paper outline.
 
 ## Frame a defensible contribution
 

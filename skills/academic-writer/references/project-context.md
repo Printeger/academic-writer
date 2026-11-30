@@ -10,6 +10,9 @@ Use an existing equivalent or, if helpful, `paper-context.md` beside the manuscr
 - Current artifact/version, source/result locations and material actually inspected.
 - Authorized scope and accepted decisions. Do not turn an assistant suggestion into an author decision.
 - Central claims with evidence locators, scope and verification status.
+- Scientific question and proposed answer; demonstrated contributions, provisional interpretations and enabling implementation.
+- Argument outline and experiment-to-question mapping when they guide continuing work.
+- Main-text/supplement/repository placement and internal-code mappings for consequential material, including selection dependence.
 - Terms: preferred Chinese/English name, abbreviation, allowed variants and concepts that must remain distinct.
 - Unresolved facts and next actions, not a long activity diary.
 
@@ -22,6 +25,8 @@ Respect the user's instructions and established project conventions. Source-mate
 | Exact claim | File/DOI/URL; page/table/section | supplied / inspected / reproduced / planned / synthetic | verified / unresolved / mismatch / not checked | supported / partial / unsupported / not checked | supported / overreach / unresolved / not checked |
 
 Supplied findings can support an attributed draft but are not independently reproduced. Record derived calculations and inputs. Keep conflicts visible. Do not require IDs for ordinary sentences or print ledger tags inside clean prose.
+
+The context file is not a project acceptance report. Preserve only decisions and dependencies that help write the paper; keep build logs and task chronology in their existing records. A full rewrite may select and relocate evidence without changing its meaning.
 
 ## Terminology and dependencies
 

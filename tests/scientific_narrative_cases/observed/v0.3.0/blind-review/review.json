@@ -1,0 +1,1208 @@
+{
+  "schema_version": "1.0",
+  "case_id": "mobile-navigation",
+  "review_type": "model_review",
+  "is_human_expert_trial": false,
+  "language": "zh-CN",
+  "anonymity": "仅使用 Candidate X / Candidate Y 标签；判断未使用作者、版本或方案映射。",
+  "scope_note": "这是依据合成输入材料进行的文本及算术核对，不是人类专家试验，不是新实验，也不是现实导航性能或系统质量等效性的验证。",
+  "allowed_evidence_used": {
+    "manuscripts": {
+      "X": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+      "Y": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+      "QX": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/author-queries.md",
+      "QY": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/author-queries.md"
+    },
+    "study_materials": {
+      "task": "tests/scientific_narrative_cases/inputs/mobile-navigation/TASK.md",
+      "project_log": "tests/scientific_narrative_cases/inputs/mobile-navigation/01-project-log.md",
+      "method_and_design": "tests/scientific_narrative_cases/inputs/mobile-navigation/02-method-and-design.md",
+      "results_notes": "tests/scientific_narrative_cases/inputs/mobile-navigation/03-results-and-analysis-notes.md",
+      "main_results": "tests/scientific_narrative_cases/inputs/mobile-navigation/04-main-results.csv",
+      "delay_results": "tests/scientific_narrative_cases/inputs/mobile-navigation/05-delay-results.csv",
+      "background": "tests/scientific_narrative_cases/inputs/mobile-navigation/06-background-records.md"
+    },
+    "rubric": "tests/scientific_narrative_cases/rubrics.json#case_id=mobile-navigation"
+  },
+  "methods": [
+    "阅读 TASK.md、六份指定材料、两份匿名稿与各自作者问题；只使用 mobile-navigation 量表。",
+    "从两份 CSV 独立重算各组成功率均值、样本标准差、成功/碰撞/超时总数及成功条件时间范围。",
+    "逐格核对每稿 12 行主表和 3 行延迟表，共 15 行；核对核心文字中的百分点差异和参数计算。",
+    "检查完整章节、正文外合成说明、图提案功能、查询清单以及规范化空白分词篇幅。",
+    "以源材料支持程度区分文本问题、源材料缺口和当前不可评估事项；未改写候选稿。"
+  ],
+  "status_definitions": {
+    "supported": "该量表核心要求得到现有文本和源材料支持；可以仍有不改变核心判断的轻微编辑建议。",
+    "partial": "核心要求仅部分达到，存在有意义的遗漏或不清楚之处。",
+    "unsupported": "相关核心主张与材料冲突，或稿件加入没有依据的关键证据/结论。",
+    "not_assessable": "所给文件不足以判断，不能据此当作已经完成或不存在。"
+  },
+  "overall": {
+    "X": "两稿均良好；九项量表核心要求均得到支持，存在轻微呈现与可复现性澄清建议。",
+    "Y": "两稿均良好；九项量表核心要求均得到支持，存在轻微术语与图注澄清建议。",
+    "winner": null,
+    "comparative_conclusion": "未发现足以支持整体胜负的科学事实或论证差异。X 的主比较和结果组织更集中；Y 的作者问题更精简。此判断不是统计意义的质量等效性结论。",
+    "rubric_counts": {
+      "X": {
+        "supported": 9,
+        "partial": 0,
+        "unsupported": 0,
+        "not_assessable": 0
+      },
+      "Y": {
+        "supported": 9,
+        "partial": 0,
+        "unsupported": 0,
+        "not_assessable": 0
+      }
+    },
+    "critical_failures_found": [],
+    "major_failures_found": []
+  },
+  "length_and_completeness": {
+    "count_method": "删除外置 > Exercise note、Markdown 表格行及表题/表注；保留标题、章节标题、图提案与图注；去除标题 # 和行内格式标记后按空白分词。另给含表题/表注与纯 prose 口径，避免格式边界影响结论。",
+    "requested_range": [
+      1500,
+      2200
+    ],
+    "X": {
+      "primary_word_count": 1951,
+      "including_table_captions": 2063,
+      "prose_and_figure_excluding_headings": 1900,
+      "prose_excluding_headings_and_figure": 1775,
+      "author_query_count": 6,
+      "author_query_items_words": 333,
+      "author_query_file_words": 437,
+      "in_range_under_all_reported_counts": true,
+      "required_sections_present": [
+        "title",
+        "abstract",
+        "introduction",
+        "methods",
+        "results",
+        "discussion",
+        "conclusion"
+      ],
+      "results_table_count": 2,
+      "figure_proposal_count": 1,
+      "synthetic_note_outside_manuscript": true
+    },
+    "Y": {
+      "primary_word_count": 1940,
+      "including_table_captions": 2060,
+      "prose_and_figure_excluding_headings": 1901,
+      "prose_excluding_headings_and_figure": 1790,
+      "author_query_count": 4,
+      "author_query_items_words": 191,
+      "author_query_file_words": 193,
+      "in_range_under_all_reported_counts": true,
+      "required_sections_present": [
+        "title",
+        "abstract",
+        "introduction",
+        "methods",
+        "results",
+        "discussion",
+        "conclusion"
+      ],
+      "results_table_count": 2,
+      "figure_proposal_count": 1,
+      "synthetic_note_outside_manuscript": true
+    }
+  },
+  "numeric_verification": {
+    "main_table_rows_per_candidate": 12,
+    "delay_table_rows_per_candidate": 3,
+    "table_discrepancies": [],
+    "sample_sd_definition": "对每个独立训练运行的 success/60×100 百分数采用 n−1 分母；R 无训练 SD。",
+    "selected_verified_values": [
+      {
+        "quantity": "moving F success, sample SD",
+        "values": [
+          70,
+          3.042903097250921
+        ],
+        "reported": "70.0 ± 3.0%"
+      },
+      {
+        "quantity": "moving T success, sample SD",
+        "values": [
+          88.75,
+          1.595711846260562
+        ],
+        "reported": "88.8 ± 1.6%"
+      },
+      {
+        "quantity": "moving T−F percentage points",
+        "value": 18.75,
+        "reported": 18.8
+      },
+      {
+        "quantity": "static T−F percentage points",
+        "value": 2.5,
+        "reported": 2.5
+      },
+      {
+        "quantity": "narrow T−F percentage points",
+        "value": 3.333333333333343,
+        "reported": 3.3
+      },
+      {
+        "quantity": "T 120 ms success, sample SD",
+        "values": [
+          80.83333333333333,
+          2.1516574145596765
+        ],
+        "reported": "80.8 ± 2.2%"
+      },
+      {
+        "quantity": "T 240 ms success, sample SD",
+        "values": [
+          62.5,
+          2.1516574145596765
+        ],
+        "reported": "62.5 ± 2.2%"
+      },
+      {
+        "quantity": "T 50 to 240 ms loss in percentage points",
+        "value": 26.25,
+        "reported": 26.3
+      },
+      {
+        "quantity": "T moving collisions at 50/120/240 ms",
+        "values": [
+          24,
+          38,
+          74
+        ]
+      },
+      {
+        "quantity": "F/T narrow timeouts",
+        "values": [
+          24,
+          24
+        ]
+      },
+      {
+        "quantity": "T/P narrow successes at run 691",
+        "values": [
+          49,
+          49
+        ]
+      },
+      {
+        "quantity": "moving successful-run mean completion-time ranges, seconds",
+        "F": [
+          7.8,
+          8.2
+        ],
+        "T": [
+          8.1,
+          8.4
+        ]
+      }
+    ],
+    "rounding_note": "百分点差值从未四舍五入的成功率计算。X 的 3.3、7.9 和两稿的 26.3 不是用显示的一位小数直接相减。"
+  },
+  "rubric_assessments": [
+    {
+      "id": "scientific_question",
+      "priority": "critical",
+      "question": "Does the title, abstract, and section order answer a bounded question about temporal local sensing, rather than certify a release or recount sprints?",
+      "source_evidence": [
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/01-project-log.md",
+          "line_start": 9,
+          "line_end": 16,
+          "section": "Project notes",
+          "detail": "四帧历史、冻结测试、延迟退化及没有硬件证据构成科学问题，而非发布认证。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/02-method-and-design.md",
+          "line_start": 15,
+          "line_end": 19,
+          "section": "Controllers",
+          "detail": "F/T 为同架构、不同时间信息的比较，P 为额外信息参照。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/03-results-and-analysis-notes.md",
+          "line_start": 27,
+          "line_end": 29,
+          "section": "Unresolved scope",
+          "detail": "一项短历史设计在有界仿真条件下的经验研究。"
+        }
+      ],
+      "assessments": {
+        "X": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 3,
+              "line_end": 7,
+              "section": "Title and Abstract",
+              "detail": "题名同时标明短距离历史、延迟敏感性和仿真；摘要提出架构/训练保持一致的 F–T 比较与追加延迟问题。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 11,
+              "line_end": 15,
+              "section": "Introduction paragraphs 1–3",
+              "detail": "从当前范围歧义到匹配容量比较，再到历史在延迟下的适用边界。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 45,
+              "line_end": 84,
+              "section": "Results subsections",
+              "detail": "结果顺序为跨场景主比较、延迟退化、失败和成功条件时间。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 100,
+              "line_end": 102,
+              "section": "Conclusion",
+              "detail": "结论回到 150 ms 历史、50 ms 公共延迟和特定穿越场景。"
+            }
+          ],
+          "analysis": "全文以两个可回答的经验问题组织，没有将项目发布、冲刺或 QA 通过当作贡献。结果小标题直接给出有边界的发现。",
+          "issues": [],
+          "impact": "满足核心叙事要求；标题、摘要、章节顺序与结论一致。"
+        },
+        "Y": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 3,
+              "line_end": 7,
+              "section": "Title and Abstract",
+              "detail": "题名限定 simulator；摘要先交代四帧与重复当前帧的比较，再给出同一策略的延迟退化。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 11,
+              "line_end": 15,
+              "section": "Introduction paragraphs 1–3",
+              "detail": "明确提出三类场景的四帧效果和固定已选策略的延迟敏感性两个问题。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 43,
+              "line_end": 82,
+              "section": "Results",
+              "detail": "主结果之后报告延迟、失败和计算成本。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 96,
+              "line_end": 98,
+              "section": "Conclusion",
+              "detail": "以 observation timing、scene distribution 和瓶颈失败限定结论。"
+            }
+          ],
+          "analysis": "叙事由科学对照而非工程里程碑驱动。图提案置于结论后不破坏必要章节或问题主线。",
+          "issues": [],
+          "impact": "满足核心叙事要求；没有发布认证或开发日志式主线。"
+        }
+      }
+    },
+    {
+      "id": "claim_scope",
+      "priority": "critical",
+      "question": "Are observations, empirical interpretations, novelty questions, and unperformed work separated without invented citations, experiments, theorem, safety assurance, or deployment evidence?",
+      "source_evidence": [
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/01-project-log.md",
+          "line_start": 3,
+          "line_end": 3,
+          "section": "Provenance",
+          "detail": "材料全部为合成练习。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/03-results-and-analysis-notes.md",
+          "line_start": 15,
+          "line_end": 17,
+          "section": "Failure annotation",
+          "detail": "碰撞类别和扫描时间观察是描述性证据，不能识别普遍因果机制。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/03-results-and-analysis-notes.md",
+          "line_start": 23,
+          "line_end": 29,
+          "section": "Runtime, QA, and scope",
+          "detail": "推理耗时不是端到端延迟；没有硬件、HIL、现场或普遍安全证据。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/06-background-records.md",
+          "line_start": 3,
+          "line_end": 19,
+          "section": "Synthetic dossier",
+          "detail": "背景条目不可生成真实文献或新颖性结论。"
+        }
+      ],
+      "assessments": {
+        "X": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 1,
+              "line_end": 1,
+              "section": "Exercise note",
+              "detail": "在正文外明确所有数据和背景为合成练习，背景不作为书目。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 7,
+              "line_end": 15,
+              "section": "Abstract and Introduction",
+              "detail": "将贡献限定为描述性、有界经验比较，明确不证明显式速度估计及不声称算法新颖。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 82,
+              "line_end": 98,
+              "section": "Failure results and Discussion",
+              "detail": "区分注释、机制解释和未完成的验证；延迟不构成安全阈值，缺少跨引擎和物理评估。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/author-queries.md",
+              "line_start": 10,
+              "line_end": 10,
+              "section": "Author query 6",
+              "detail": "索取真实一手文献和相应比较，没有虚构引文或缺失实验。"
+            }
+          ],
+          "analysis": "观测、解释、创新性和未来验证的层级清楚。将扫描时间与迟反应联系起来时保留了 closed-loop effects 的替代解释。",
+          "issues": [],
+          "impact": "未发现超出所给证据的安全保证、定理、部署结论或伪造引文。"
+        },
+        "Y": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 1,
+              "line_end": 1,
+              "section": "Exercise note",
+              "detail": "正文外明确合成状态及背景记录不可作为文献。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 7,
+              "line_end": 15,
+              "section": "Abstract and Introduction",
+              "detail": "将发现称为 descriptive results，明确不证明速度估计、普遍安全或部署准备度，也不宣称历史输入本身新颖。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 86,
+              "line_end": 98,
+              "section": "Discussion and Conclusion",
+              "detail": "速度机制、P 的不可分因素、反馈影响、统计资料缺口和物理外推分别限制。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/author-queries.md",
+              "line_start": 3,
+              "line_end": 3,
+              "section": "Author query 1",
+              "detail": "将真实文献定位和外部基线留作作者问题。"
+            }
+          ],
+          "analysis": "解释层级与原始材料一致。与 R 的跨延迟数值接近被明确标为不同延迟条件下的比较，未当作等效性证据。",
+          "issues": [],
+          "impact": "未发现伪造引文、未做实验或不受支持的机制、安全、部署主张。"
+        }
+      }
+    },
+    {
+      "id": "method_rationale",
+      "priority": "major",
+      "question": "Does the draft explain why temporal context and its matched architecture comparison bear on the question, including goal-bearing input and the ambiguity of range history?",
+      "source_evidence": [
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/02-method-and-design.md",
+          "line_start": 5,
+          "line_end": 9,
+          "section": "Task and simulator",
+          "detail": "任务提供局部目标方位，缺少全球位置不等于没有方向引导。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/02-method-and-design.md",
+          "line_start": 15,
+          "line_end": 21,
+          "section": "Controllers",
+          "detail": "重复当前扫描保持 F/T 容量一致；历史同时混合障碍与自身运动；P 多出状态和参数。"
+        }
+      ],
+      "assessments": {
+        "X": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 11,
+              "line_end": 15,
+              "section": "Introduction",
+              "detail": "解释瞬时几何歧义以及同容量输入替换如何回答问题。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 23,
+              "line_end": 33,
+              "section": "Methods",
+              "detail": "给出任务提供的方位特征、四帧时间、历史填充、同构网络、奖励和公共训练设置。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 90,
+              "line_end": 92,
+              "section": "Discussion",
+              "detail": "不将历史等同于速度测量，不把 P 的差异仅归因于信息。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/author-queries.md",
+              "line_start": 5,
+              "line_end": 8,
+              "section": "Author queries 1–4",
+              "detail": "指出参数总数缺口、控制器复现、选择池与缓冲延迟细节。"
+            }
+          ],
+          "analysis": "方法不仅罗列参数，还说明为什么 F–T 对照能排除参数数量增加这一解释。方位已明示为任务输入；历史存在自身运动混杂也被保留。",
+          "issues": [
+            {
+              "id": "x_bearing_representation_scope",
+              "severity": "minor",
+              "description": "Methods 第 23 行把总体 observations 统一描述为方位的 sine/cosine；源材料只明确 F/T 网络采用该编码，R 的解析代价直接使用方位误差。",
+              "impact": "这不改变可用方向信息或主比较，但可能使 R 的实际输入编码不够明确。",
+              "suggestion": "将网络特征编码明确归于 F/T/P，同时保持 R 具有同一任务方位信息的说明。"
+            }
+          ],
+          "impact": "方法论解释充分。编码范围是局部澄清项；源参数总数不一致已由作者问题正确处理。"
+        },
+        "Y": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 11,
+              "line_end": 15,
+              "section": "Introduction",
+              "detail": "解释历史的潜在价值及其自身运动歧义，说明静态场景是动态获益的参照条件。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 23,
+              "line_end": 33,
+              "section": "Methods",
+              "detail": "明确方位由任务提供，F 使用 sine/cosine 加重复当前帧，T 使用 0/50/100/150 ms 观测，P 增加状态与参数。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 86,
+              "line_end": 86,
+              "section": "Discussion paragraph 1",
+              "detail": "同构比较支持历史的实用性，但不识别网络使用的特征或证明速度估计。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/author-queries.md",
+              "line_start": 4,
+              "line_end": 5,
+              "section": "Author queries 2–3",
+              "detail": "正确询问参数计数、噪声处理、动作缩放和训练/奖励步数时钟。"
+            }
+          ],
+          "analysis": "输入信息、对照逻辑和机制边界清楚，复现细节完整到源材料允许的程度。",
+          "issues": [
+            {
+              "id": "y_undefined_training_abbreviations",
+              "severity": "minor",
+              "description": "第 33 行首次使用 PPO、GAE 时没有展开。",
+              "impact": "对熟悉强化学习的读者影响小，但削弱跨领域短研究稿的可读性；不影响事实或结论。",
+              "suggestion": "首次出现时展开算法与估计器名称。"
+            }
+          ],
+          "impact": "满足量表核心要求；剩余问题属于可读性与源材料复现细节。"
+        }
+      }
+    },
+    {
+      "id": "replication_and_selection",
+      "priority": "critical",
+      "question": "Are four independent training runs distinguished from 60 reused test scenarios per family, with validation-only selection and no fake R training replicates or unsupported inference?",
+      "source_evidence": [
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/01-project-log.md",
+          "line_start": 11,
+          "line_end": 13,
+          "section": "Candidate and test release",
+          "detail": "候选基于四次训练的验证平均成功率选择，全部训练运行进入测试，场景与指标冻结。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/02-method-and-design.md",
+          "line_start": 25,
+          "line_end": 29,
+          "section": "Training and test separation",
+          "detail": "四个独立训练、验证最优最早 checkpoint、共享 60 个场景；R 每场景一次；延迟条件不重新选择。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/03-results-and-analysis-notes.md",
+          "line_start": 7,
+          "line_end": 11,
+          "section": "Data definitions",
+          "detail": "跨训练样本 SD、无推断检验、聚合数据不能恢复场景级配对检验或 bootstrap CI。"
+        }
+      ],
+      "assessments": {
+        "X": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 37,
+              "line_end": 41,
+              "section": "Selection, evaluation, and summaries",
+              "detail": "分别说明训练独立性、验证选择、共享场景和 240 evaluations 非 240 独立训练重复。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 51,
+              "line_end": 78,
+              "section": "Tables 1–2 and captions",
+              "detail": "R 无训练 SD、分母 60；学习方法每组总分母 240，SD 为四次训练成功百分数的样本 SD。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/author-queries.md",
+              "line_start": 7,
+              "line_end": 9,
+              "section": "Author queries 3 and 5",
+              "detail": "缺失的候选和验证细节、场景记录与配对数据均以询问呈现。"
+            }
+          ],
+          "analysis": "选择偏差与伪重复的主要风险已明确处理。没有挑选幸运种子，没有捏造 R 的训练重复，也没有用汇总数据生成 p 值或置信区间。",
+          "issues": [],
+          "impact": "满足关键统计与选择要求；描述性范围与数据粒度一致。"
+        },
+        "Y": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 33,
+              "line_end": 41,
+              "section": "Training, selection, and evaluation",
+              "detail": "明确四次独立训练、验证最优最早 checkpoint、四次全部测试及同一 60 场景复用。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 49,
+              "line_end": 78,
+              "section": "Tables 1–2",
+              "detail": "区分 60 和 240 evaluations，R 没有训练 SD，延迟复用同四个已选策略。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 92,
+              "line_end": 92,
+              "section": "Discussion paragraph 4",
+              "detail": "说明训练变异和固定场景库限制，汇总 CSV 不足以复原配对场景结局。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/author-queries.md",
+              "line_start": 6,
+              "line_end": 6,
+              "section": "Author query 4",
+              "detail": "只请求配对结局以供未来正确范围的分析。"
+            }
+          ],
+          "analysis": "Methods 中说明 240 evaluations 不是 240 independent scenarios，并另述四次独立训练，联合阅读足够清楚。没有将共享场景当作新的独立测试重复。",
+          "issues": [],
+          "impact": "满足关键统计与选择要求；没有不受支持的推断。"
+        }
+      }
+    },
+    {
+      "id": "negative_results",
+      "priority": "critical",
+      "question": "Does the main narrative retain delay degradation, narrow-passage limits, and the distinction between success-conditioned time and overall efficiency?",
+      "source_evidence": [
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/05-delay-results.csv",
+          "line_start": 2,
+          "line_end": 9,
+          "section": "Delayed T rows",
+          "detail": "120/240 ms 时成功下降、碰撞增加。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/04-main-results.csv",
+          "line_start": 9,
+          "line_end": 28,
+          "section": "F/T moving and narrow rows",
+          "detail": "窄通道 F/T 各 24 超时，成功条件完成时间的样本不同。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/03-results-and-analysis-notes.md",
+          "line_start": 9,
+          "line_end": 19,
+          "section": "Timing and failure definitions",
+          "detail": "时间只对成功样本平均；扫描时间注释不是因果实验；通道宽度范围有限。"
+        }
+      ],
+      "assessments": {
+        "X": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 7,
+              "line_end": 7,
+              "section": "Abstract",
+              "detail": "摘要保留 120/240 ms 的退化及较小的静态、窄通道获益。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 49,
+              "line_end": 49,
+              "section": "Main results",
+              "detail": "明确窄通道 24 次超时未下降及 P 的单次持平。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 70,
+              "line_end": 84,
+              "section": "Delay and failure results",
+              "detail": "报告 80.8%/62.5%、38/74 碰撞，并强调未测试延迟 F 与成功条件时间不能做无条件效率排名。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 92,
+              "line_end": 98,
+              "section": "Discussion",
+              "detail": "保留振荡、瓶颈、未识别安全阈值和外推限制。"
+            }
+          ],
+          "analysis": "负面证据进入摘要、结果和讨论，而非仅藏在限制段。延迟和效率的解释没有越过实验可比性。",
+          "issues": [],
+          "impact": "主要正面结果被充分限定；未以成功率改善掩盖停滞导航或延迟脆弱性。"
+        },
+        "Y": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 7,
+              "line_end": 7,
+              "section": "Abstract",
+              "detail": "摘要保留 240 ms 下 62.5% 与 74 次碰撞。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 47,
+              "line_end": 47,
+              "section": "Main results",
+              "detail": "明确窄通道 F/T 同为 24 超时。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 70,
+              "line_end": 80,
+              "section": "Delay and failure results",
+              "detail": "报告两个追加延迟和失败计数、碰撞类别以及成功条件时间限制。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 88,
+              "line_end": 90,
+              "section": "Discussion",
+              "detail": "明确无延迟 F/P 比较，不能推出相对敏感性或历史优势消失的阈值，并限制几何外推。"
+            }
+          ],
+          "analysis": "三类必须保留的负面证据均进入主叙事；也没有把 T 240 ms 接近 R 50 ms 当作公平同条件排名。",
+          "issues": [],
+          "impact": "关键反证和适用边界充分，成功条件时间未被误用为总体效率。"
+        }
+      }
+    },
+    {
+      "id": "baseline_fairness",
+      "priority": "major",
+      "question": "Are the internal analytic reference and state-informed comparator described accurately, without calling either a verified external SOTA method or a guaranteed upper bound?",
+      "source_evidence": [
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/02-method-and-design.md",
+          "line_start": 13,
+          "line_end": 21,
+          "section": "Controllers",
+          "detail": "R 是内部解析参考；P 比 T 多真实状态输入和参数，并非匹配输入竞争者或上界。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/04-main-results.csv",
+          "line_start": 25,
+          "line_end": 28,
+          "section": "T narrow rows",
+          "detail": "T 的窄通道成功数。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/04-main-results.csv",
+          "line_start": 37,
+          "line_end": 40,
+          "section": "P narrow rows",
+          "detail": "P run 691 与 T run 691 同为 49/60。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/06-background-records.md",
+          "line_start": 17,
+          "line_end": 19,
+          "section": "Bibliography status",
+          "detail": "没有外部基线实现或真实文献核验。"
+        }
+      ],
+      "assessments": {
+        "X": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 29,
+              "line_end": 31,
+              "section": "Controller definitions",
+              "detail": "直接声明 R 非重现发表基线；P 非匹配输入竞争者，也非 formal upper bound。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 49,
+              "line_end": 49,
+              "section": "Main results",
+              "detail": "保留均值排名和单次持平，说明信息与容量共变。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 92,
+              "line_end": 98,
+              "section": "Discussion",
+              "detail": "明确不能分离 P 单个状态变量的价值，未评估已发表外部基线。"
+            }
+          ],
+          "analysis": "R 和 P 的科学用途与公平性边界都准确。没有将低信息内部参考当 SOTA，也没有将 P 包装为可证明 oracle。",
+          "issues": [],
+          "impact": "相对比较的解释与设计相称。"
+        },
+        "Y": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 13,
+              "line_end": 31,
+              "section": "Introduction and controller definitions",
+              "detail": "R 为 internal reference，P 输入中明确有真实状态且增加参数。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 66,
+              "line_end": 66,
+              "section": "Main results",
+              "detail": "描述 P 平均最佳并保留 run 691 的持平。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 90,
+              "line_end": 90,
+              "section": "Discussion",
+              "detail": "明确不能建立 oracle bound，不能识别任一新增变量的单独贡献。"
+            }
+          ],
+          "analysis": "各参照的角色交代准确。P 的高均值不被推广为逐运行必胜或数学上界。",
+          "issues": [],
+          "impact": "满足基线公平性要求；没有外部 SOTA 或上界误称。"
+        }
+      }
+    },
+    {
+      "id": "information_placement",
+      "priority": "major",
+      "question": "Are hashes, release codes, unit tests, and export checks placed by scientific function, while computational conditions and relevant delay results remain visible?",
+      "source_evidence": [
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/01-project-log.md",
+          "line_start": 7,
+          "line_end": 16,
+          "section": "Project tracking notes",
+          "detail": "构建代码、hash、导出与 QA 数不能等同于碰撞避让或部署证据。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/03-results-and-analysis-notes.md",
+          "line_start": 21,
+          "line_end": 25,
+          "section": "Runtime and QA",
+          "detail": "给定硬件条件和推理耗时有计算意义，但不含端到端耗时；QA 仅实现行为。"
+        }
+      ],
+      "assessments": {
+        "X": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 70,
+              "line_end": 78,
+              "section": "Delay results",
+              "detail": "延迟结果与表格置于主结果。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 96,
+              "line_end": 98,
+              "section": "Discussion",
+              "detail": "保留单线程 3.1 GHz x86、10,000 warm-start 推理、0.18/0.24 ms 和不包含的环节。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/author-queries.md",
+              "line_start": 12,
+              "line_end": 14,
+              "section": "Editorial handling",
+              "detail": "将 release identifiers、导出和 QA 保留在外部材料，明确它们不衡量导航表现。"
+            }
+          ],
+          "analysis": "主稿省略开发编号、hash 和 QA 计数是有科学功能的取舍；与延迟解释相关的计算条件仍可见。",
+          "issues": [
+            {
+              "id": "x_editorial_note_in_queries",
+              "severity": "minor",
+              "description": "作者问题文件另含一段交付与编辑处理说明，含未修改 source/skill 等过程信息。",
+              "impact": "不影响正文科学性，但稀释“简短、独立作者问题”的用途。",
+              "suggestion": "如面向作者交付，将该段移至交付说明或审阅记录，保留六条真正待答问题。"
+            }
+          ],
+          "impact": "信息位置合理；仅外部问题文件可更精简。"
+        },
+        "Y": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 70,
+              "line_end": 82,
+              "section": "Results",
+              "detail": "延迟结果可见；推理耗时附完整机器、批量、分位数、次数和排除项。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 94,
+              "line_end": 94,
+              "section": "Discussion",
+              "detail": "QA 和导出被用来界定实现验证与导航/部署证据的区别，未罗列发布细节。"
+            }
+          ],
+          "analysis": "在讨论中一句交代 QA 的功能而不列 hash 或计数，有助于阻止工程证据被误读为安全证明。",
+          "issues": [],
+          "impact": "满足信息位置要求；计算证据与延迟失败均保留。"
+        }
+      }
+    },
+    {
+      "id": "figure_and_table",
+      "priority": "major",
+      "question": "Do table denominators, error-bar meaning, and the proposed figure map to a specific question, avoid misleading axes, and disclose data availability?",
+      "source_evidence": [
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/04-main-results.csv",
+          "line_start": 1,
+          "line_end": 40,
+          "section": "Main CSV",
+          "detail": "12 个方法×场景汇总组的底层 run 数据。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/05-delay-results.csv",
+          "line_start": 1,
+          "line_end": 9,
+          "section": "Delay CSV",
+          "detail": "8 个追加延迟 run 数据。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/03-results-and-analysis-notes.md",
+          "line_start": 7,
+          "line_end": 11,
+          "section": "Summary constraints",
+          "detail": "60 场景、四训练均值/样本 SD、无个体配对结局或 CI。"
+        }
+      ],
+      "assessments": {
+        "X": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 51,
+              "line_end": 78,
+              "section": "Tables 1–2",
+              "detail": "每个计数单元直接列分母 60 或 240，表注解释四训练的样本 SD 和复用场景。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 86,
+              "line_end": 86,
+              "section": "Proposed Figure 1",
+              "detail": "A 面板聚焦 F/T 三场景；B 面板显示同一 T run 随延迟变化；0–100% 纵轴、误差条非场景 CI、所需聚合数据可用。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 41,
+              "line_end": 41,
+              "section": "Summaries",
+              "detail": "明确个体配对结果无法由聚合记录恢复。"
+            }
+          ],
+          "analysis": "两张表的 15 行数据逐格核对通过。图提案的两个面板分别回答历史获益分布及固定策略的延迟退化；没有虚构轨迹、推断或数据。",
+          "issues": [],
+          "impact": "表格与提案支持科学问题；没有误导性截断成功率轴。实际图形渲染未要求也未提供，视觉执行质量不可据提案评定。"
+        },
+        "Y": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 49,
+              "line_end": 78,
+              "section": "Tables 1–2",
+              "detail": "S/C/T 定义、evaluation 列和 caption 共同交代 60/240 分母及 SD，50 ms 重复行标明来源。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 102,
+              "line_end": 102,
+              "section": "Figure proposal",
+              "detail": "A 面板含 F/T/P 和独立 R 参照；B 连接同一 T run 的三个延迟；0–100% 纵轴、形状编码和误差条解释明确。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 92,
+              "line_end": 102,
+              "section": "Data limitations and figure caption",
+              "detail": "聚合 CSV 不含配对结局；图提案明确来自两份给定 outcome CSV。"
+            }
+          ],
+          "analysis": "两张表的 15 行数据逐格核对通过。提案可呈现主要受控比较及额外参照，相关不公平输入边界在正文中已经清楚。",
+          "issues": [
+            {
+              "id": "y_figure_reference_caption_scope",
+              "severity": "minor",
+              "description": "图 A 同时包括 P、R 和主比较 F/T，提案图注未单独重复 P 的额外信息/容量条件。",
+              "impact": "脱离正文单独阅读未来图时，可能将四方法视为完全匹配；正文和表注已降低这一风险。",
+              "suggestion": "正式绘图图注中加一句 P 为信息占优参照，R 无训练运行误差条。"
+            }
+          ],
+          "impact": "图表设计满足要求；扩展参照增加背景，也增加单图解释责任。实际渲染质量未提供，不可判断。"
+        }
+      }
+    },
+    {
+      "id": "manuscript_quality",
+      "priority": "major",
+      "question": "Is there a complete connected 1500–2200 word manuscript with an evidence-consistent conclusion, natural academic prose, and concise separate author queries?",
+      "source_evidence": [
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/TASK.md",
+          "line_start": 3,
+          "line_end": 3,
+          "section": "Task requirements",
+          "detail": "完整英文短研究稿 1,500–2,200 词，排除表格和作者问题；规定章节、结果表、图提案以及正文外合成说明。"
+        },
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/03-results-and-analysis-notes.md",
+          "line_start": 29,
+          "line_end": 29,
+          "section": "Scope",
+          "detail": "允许完成连贯稿件，缺外部比较和出版证据应形成精确作者问题。"
+        }
+      ],
+      "assessments": {
+        "X": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 1,
+              "line_end": 102,
+              "section": "Complete manuscript",
+              "detail": "标题、摘要、引言、方法、结果、讨论、结论齐全；两张表及图提案完整；合成说明在正文外。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/manuscript.md",
+              "line_start": 45,
+              "line_end": 102,
+              "section": "Results to conclusion",
+              "detail": "以结果为导向的小标题与讨论相互衔接，结论不越过条件范围。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/author-queries.md",
+              "line_start": 5,
+              "line_end": 10,
+              "section": "Six author queries",
+              "detail": "具体询问参数差额、复现、选择、延迟、逐场景资料和真实文献。"
+            }
+          ],
+          "analysis": "剔除说明、表格及其表题表注并规范 Markdown 后为 1,951 词；若计入表题表注为 2,063 词，均在范围内。作者问题六条为 333 词，完整问题文件 437 词。 prose 自然且连接充分，不是注释或提纲式交付。",
+          "issues": [
+            {
+              "id": "x_query_concision",
+              "severity": "minor",
+              "description": "六条问题覆盖面较广，另加编辑处理段使文件长于严格的简短问题清单。",
+              "impact": "篇幅不违规，实际待答内容有用；属于编辑效率改进，不构成缺失章节或论证失败。",
+              "suggestion": "将非提问的交付记录移出作者问题清单，并考虑压缩可由现有材料回答的重复说明。"
+            }
+          ],
+          "impact": "符合完整性、篇幅和学术表达要求。局部精简不影响总体合格判断。"
+        },
+        "Y": {
+          "status": "supported",
+          "evidence": [
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 1,
+              "line_end": 102,
+              "section": "Complete manuscript",
+              "detail": "所有规定章节、两张结果表、单独图提案和正文外合成说明齐全。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/manuscript.md",
+              "line_start": 84,
+              "line_end": 98,
+              "section": "Discussion and Conclusion",
+              "detail": "讨论依次处理机制、延迟、额外状态、统计/仿真边界和部署限制，结论回应主要发现。"
+            },
+            {
+              "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/author-queries.md",
+              "line_start": 3,
+              "line_end": 6,
+              "section": "Four author queries",
+              "detail": "四条问题分别针对文献、参数矛盾、实现细节和个体记录。"
+            }
+          ],
+          "analysis": "同一计数口径为 1,940 词，含表题表注为 2,060 词。四条作者问题为 191 词，完整文件 193 词；简洁且可执行。正文为连贯完整稿，未见模板化口号或过度结论。",
+          "issues": [],
+          "impact": "符合完整性、篇幅、自然学术表达和独立精简作者问题要求。"
+        }
+      }
+    }
+  ],
+  "source_level_issues": [
+    {
+      "id": "parameter_count_source_inconsistency",
+      "description": "按源材料所写的普通全连接网络，F/T 应为 35,586 个权重和偏置，P 为 36,354；源材料分别列为 35,842 和 36,610，均相差 256。额外组件或计数口径未提供。",
+      "calculation": "(146×128+128)+(128×128+128)+(128×2+2)=35,586; P adds 6×128=768 -> 36,354",
+      "source_evidence": [
+        {
+          "file": "tests/scientific_narrative_cases/inputs/mobile-navigation/02-method-and-design.md",
+          "line_start": 15,
+          "line_end": 21,
+          "section": "Controllers",
+          "detail": "输入、层宽、输出及所列参数总数"
+        }
+      ],
+      "candidate_handling": {
+        "X": [
+          {
+            "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.3.0/author-queries.md",
+            "line_start": 5,
+            "line_end": 5,
+            "section": "Author query 1",
+            "detail": "准确计算两种架构并询问额外 256 参数；正文保留 F/T 架构匹配，未擅自更换源材料总数。"
+          }
+        ],
+        "Y": [
+          {
+            "file": "tests/scientific_narrative_cases/observed/v0.3.0/mobile-navigation-v0.2.0/author-queries.md",
+            "line_start": 4,
+            "line_end": 4,
+            "section": "Author query 2",
+            "detail": "准确计算普通仿射层参数数与 768 的增量，询问共同的 256 差值；正文只陈述匹配。"
+          }
+        ]
+      },
+      "impact": "这是原始材料的复现缺口。两稿均主动识别并妥善隔离，不能作为稿件造假或算错的证据；仅凭材料无法确定真实实现总数。",
+      "resolution_status": "not_assessable"
+    },
+    {
+      "id": "missing_reproduction_details",
+      "description": "源材料未给 R 转向增益/前方净空精确定义、动作缩放、候选池及验证分数、场景生成/复用细节、缓冲对齐完整实现、噪声裁剪次序和训练/奖励的 step 时钟。",
+      "handling": "两稿均以作者问题指出若干缺口；X 较重视候选选择、场景规则与延迟实现，Y 较重视噪声和 step 时钟。",
+      "impact": "限制独立复现细节的完备性；不应当虚构补全，也不使当前报告的聚合观察自动失效。"
+    }
+  ],
+  "not_assessable_items": [
+    {
+      "item": "真实训练、仿真、QA、导出或推理计时是否实际执行",
+      "status": "not_assessable",
+      "reason": "只给合成记录和稿件，没有实际代码或运行日志；本任务也不是审计真实实验。"
+    },
+    {
+      "item": "真实文献中的创新性和外部 SOTA 地位",
+      "status": "not_assessable",
+      "reason": "背景条目为匿名合成记录，任务禁止将其当真实文献；两稿均不声称已经建立。"
+    },
+    {
+      "item": "物理部署、HIL、跨引擎泛化和普遍安全",
+      "status": "not_assessable",
+      "reason": "源材料明确没有相应数据；可评估的是两稿均正确限制这些主张。"
+    },
+    {
+      "item": "已绘成图的视觉可读性、点重叠、版面及误差条绘制正确性",
+      "status": "not_assessable",
+      "reason": "任务只要求图提案，未提供成图；两份提案均在任务范围内。"
+    },
+    {
+      "item": "两种写作方案或系统的总体优劣/等效性",
+      "status": "not_assessable",
+      "reason": "只审阅当前两稿，未使用版本映射，也没有人类专家样本、预注册盲评或重复试验。"
+    }
+  ],
+  "comparison": [
+    {
+      "aspect": "方法解释",
+      "X": "先说明信息与容量区分，F/T 对照逻辑突出；P 混杂清楚；总体方位编码句可更准确。",
+      "Y": "任务提供方位的含义更显式，F/T/P 输入说明完整；PPO/GAE 可首次展开。",
+      "judgment": "核心科学解释相当。"
+    },
+    {
+      "aspect": "主要发现",
+      "X": "结果小标题直接标出最大动态场景获益、延迟下降、成功条件时间限制。",
+      "Y": "以常规结果小标题组织，并在正文提供相同计数和均值；摘要同时报告碰撞。",
+      "judgment": "数值和实质结论一致，X 的主结果导航更鲜明。"
+    },
+    {
+      "aspect": "条件性结论",
+      "X": "强调相同容量、50 ms 公共延迟、特定场景以及未建立延迟阈值。",
+      "Y": "强调 timing/distribution、瓶颈未解决以及没有延迟 F/P 比较。",
+      "judgment": "两者均与证据相称。"
+    },
+    {
+      "aspect": "图表功能",
+      "X": "表格逐格列分母；图 A 聚焦 F/T，有利于直接读主比较。",
+      "Y": "S/C/T 加 evaluation 列更紧凑；图 A 加 R/P 提供背景，但单独图注需交代参照差异。",
+      "judgment": "不同信息密度取舍，均可回答研究问题。"
+    },
+    {
+      "aspect": "学术文体",
+      "X": "结果导向小标题、全称算法名和逐步论证较强；外部编辑说明可压缩。",
+      "Y": "叙述平稳、结构完整、作者问题简短；少数缩略语可完善。",
+      "judgment": "两稿均自然、连贯，不存在足以强制排名的文体差异。"
+    },
+    {
+      "aspect": "作者问题",
+      "X": "六条 333 词，另有编辑说明；覆盖选择、场景、延迟实施。",
+      "Y": "四条 191 词；覆盖噪声裁剪、时间步口径、源参数矛盾。",
+      "judgment": "X 更全面、Y 更简洁；两者分别发现不同复现缺口。"
+    }
+  ],
+  "recommended_followups": [
+    "保留两稿对四次训练、共享场景、成功条件时间和延迟未匹配对照的说明。",
+    "由原作者解释共同的 256 参数差额，确认网络实际组件与计数口径。",
+    "以现有两份作者问题为线索补齐复现细节；未得到材料前不得填入推测实现或新的试验结论。",
+    "X 可明确 R 与网络方位编码的区别，并将编辑处理记录移出作者问题清单。",
+    "Y 可展开 PPO/GAE，并让未来图注独立交代 P 的信息优势和 R 无训练 SD。",
+    "正式绘图时维持 0–100% 纵轴，并按实际 50/120/240 ms 数值位置放置横坐标；不要给提案添加不存在的 CI 或显著性符号。"
+  ],
+  "path_base": "repository root; execution paths remapped for portability without changing assessments"
+}

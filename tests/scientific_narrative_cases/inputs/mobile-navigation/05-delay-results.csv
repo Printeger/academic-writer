@@ -1,0 +1,9 @@
+method,scene,delay_ms,training_run,episodes,successes,collisions,timeouts,mean_time_success_s
+T,moving,120,413,60,48,10,2,8.7
+T,moving,120,587,60,49,9,2,8.6
+T,moving,120,691,60,47,11,2,8.9
+T,moving,120,877,60,50,8,2,8.5
+T,moving,240,413,60,37,19,4,9.4
+T,moving,240,587,60,39,17,4,9.2
+T,moving,240,691,60,36,20,4,9.6
+T,moving,240,877,60,38,18,4,9.3

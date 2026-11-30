@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "selection_note": "Purposive narrative exemplars, not a representative survey or a ranking of venues. Year means journal issue/publication year; version_note distinguishes earlier online dates and manuscripts. Records contain original analysis, bibliographic metadata and links, not redistributed papers or figures.",
+  "records": [
+    {
+      "id": "vinsmono2018",
+      "title": "VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator",
+      "authors": [
+        "Tong Qin",
+        "Peiliang Li",
+        "Shaojie Shen"
+      ],
+      "year": 2018,
+      "venue": "IEEE Transactions on Robotics",
+      "doi": "10.1109/TRO.2018.2853729",
+      "publisher_url": "https://ieeexplore.ieee.org/document/8421746",
+      "fulltext_url": "https://arxiv.org/pdf/1708.03852",
+      "accessed_on": "2026-11-30",
+      "access_scope": "full_text",
+      "version_note": "Read arXiv:1708.03852v1 (13 August 2017), a preprint of the 2018 journal article; journal text is not assumed identical.",
+      "domain": "robotics",
+      "paper_type": "system_method",
+      "retrieval_tags": [
+        "state_estimation",
+        "system_contribution",
+        "observability",
+        "comparison",
+        "deployment"
+      ],
+      "metadata_sources": [
+        "https://arxiv.org/abs/1708.03852",
+        "https://researchportal.hkust.edu.hk/en/publications/vins-mono-a-robust-and-versatile-monocular-visual-inertial-state-/"
+      ],
+      "inspection_note": "Read Introduction, method passages on initialization and pose-graph optimization, IX evaluation and X conclusion. Downloaded the public PDF temporarily and visually inspected PDF page 12; no PDF is packaged.",
+      "source_locations": [
+        {
+          "section": "I; V; VIII",
+          "figure": null,
+          "locator": "PDF pp. 1-2, 5-6, 10-11",
+          "note": "Problem, initialization and global consistency."
+        },
+        {
+          "section": "IX-A",
+          "figure": "Figs. 11-14",
+          "locator": "PDF p. 12",
+          "note": "Trajectory overlays and error traces inspected."
+        },
+        {
+          "section": "IX-D; X",
+          "figure": "Figs. 21-23",
+          "locator": "PDF pp. 14-17",
+          "note": "Application evidence and observability limits."
+        }
+      ],
+      "narrative_moves": [
+        "Connect a minimal sensor configuration to estimation difficulties, then motivate each component by the uncertainty or failure mode it addresses.",
+        "Separate benchmark accuracy, long-duration behavior and closed-loop use so that demonstrations answer different questions rather than recounting development milestones."
+      ],
+      "figure_moves": [
+        "Pair trajectory overlays with time- or distance-indexed error plots; the visual path establishes context while the error view supports comparison."
+      ],
+      "transferable_lessons": [
+        "A system contribution can be scientific when component interactions and performance scope are explicit; it does not need an invented theorem.",
+        "Use metric, sensor configuration and alignment procedure together when interpreting an estimator comparison."
+      ],
+      "limits": [
+        "The inspected preprint predates the journal version. Do not transfer its exact numbering or evidence inventory to the final article.",
+        "The paper distinguishes local odometry from system-level gains; selected trajectories alone cannot establish universal superiority."
+      ]
+    },
+    {
+      "id": "orbslam2_2017",
+      "title": "ORB-SLAM2: An Open-Source SLAM System for Monocular, Stereo, and RGB-D Cameras",
+      "authors": [
+        "Raul Mur-Artal",
+        "Juan D. Tardós"
+      ],
+      "year": 2017,
+      "venue": "IEEE Transactions on Robotics",
+      "doi": "10.1109/TRO.2017.2705103",
+      "publisher_url": "https://ieeexplore.ieee.org/document/7946260",
+      "fulltext_url": "https://arxiv.org/pdf/1610.06475",
+      "accessed_on": "2026-11-30",
+      "access_scope": "full_text",
+      "version_note": "Read arXiv:1610.06475v2 (19 June 2017), explicitly labeled accepted for IEEE Transactions on Robotics. PDF page 1 is a cover notice.",
+      "domain": "robotics",
+      "paper_type": "system_method",
+      "retrieval_tags": [
+        "SLAM",
+        "sensor_comparison",
+        "failure_analysis",
+        "benchmark",
+        "repeated_runs"
+      ],
+      "metadata_sources": [
+        "https://arxiv.org/abs/1610.06475",
+        "https://doi.org/10.1109/TRO.2017.2705103"
+      ],
+      "inspection_note": "Read Introduction, III system passages, IV evaluation and conclusion. Downloaded the public PDF temporarily and visually inspected PDF page 7, including Fig. 5, Fig. 6 and Table II.",
+      "source_locations": [
+        {
+          "section": "III-A; III-E",
+          "figure": "Fig. 3",
+          "locator": "PDF pp. 3-6",
+          "note": "Sensor representation and close/far features."
+        },
+        {
+          "section": "IV",
+          "figure": "Fig. 5; Table II",
+          "locator": "PDF pp. 6-7 (printed pp. 5-6)",
+          "note": "Scale comparison and failure entry inspected."
+        },
+        {
+          "section": "IV-D",
+          "figure": "Table IV",
+          "locator": "PDF pp. 7, 9",
+          "note": "Runtime conditions and dispersion."
+        }
+      ],
+      "narrative_moves": [
+        "Explain what changes with sensor modality before presenting the integrated system, so the implementation has an inferential purpose.",
+        "Organize evaluation by public benchmark and interpret difficult sequences through the information available for translation and rotation."
+      ],
+      "figure_moves": [
+        "Use a matched trajectory comparison to expose scale drift, alongside tabulated errors and an explicit tracking-failure entry."
+      ],
+      "transferable_lessons": [
+        "Preserve benchmark identifiers when readers need them for replication; replace only project-internal labels that obscure meaning.",
+        "State the repeated-run statistic: this paper uses medians for accuracy across five runs, not a universal mean-plus-standard-deviation recipe."
+      ],
+      "limits": [
+        "Published comparator results and reruns are distinct evidence sources; reported calibration adjustments matter for fairness.",
+        "A successful system paper is not permission to turn packaging, installation or release tests into the central contribution."
+      ]
+    },
+    {
+      "id": "robotcar2017",
+      "title": "1 year, 1000 km: The Oxford RobotCar dataset",
+      "authors": [
+        "Will Maddern",
+        "Geoffrey Pascoe",
+        "Chris Linegar",
+        "Paul Newman"
+      ],
+      "year": 2017,
+      "venue": "The International Journal of Robotics Research",
+      "doi": "10.1177/0278364916679498",
+      "publisher_url": "https://journals.sagepub.com/doi/10.1177/0278364916679498",
+      "fulltext_url": "https://robotcar-dataset.robots.ox.ac.uk/images/robotcar_ijrr.pdf",
+      "accessed_on": "2026-11-30",
+      "access_scope": "full_text",
+      "version_note": "Read the eight-page author-hosted dataset PDF. Online publication was 2016; the journal issue is January 2017. The PDF is not labeled as the typeset journal version.",
+      "domain": "robotics",
+      "paper_type": "dataset_benchmark",
+      "retrieval_tags": [
+        "dataset",
+        "long_term_autonomy",
+        "measurement_quality",
+        "coverage",
+        "reproducibility"
+      ],
+      "metadata_sources": [
+        "https://robotcar-dataset.robots.ox.ac.uk/citation/",
+        "https://journals.sagepub.com/doi/10.1177/0278364916679498"
+      ],
+      "inspection_note": "Read Introduction, platform, collection, calibration/access passages and conclusion. Downloaded the author PDF temporarily and visually inspected the full-page Fig. 4 montage on PDF page 3.",
+      "source_locations": [
+        {
+          "section": "I; III",
+          "figure": "Figs. 3-6",
+          "locator": "PDF pp. 1-4",
+          "note": "Longitudinal sampling and appearance variation."
+        },
+        {
+          "section": "III",
+          "figure": "Fig. 4",
+          "locator": "PDF p. 3",
+          "note": "Matched-location montage visually inspected."
+        },
+        {
+          "section": "II; III; IV",
+          "figure": "Fig. 2; Table I",
+          "locator": "PDF pp. 2, 4-6",
+          "note": "Sensor geometry, quality and use conditions."
+        }
+      ],
+      "narrative_moves": [
+        "Define the missing research capability as evaluating persistence across changing conditions, then justify collection choices against that need.",
+        "Treat sensors, calibration, condition labels and positioning quality as scientific measurement context, not administrative details."
+      ],
+      "figure_moves": [
+        "Hold location approximately fixed across a large montage so variation becomes the visual argument; the montage communicates coverage rather than algorithmic superiority."
+      ],
+      "transferable_lessons": [
+        "A dataset contribution should explain which comparisons become possible and which sampling dimensions remain limited.",
+        "Engineering information belongs in the main paper when it determines measurement validity, coverage or reproducibility; blanket deletion would weaken a dataset article."
+      ],
+      "limits": [
+        "A frequently revisited route does not sample every city or driving distribution; broad deployment claims require additional evidence.",
+        "The supplied GPS/INS and odometry estimates are not unconditional ground truth; measurement-quality caveats remain necessary for downstream benchmarks."
+      ]
+    },
+    {
+      "id": "egoplanner2021",
+      "title": "EGO-Planner: An ESDF-Free Gradient-Based Local Planner for Quadrotors",
+      "authors": [
+        "Xin Zhou",
+        "Zhepei Wang",
+        "Hongkai Ye",
+        "Chao Xu",
+        "Fei Gao"
+      ],
+      "year": 2021,
+      "venue": "IEEE Robotics and Automation Letters",
+      "doi": "10.1109/LRA.2020.3047728",
+      "publisher_url": "https://ieeexplore.ieee.org/document/9309347",
+      "fulltext_url": "https://zhepeiwang.github.io/pubs/ral_2021_egoplan.pdf",
+      "accessed_on": "2026-11-30",
+      "access_scope": "full_text",
+      "version_note": "Read the author-hosted typeset article, volume 6 issue 2, pp. 478-485 (April 2021); early publication was 28 December 2020.",
+      "domain": "robotics",
+      "paper_type": "algorithm_method",
+      "retrieval_tags": [
+        "planning",
+        "computational_bottleneck",
+        "ablation",
+        "external_baseline",
+        "runtime_tradeoff"
+      ],
+      "metadata_sources": [
+        "https://ieeexplore.ieee.org/document/9309347",
+        "https://zhepeiwang.github.io/pubs/ral_2021_egoplan.pdf"
+      ],
+      "inspection_note": "Read Introduction, III-V formulation and VI comparisons/real-world evaluation. Downloaded the public PDF temporarily and visually inspected PDF page 7 (printed p. 484), especially Fig. 7 and Table III.",
+      "source_locations": [
+        {
+          "section": "I; III-V",
+          "figure": "Fig. 1",
+          "locator": "PDF pp. 1-5",
+          "note": "Bottleneck, collision objective and refinement."
+        },
+        {
+          "section": "VI-B; VI-C; VI-D",
+          "figure": "Tables I-III; Fig. 7",
+          "locator": "PDF pp. 6-7 (printed pp. 483-484)",
+          "note": "Controlled comparison and timing decomposition."
+        },
+        {
+          "section": "VI-E",
+          "figure": "Figs. 6, 9-11",
+          "locator": "PDF pp. 7-8",
+          "note": "Deployment examples, separate from comparisons."
+        }
+      ],
+      "narrative_moves": [
+        "Turn a computation bottleneck into a question about whether all intermediate map information is necessary, then derive a targeted replacement.",
+        "Give solver choice, representation comparison, external-planner comparison and physical flights distinct evidential roles."
+      ],
+      "figure_moves": [
+        "Decompose elapsed time into map updating and planning so the chart tests the proposed computational explanation; retain energy and trajectory quality alongside speed."
+      ],
+      "transferable_lessons": [
+        "A runtime result matters when it tests a method-level hypothesis under explicit hardware and workload conditions.",
+        "Name experiments after the uncertainty they resolve, and expose performance tradeoffs rather than reporting a single winning metric."
+      ],
+      "limits": [
+        "Some statistics condition on successful runs; their interpretation differs from unconditional performance and requires the success denominator.",
+        "A local planner's experiments do not establish global completeness or general safety; do not inflate an empirical comparison into a theorem."
+      ]
+    },
+    {
+      "id": "latency2019",
+      "title": "How Fast Is Too Fast? The Role of Perception Latency in High-Speed Sense and Avoid",
+      "authors": [
+        "Davide Falanga",
+        "Suseong Kim",
+        "Davide Scaramuzza"
+      ],
+      "year": 2019,
+      "venue": "IEEE Robotics and Automation Letters",
+      "doi": "10.1109/LRA.2019.2898117",
+      "publisher_url": "https://ieeexplore.ieee.org/document/8636976",
+      "fulltext_url": "https://rpg.ifi.uzh.ch/docs/RAL19_Falanga.pdf",
+      "accessed_on": "2026-11-30",
+      "access_scope": "full_text",
+      "version_note": "Read the author-hosted preprint labeled accepted January 2019. The 15-page file contains the eight-page article followed by supplementary material.",
+      "domain": "robotics",
+      "paper_type": "analytical_boundary",
+      "retrieval_tags": [
+        "latency",
+        "safe_speed",
+        "assumptions",
+        "mechanism",
+        "theory_to_experiment"
+      ],
+      "metadata_sources": [
+        "https://ieeexplore.ieee.org/document/8636976",
+        "https://www.research-collection.ethz.ch/entities/publication/cf3b3f85-500a-4f73-a789-1e2c909c8d60"
+      ],
+      "inspection_note": "Read I-C assumptions, II derivation, IV case study and V experimental validation. Downloaded the public PDF temporarily and visually inspected PDF page 4; supplements were not comprehensively reviewed.",
+      "source_locations": [
+        {
+          "section": "I-C; II-A; II-B",
+          "figure": "Fig. 1",
+          "locator": "PDF pp. 2-4; equations (7)-(9)",
+          "note": "Assumptions, model and derived boundary."
+        },
+        {
+          "section": "II-B",
+          "figure": "Figs. 2-3",
+          "locator": "PDF p. 4",
+          "note": "Latency and speed curves visually inspected."
+        },
+        {
+          "section": "V-A; V-B; V-C",
+          "figure": null,
+          "locator": "PDF pp. 6-8",
+          "note": "Detection assumptions and model mismatch."
+        }
+      ],
+      "narrative_moves": [
+        "State a bounded dynamical and sensing model before deriving the relationship between latency, range, maneuverability and speed.",
+        "Move from the general calculation to a sensor case study and physical validation, while discussing discrepancies between ideal detection and measured behavior."
+      ],
+      "figure_moves": [
+        "Plot families of boundary curves under named parameter changes; their job is to explain sensitivity, not merely display successful trajectories."
+      ],
+      "transferable_lessons": [
+        "A failure analysis becomes mechanistic when a model yields a testable prediction and the comparison retains the model's assumptions.",
+        "Separate acquisition, processing and actuation timing; a policy frequency alone is not an end-to-end delay measurement."
+      ],
+      "limits": [
+        "The analysis assumes planar holonomic motion, bounded inputs, fixed longitudinal speed and idealized sensing beyond latency; do not transplant it unchanged to arbitrary flight.",
+        "A known-size obstacle experiment cannot certify avoidance of unknown shapes, nor does this source prove any new manuscript's safety claim."
+      ]
+    },
+    {
+      "id": "agileflight2021",
+      "title": "Learning high-speed flight in the wild",
+      "authors": [
+        "Antonio Loquercio",
+        "Elia Kaufmann",
+        "René Ranftl",
+        "Matthias Müller",
+        "Vladlen Koltun",
+        "Davide Scaramuzza"
+      ],
+      "year": 2021,
+      "venue": "Science Robotics",
+      "doi": "10.1126/scirobotics.abg5810",
+      "publisher_url": "https://www.science.org/doi/10.1126/scirobotics.abg5810",
+      "fulltext_url": "https://rpg.ifi.uzh.ch/docs/Loquercio21_Science.pdf",
+      "accessed_on": "2026-11-30",
+      "access_scope": "full_text",
+      "version_note": "Read the author-hosted accepted version explicitly labeled Science Robotics 6(59), abg5810 (2021); file includes supplementary sections.",
+      "domain": "robotics",
+      "paper_type": "learning_system",
+      "retrieval_tags": [
+        "sim_to_real",
+        "generalization",
+        "privileged_training",
+        "controlled_comparison",
+        "noise",
+        "latency"
+      ],
+      "metadata_sources": [
+        "https://rpg.ifi.uzh.ch/AgileAutonomy.html",
+        "https://doi.org/10.1126/scirobotics.abg5810"
+      ],
+      "inspection_note": "Read Introduction, Results A-D, Discussion and selected method passages. Downloaded the public accepted manuscript temporarily and visually inspected Fig. 5 on PDF page 10. Supplementary material was not exhaustively reviewed.",
+      "source_locations": [
+        {
+          "section": "1. Introduction; 2.A-B",
+          "figure": "Figs. 2-4",
+          "locator": "PDF pp. 3-7",
+          "note": "Training/test separation and comparison roles."
+        },
+        {
+          "section": "2.C-D",
+          "figure": "Fig. 5",
+          "locator": "PDF pp. 8-11; image on p. 10",
+          "note": "Noise comparison and model bounds inspected."
+        },
+        {
+          "section": "3. Discussion",
+          "figure": null,
+          "locator": "PDF p. 11",
+          "note": "Failure mechanisms and transfer limits."
+        }
+      ],
+      "narrative_moves": [
+        "Frame latency and imperfect perception as coupled obstacles to agile autonomy, then explain how representation and training choices address them.",
+        "Use field demonstrations for transfer, controlled baselines for relative performance, and targeted noise/latency studies for explanation."
+      ],
+      "figure_moves": [
+        "Connect sensor examples to paired performance curves under ideal and estimated depth; show theoretical limits as assumption-dependent references, distinct from empirical success."
+      ],
+      "transferable_lessons": [
+        "Declare privileged training information separately from deployment inputs, and distinguish simulation evidence from physical evidence.",
+        "Return in the discussion to the bottleneck introduced earlier; account for failures with plausible mechanisms and mark untested explanations as hypotheses."
+      ],
+      "limits": [
+        "The method still uses state estimates and reference trajectories; this source does not justify calling a different system odometry-free.",
+        "Selected environmental transfer and success rates do not imply universal safety, unseen-distribution guarantees, or a uniquely established cause for every failure."
+      ]
+    },
+    {
+      "id": "cpcflight2021",
+      "title": "Time-optimal planning for quadrotor waypoint flight",
+      "authors": [
+        "Philipp Foehn",
+        "Angel Romero",
+        "Davide Scaramuzza"
+      ],
+      "year": 2021,
+      "venue": "Science Robotics",
+      "doi": "10.1126/scirobotics.abh1221",
+      "publisher_url": "https://www.science.org/doi/10.1126/scirobotics.abh1221",
+      "fulltext_url": "https://rpg.ifi.uzh.ch/docs/ScienceRobotics21_Foehn.pdf",
+      "accessed_on": "2026-11-30",
+      "access_scope": "full_text",
+      "version_note": "Read the author-hosted manuscript labeled accepted for Science Robotics, 21 July 2021. Figure numbering repeats in this version; PDF page locators disambiguate it.",
+      "domain": "robotics",
+      "paper_type": "optimization_method",
+      "retrieval_tags": [
+        "problem_formulation",
+        "optimization",
+        "physical_validation",
+        "fair_comparison",
+        "mechanism",
+        "limitations"
+      ],
+      "metadata_sources": [
+        "https://github.com/uzh-rpg/rpg_time_optimal",
+        "https://pubmed.ncbi.nlm.nih.gov/34290102/"
+      ],
+      "inspection_note": "Read Introduction, II formulation, III experimental protocol, IV discussion and nonconvexity discussion. Downloaded the public PDF temporarily and visually inspected the trajectory comparison on PDF page 9.",
+      "source_locations": [
+        {
+          "section": "I-B; II-A-D",
+          "figure": "Figs. 2-3 (method)",
+          "locator": "PDF pp. 3-5",
+          "note": "Progress variables and constraint construction."
+        },
+        {
+          "section": "III-B-D",
+          "figure": "Fig. 3 (timing); Fig. 4",
+          "locator": "PDF pp. 7-8",
+          "note": "Baseline comparability and timing protocol."
+        },
+        {
+          "section": "IV-A-E",
+          "figure": "Fig. 5",
+          "locator": "PDF pp. 8-10; image on p. 9",
+          "note": "Trajectory comparison, nonconvexity and execution limits."
+        }
+      ],
+      "narrative_moves": [
+        "Isolate an unresolved time-allocation variable in the problem formulation, then introduce a representation that makes it jointly optimizable.",
+        "Distinguish computing a trajectory, executing it physically and comparing it with human performance; each supports a different level of claim."
+      ],
+      "figure_moves": [
+        "Color matched trajectories by speed and acceleration so the performance difference can be related to actuation use rather than just a faster lap."
+      ],
+      "transferable_lessons": [
+        "Motivate mathematical variables by the limitation they remove, and show how experiments interrogate that change.",
+        "Retain timing definitions, platform constraints and tracking error when they materially change what a comparison means."
+      ],
+      "limits": [
+        "Nonconvex numerical optimization does not automatically certify a global optimum; preserve the source's convergence and execution qualifications.",
+        "These motion-capture flights are not evidence of onboard perception in unknown environments; do not equate a feasibility demonstration with broad deployment readiness."
+      ]
+    },
+    {
+      "id": "softsim2020",
+      "title": "Dynamic simulation of articulated soft robots",
+      "authors": [
+        "Weicheng Huang",
+        "Xiaonan Huang",
+        "Carmel Majidi",
+        "M. Khalid Jawed"
+      ],
+      "year": 2020,
+      "venue": "Nature Communications",
+      "doi": "10.1038/s41467-020-15651-9",
+      "publisher_url": "https://www.nature.com/articles/s41467-020-15651-9",
+      "fulltext_url": "https://www.nature.com/articles/s41467-020-15651-9",
+      "accessed_on": "2026-11-30",
+      "access_scope": "full_text",
+      "version_note": "Read the published open-access HTML article, 6 May 2020. Official Figures 5 and 6 were downloaded temporarily and inspected; the publisher PDF was inaccessible during this session.",
+      "domain": "robotics",
+      "paper_type": "simulation_method",
+      "retrieval_tags": [
+        "soft_robotics",
+        "physical_model",
+        "simulation_validation",
+        "mechanism",
+        "runtime_tradeoff"
+      ],
+      "metadata_sources": [
+        "https://www.nature.com/articles/s41467-020-15651-9",
+        "https://eprints.ncl.ac.uk/297443"
+      ],
+      "inspection_note": "Read Introduction; Results: Numerical simulation, Rolling ribbon, Rolling robot, Jumper; Discussion; Methods. Inspected actual official Figures 5 and 6. No supplementary files or movies were reviewed.",
+      "source_locations": [
+        {
+          "section": "Introduction; Results: Numerical simulation",
+          "figure": "Fig. 1",
+          "locator": "HTML sections; equations (1)-(6)",
+          "note": "Physical ingredients and discrete formulation."
+        },
+        {
+          "section": "Results: Rolling robot",
+          "figure": "Fig. 5",
+          "locator": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41467-020-15651-9/MediaObjects/41467_2020_15651_Fig5_HTML.png",
+          "note": "Actual simulation/experiment panels inspected."
+        },
+        {
+          "section": "Results: Rolling robot; Discussion",
+          "figure": "Fig. 6",
+          "locator": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41467-020-15651-9/MediaObjects/41467_2020_15651_Fig6_HTML.png",
+          "note": "Actual runtime chart and limits inspected."
+        }
+      ],
+      "narrative_moves": [
+        "Motivate a simulator through missing physical interactions, then connect numerical choices to the behaviors the model must predict.",
+        "Progress from a simpler ribbon to rolling and jumping robots; changing geometry and terrain tests explanatory reach rather than software version completion."
+      ],
+      "figure_moves": [
+        "Combine matched simulation/experiment snapshots with repeated position traces, then separately plot the computational cost against discretization."
+      ],
+      "transferable_lessons": [
+        "A simulation paper becomes persuasive through model-to-measurement comparisons, including systematic mismatches and conditions where motion fails.",
+        "Keep physical calibration, computational efficiency and predictive validity distinct: success in one does not establish the others."
+      ],
+      "limits": [
+        "This is a soft-robotics exemplar; its mechanics and validation design cannot be transplanted into UAV work without new justification.",
+        "The discussion calls for broader validation and measured material inputs. A small collection of matching examples does not demonstrate universal model validity."
+      ]
+    },
+    {
+      "id": "brainspace2020",
+      "title": "BrainSpace: a toolbox for the analysis of macroscale gradients in neuroimaging and connectomics datasets",
+      "authors": [
+        "Reinder Vos de Wael",
+        "Oualid Benkarim",
+        "Casey Paquola",
+        "Sara Lariviere",
+        "Jessica Royer",
+        "Shahin Tavakol",
+        "Ting Xu",
+        "Seok-Jun Hong",
+        "Georg Langs",
+        "Sofie Valk",
+        "Bratislav Misic",
+        "Michael Milham",
+        "Daniel Margulies",
+        "Jonathan Smallwood",
+        "Boris C. Bernhardt"
+      ],
+      "year": 2020,
+      "venue": "Communications Biology",
+      "doi": "10.1038/s42003-020-0794-7",
+      "publisher_url": "https://www.nature.com/articles/s42003-020-0794-7",
+      "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7058611/",
+      "accessed_on": "2026-11-30",
+      "access_scope": "full_text",
+      "version_note": "Published open-access article in PMC; corresponding institutional PDF also inspected. No full-text or figure redistribution in this repository.",
+      "domain": "neuroscience",
+      "paper_type": "analysis_tool",
+      "retrieval_tags": [
+        "measurement",
+        "tool_contribution",
+        "method_comparison",
+        "alignment",
+        "association"
+      ],
+      "metadata_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7058611/",
+        "https://www.nature.com/articles/s42003-020-0794-7"
+      ],
+      "inspection_note": "The neuroscience-profile researcher read the indicated full-text sections and inspected the actual publisher Figure 4 locally; this record is their analysis.",
+      "source_locations": [
+        {
+          "section": "Introduction; Results: alignment; Discussion",
+          "figure": null,
+          "locator": "PMC7058611, Introduction final paragraphs, Results alignment paragraphs, Discussion first three paragraphs",
+          "note": "Research need, comparison and limitations."
+        },
+        {
+          "section": "Results",
+          "figure": "Figure 4",
+          "locator": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-020-0794-7/MediaObjects/42003_2020_794_Fig4_HTML.png",
+          "note": "Actual maps and correspondence plots inspected."
+        }
+      ],
+      "narrative_moves": [
+        "Tie a reusable analysis tool to a substantive measurement need.",
+        "Compare methodological choices and discuss the interpretations each permits."
+      ],
+      "figure_moves": [
+        "Pair spatial maps with quantitative correspondence under matched conditions."
+      ],
+      "transferable_lessons": [
+        "A software contribution can be scholarly when validation explains analytical consequences.",
+        "Use an explicit uncertainty model for association claims."
+      ],
+      "limits": [
+        "One neuroimaging methods exemplar; not a field-wide style estimate.",
+        "Higher alignment correspondence is not independent evidence of biological validity."
+      ]
+    },
+    {
+      "id": "reinhart2019",
+      "title": "Working memory revived in older adults by synchronizing rhythmic brain circuits",
+      "authors": [
+        "Robert M. G. Reinhart",
+        "John A. Nguyen"
+      ],
+      "year": 2019,
+      "venue": "Nature Neuroscience",
+      "doi": "10.1038/s41593-019-0371-x",
+      "publisher_url": "https://www.nature.com/articles/s41593-019-0371-x",
+      "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486414/",
+      "accessed_on": "2026-11-30",
+      "access_scope": "full_text",
+      "version_note": "PMC contains the author manuscript; publication metadata and actual Figure 2 were checked against the publisher. No full-text or figure redistribution in this repository.",
+      "domain": "neuroscience",
+      "paper_type": "mechanistic_experiment",
+      "retrieval_tags": [
+        "prediction",
+        "rival_explanations",
+        "intervention",
+        "endpoints",
+        "follow_up"
+      ],
+      "metadata_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486414/",
+        "https://www.nature.com/articles/s41593-019-0371-x"
+      ],
+      "inspection_note": "The neuroscience-profile researcher read the indicated full-text sections and inspected the actual publisher Figure 2 locally; this record is their analysis.",
+      "source_locations": [
+        {
+          "section": "Introduction; Results; Discussion; Methods",
+          "figure": null,
+          "locator": "PMC6486414, Introduction final prediction paragraphs; Results confound checks; Discussion final three paragraphs; Methods Subjects and Overview",
+          "note": "Predictions, endpoint distinctions, controls and limits."
+        },
+        {
+          "section": "Results",
+          "figure": "Figure 2",
+          "locator": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41593-019-0371-x/MediaObjects/41593_2019_371_Fig2_HTML.png",
+          "note": "Actual endpoint/time-window panels inspected."
+        }
+      ],
+      "narrative_moves": [
+        "State predictions before presenting intervention results.",
+        "Separate observed changes from proposed biological explanations and unmeasured durability."
+      ],
+      "figure_moves": [
+        "Keep distinct endpoints and observation windows visible with consistent condition encoding."
+      ],
+      "transferable_lessons": [
+        "Organize controls around rival explanations.",
+        "Bound conclusions to measured tasks, participants and follow-up."
+      ],
+      "limits": [
+        "A mechanistic neuroscience experiment, not clinical efficacy guidance or a general biomedical corpus.",
+        "Do not imitate strong restoration language, infer equivalence from nonsignificance, or infer a unique mechanism from co-changing endpoints."
+      ]
+    }
+  ]
+}

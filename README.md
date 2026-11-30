@@ -1,10 +1,24 @@
 # Academic Writer
 
-**v0.2.0 · 一个入口，完成中英文学术写作、自然表达、引用核查与审稿返修。**
+**v0.3.0 · 从科学问题到完整论文，一个入口支持中英文论证、自然表达、图表与审稿返修。**
 
 Academic Writer 将 Academic Humanizer v0.1.0 的表达修订能力融入论文工作流。写初稿时就写清楚，修改时保护科学含义；只想润色一段，也能直接使用。
 
-[English](README.en.md) · [设计说明](docs/design.md) · [来源与取舍](docs/source-review.md) · [验证记录](docs/validation.md)
+[English](README.en.md) · [设计说明](docs/design.md) · [科学叙事改造](docs/scientific-narrative.md) · [真实论文语料](docs/corpus-sources.md) · [验证记录](docs/validation.md) · [更新记录](CHANGELOG.md)
+
+## v0.3.0 改变了什么
+
+完整论文写作现在先确定科学问题、论证与证据组织，再进入成稿。研究材料即使来自版本记录、实验日志或软件测试，也要先回答：这项工作让读者知道了什么，依据是什么，适用条件是什么。
+
+| 优先级 | 已实现能力 | 对写作的影响 |
+|---|---|---|
+| P0 | 科学问题提炼、概念化命名、论文叙事与信息分层 | 按研究问题组织正文，把研发历史与科研证据分开；保留影响解释的选择过程和失败结果 |
+| P1 | 方法论证、实验组织、贡献分级、学术文体审查 | 解释设计为什么成立、比较回答什么问题；区分已证实贡献、待检验解释与支撑性实现 |
+| P2 | 10篇真实论文的结构化语料、5类领域/研究配置、图表叙事、论文级回归材料 | 参考实际论证和图表功能；用完整稿及边界案例检查行为 |
+
+“科学化”不会自动把观察改成定理、代码检查改成通用因果协议，或把几个检查点包装成独立训练重复。系统、数据集、软件可靠性研究也可以有成立的学术贡献；正文保留哪些实现细节，取决于它们对推断的作用。
+
+语料包含8篇机器人学、2篇神经科学论文，期刊年份为2017–2021。每条记录包含真实来源、实际阅读版本、章节/图表定位与简短原创分析；不分发论文全文。五个配置为 robotics、neuroscience、biomedical、theoretical、empirical，其中生物医学配置的实例覆盖仍有限，理论/实证配置属于通用方法指导。详见[来源与范围](docs/corpus-sources.md)。
 
 ## 为什么是一个 Skill
 
@@ -61,10 +75,13 @@ python3 tools/install.py --user --update
 
 ```text
 $academic-writer
-根据这些研究材料写英文 Results 和 Discussion。
-先区分已有结果和计划中的分析；不要补数据。
-正文自然、简洁，缺少的证据放在作者待答问题中。
+根据这些实验日志、方法说明和数据写完整英文论文。
+请先确定核心科学问题、贡献及证据组织，再完成正文。
+解释必要设计的理由，按实验要回答的问题组织结果。
+把研发记录放到合适位置；缺少的证据列为作者问题。
 ```
+
+无需手动依次调用多个模块。已有充分论证时会复用；材料允许继续写作时不会停在提纲等待审批。也可只请求 Results、Discussion 或某一章节。
 
 ### 2. 只润色一段
 
@@ -122,7 +139,9 @@ $academic-writer
 
 **一段话：** 读上下文 → 改写 → 比对事实与范围 → 交付。没有必填表格。
 
-**整篇论文或长期返修：** 复用已有项目记录；必要时仅增加一个 `paper-context.md`，集中记录研究问题、重要主张的证据、术语和待解决问题。不强制为每句话建台账。
+**整篇论文或重大重构：** 科学问题 → 方法与论证 → 实验/证据组织 → 正文与补充信息取舍 → 成稿与图表 → 全文文体审查。复用已有项目记录；必要时仅增加一个 `paper-context.md`，记录关键决定、术语与未决事实。
+
+**重新组织一篇工程味较重的稿件：** 直接说“重构为围绕科学问题的论文，允许调整章节与篇幅”。仅说“润色”时会保留原有科学内容；表达修改与研究论证修改有不同授权范围。
 
 **Maverick：** 现有角色负责研究判断和协作，Academic Writer 提供共同写作能力。见 [接入约定](skills/academic-writer/references/maverick.md)。它不绑定某个 Maverick 版本，也不需要另建一个人格。
 
@@ -131,12 +150,15 @@ $academic-writer
 | 路径 | 用途 |
 |---|---|
 | `skills/academic-writer/SKILL.md` | 唯一入口、任务路由与科学含义保护 |
-| `skills/academic-writer/references/` | 12个按需读取的任务/语言模块 |
+| `skills/academic-writer/references/` | 科学论证、任务与语言模块，按范围读取 |
+| `skills/academic-writer/profiles/` | 机器人、神经科学、生物医学、理论与实证配置 |
+| `skills/academic-writer/corpus/` | 真实论文来源、定位、叙事与图表分析 |
 | `skills/academic-writer/assets/` | 可选项目记录与返修模板 |
 | `skills/academic-writer/scripts/manuscript_check.py` | 只读文字检查器 |
 | `tools/install.py` | 用户级、项目级、自定义目录安装与更新 |
 | `tools/validate_package.py` | 包结构、引用路径、元数据和Python语法检查 |
-| `tests/` | 工具集成测试与合成行为案例 |
+| `tools/eval_cases.py` | 分离任务输入和评阅标准；登记输出文件哈希 |
+| `tests/scientific_narrative_cases/` | 完整稿、跨领域、理论、可靠性、局部润色和实验组织案例 |
 
 ## 可选文字检查器
 
@@ -151,14 +173,20 @@ python3 skills/academic-writer/scripts/manuscript_check.py manuscript.tex --json
 
 DOCX/PDF应先由合适工具提取文字。此检查器不代替修订、排版检查或科学审查。
 
+完整重构允许有依据地取舍与搬移信息，数字移出正文可能触发差异提示。应核查该信息的作用与去向，不能为了让检查器返回0而把全部日志塞回论文。
+
 ## 开发验证
 
 ```bash
 python3 tools/validate_package.py
 python3 -m unittest discover -s tests -v
+python3 tools/eval_cases.py list
+python3 tools/eval_cases.py show mobile-navigation
 ```
 
-合成写作案例与实际观察见 [验证记录](docs/validation.md)。区分包结构检查、脚本测试、模型执行案例和实际论文效果；本仓库不把少量样例包装成独立学术验证。
+将 `show` 的任务与原始材料交给新上下文中的写作者；成稿后，在另一个上下文用 `review` 的标准审阅。不要把评阅答案提前给写作者。`check` 只核对交付物存在、编码及哈希，不评估科学质量。
+
+实际执行范围、输出与评阅结论见 [验证记录](docs/validation.md)。区分包结构、脚本测试、模型执行与真实学术效果；少量案例不构成独立学术验证。
 
 ## 来源与许可
 

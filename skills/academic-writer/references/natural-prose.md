@@ -6,6 +6,10 @@ Keep information and argument ahead of surface rhythm. Identify what each senten
 
 Treat the following as contextual questions, not automatic substitutions. Connectors, passive voice and parallel lists can be appropriate. Nothing in this guide identifies authorship.
 
+Surface editing cannot turn a release report into a research paper. For authorized whole-paper reconstruction, first use [scientific-framing](scientific-framing.md) and [academic-genre-review](academic-genre-review.md). For wording-only requests, retain the argument and report a material genre problem separately rather than silently inventing a new study.
+
+Do not replace concrete project jargon with abstract academic jargon. Name the observed relationship, design reason, comparison or limitation directly. A paper should contain reasoned interpretation at the warranted level, not only impeccable logs or a stack of cautious disclaimers.
+
 ## Fifteen checks
 
 | Check | Apply | Preserve / avoid |

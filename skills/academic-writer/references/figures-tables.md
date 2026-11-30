@@ -2,6 +2,8 @@
 
 ## Choose the artifact by its purpose
 
+Use [figure-narrative](figure-narrative.md) to connect a paper's figure sequence to its question, method rationale, decisive evidence and limits before choosing visual forms. This module handles accurate construction and delivery.
+
 Identify the claim, audience, available data and manuscript location. Prefer the simplest form that makes comparison or structure clear. Do not impose panel counts, chart families or decorative layouts.
 
 For numerical findings, use actual data or supplied summary values with known meanings. Use standard plotting/statistical tools for reproducible charts and export an editable/source representation plus an appropriate publication file. Record data file, transformations, exclusions, grouping and uncertainty definitions.
