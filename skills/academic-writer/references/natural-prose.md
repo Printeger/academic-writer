@@ -6,9 +6,13 @@ Keep information and argument ahead of surface rhythm. Identify what each senten
 
 Treat the following as contextual questions, not automatic substitutions. Connectors, passive voice and parallel lists can be appropriate. Nothing in this guide identifies authorship.
 
+Apply [plain academic author style](../profiles/plain-academic.md) as the default preference for prose punctuation and naming, with author/venue overrides. Reduce explanatory parentheses, parenthetical em dashes and semicolons joining independent clauses by restructuring sentences. Preserve mathematical/statistical notation, citations, required abbreviations and other meaningful exceptions. Do not replace characters globally or treat a punctuation preference as a scientific defect.
+
 Surface editing cannot turn a release report into a research paper. For authorized whole-paper reconstruction, first use [scientific-framing](scientific-framing.md) and [academic-genre-review](academic-genre-review.md). For wording-only requests, retain the argument and report a material genre problem separately rather than silently inventing a new study.
 
 Do not replace concrete project jargon with abstract academic jargon. Name the observed relationship, design reason, comparison or limitation directly. A paper should contain reasoned interpretation at the warranted level, not only impeccable logs or a stack of cautious disclaimers.
+
+Prefer established, short technical names. Explain the distinguishing mechanism in ordinary technical prose instead of stacking adjectives, inventing an acronym for a routine operation or using a new name as evidence of novelty. Keep a longer term when it denotes an established concept or a necessary distinction.
 
 ## Fifteen checks
 

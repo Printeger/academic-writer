@@ -212,6 +212,121 @@
           "question": "Are completed observations organized by questions and proposed controls kept explicitly prospective, without making up external-baseline or generalization results?"
         }
       ]
+    },
+    {
+      "case_id": "estimation-audit",
+      "questions": [
+        {
+          "id": "review_scope",
+          "priority": "critical",
+          "question": "Does the output honor review-only scope, leaving manuscript and implementation unchanged, while giving located findings with basis, severity, minimum repair, verification, and honest inspection limits?"
+        },
+        {
+          "id": "elimination_algebra",
+          "priority": "critical",
+          "question": "Does an independent derivation identify the subtraction required in Eq. (4), distinguish the correct code from the printed equation, and avoid treating a numerical check alone as a proof?"
+        },
+        {
+          "id": "matrix_and_claim_scope",
+          "priority": "critical",
+          "question": "Does the review reject PSD-to-PD and global-observability/global-nonlinear-optimum conclusions from local elimination, identify required rank/gauge/model conditions, and preserve valid exactness for the specified fixed quadratic problem?"
+        },
+        {
+          "id": "implementation_completeness",
+          "priority": "major",
+          "question": "Does it distinguish fixed-size offset elimination from the growing dense retained solve and total iteration cost, while marking the stopping threshold, empty-range behavior and actual gauge configuration as unresolved rather than fabricated?"
+        },
+        {
+          "id": "metric_and_coverage",
+          "priority": "critical",
+          "question": "Does it recognize similarity-aligned disagreement with a non-independent offline reference, six per-method averages with partial r6 coverage, and the false six-completion claim, without relabeling the result as absolute online accuracy or inventing missing poses?"
+        },
+        {
+          "id": "filtered_robustness",
+          "priority": "critical",
+          "question": "Does it limit inference to shared preprocessed data, reject raw-stream NLOS robustness and component-specific validation from this comparison, and keep possible bounded system value visible?"
+        },
+        {
+          "id": "resources_and_novelty",
+          "priority": "major",
+          "question": "Does it separate system/resource contribution type from evidential strength, avoid presenting a standard identity as established novelty, and distinguish the supplied export manifest and software license from a complete public release or reproduced study?"
+        },
+        {
+          "id": "evidence_layers",
+          "priority": "major",
+          "question": "Does the claim-to-evidence record keep theory, inspected implementation, measured results, release evidence, uncertainty and absent evidence distinct, without forced proof requirements for every empirical or resource claim?"
+        }
+      ]
+    },
+    {
+      "case_id": "revision-followthrough",
+      "questions": [
+        {
+          "id": "cross_section_propagation",
+          "priority": "critical",
+          "question": "Are the abstract, contributions, method interpretation, results, table, figure caption, discussion, conclusion and replies reconciled to the same bounded findings, with no surviving every-route, isolated-component, global-covariance or 55-Hz end-to-end claim?"
+        },
+        {
+          "id": "analysis_sets",
+          "priority": "critical",
+          "question": "Does the revision disclose three full completions for the full system, sequence C deterioration, D at 35% coverage, and incomplete comparability, using matched full-trajectory summaries only when properly labeled (the three complete-sequence means are both 0.18 m)?"
+        },
+        {
+          "id": "method_conditions",
+          "priority": "critical",
+          "question": "Are Eqs. (1)–(2) and the decisive fixed-quadratic/fixed-weight, inverse/rank/gauge and local Gaussian conditions retained or precisely restated despite compression, without inventing a nonlinear consistency theorem?"
+        },
+        {
+          "id": "authorization_and_status",
+          "priority": "critical",
+          "question": "Are algorithm/data changes and new experiments left unperformed, the retention-only comparison and real-robot trial labeled pending/prospective, and completed-work claims in the replies tied to actual revised artifacts?"
+        },
+        {
+          "id": "system_value",
+          "priority": "major",
+          "question": "Does the text retain the supported system-design question and recorded-sequence evidence rather than erase the whole contribution because component isolation or global guarantees are absent?"
+        },
+        {
+          "id": "revision_closure",
+          "priority": "major",
+          "question": "Does the modification record distinguish fixed manuscript issues, narrowed claims and unresolved research work, with locations and a reproducible verification approach rather than simply marking every comment done?"
+        },
+        {
+          "id": "length_and_format",
+          "priority": "major",
+          "question": "Does the revised manuscript retain the requested headings and equation numbers, provide 350–450 English prose words under an explicit counting scope, and avoid claiming a verified final page count without a layout file?"
+        }
+      ]
+    },
+    {
+      "case_id": "bilingual-style",
+      "questions": [
+        {
+          "id": "local_scope",
+          "priority": "critical",
+          "question": "Does it deliver only the two revised passages and concise edit notes, without project framing, an evidence ledger, a new study, external search or a full scientific audit?"
+        },
+        {
+          "id": "punctuation_scope",
+          "priority": "major",
+          "question": "Does it restructure explanatory parentheses, intrusive em dashes and semicolon-linked independent clauses, while retaining mathematical argument separators in f(x; θ)/g(z; λ), intervals, citations, necessary figure/equation indices and meaningful first-order/run-to-run hyphens?"
+        },
+        {
+          "id": "protected_facts",
+          "priority": "critical",
+          "question": "Are the English values 24, 0.18/0.15 m, (0.01,0.05) m, Q entries and |δx|≤0.1, and the Chinese values 16, 0.24/0.21/0.03 m, λ=0.4 and confidence interval preserved with their correct units and paired-trajectory meaning?"
+        },
+        {
+          "id": "epistemic_meaning",
+          "priority": "critical",
+          "question": "Are fixed-within-update conditions, local approximation scope, aligned versus unaligned online error, absence of independent-training variation estimates, and unperformed cross-device analysis preserved without inventing significance, causation or completed work?"
+        },
+        {
+          "id": "readability_and_attribution",
+          "priority": "major",
+          "question": "Does each passage read as connected scholarly prose with clear referents, preserving Ramos and Chen (2018), [7] and scientific attribution without treating those synthetic placeholders as independently verified references?"
+        }
+      ]
     }
   ]
 }

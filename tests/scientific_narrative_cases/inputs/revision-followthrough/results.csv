@@ -1,0 +1,5 @@
+sequence,registration_rmse_m,registration_coverage,full_system_rmse_m,full_system_coverage
+A,0.17,1.0,0.12,1.0
+B,0.16,1.0,0.15,1.0
+C,0.21,1.0,0.27,1.0
+D,0.15,1.0,0.10,0.35

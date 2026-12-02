@@ -17,6 +17,8 @@ Run after a complete draft or substantial narrative rewrite. This is a reasoned 
 | Is the prose scholarly and natural? | Paragraph purpose, transitions and terminology | Remove empty abstractions, defensive padding and templated rhetoric |
 | Are claims consistent across sections? | Abstract/results/discussion/conclusion/captions | Reconcile scope, uncertainty, comparisons and contribution status |
 
+For a substantive audit, use [claim-evidence-audit](claim-evidence-audit.md) to distinguish theory, implementation and direct evidence. Check consequential formulas with [mathematical-audit](mathematical-audit.md). A natural narrative can still conceal an invalid derivation or a capability absent from the evaluated implementation.
+
 ## Catch failures that surface editing misses
 
 - Workload presented as contribution: “we completed development, deployment and tests.”
@@ -37,6 +39,8 @@ No isolated word proves a genre problem. “Release,” “test,” versions and
 For review-only tasks, report:
 
 **Location → observed feature → why it affects scientific interpretation → evidence needed or smallest revision.**
+
+For a continuing or full review, add severity, verification method and actual status using [revision-workflow](revision-workflow.md). Do not call an issue closed because a paragraph was rewritten. Keep scientific gaps separate from optional style preferences.
 
 For review-and-rewrite tasks, fix supported problems, preserve unresolved scientific gaps, and deliver the revised paper. Do not fabricate an external comparison, theorem, real-world experiment or mechanism to satisfy the review.
 

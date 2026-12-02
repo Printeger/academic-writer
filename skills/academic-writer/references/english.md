@@ -13,7 +13,7 @@ Use concrete subjects and verbs describing the actual action. Replace nominaliza
 - Keep “associated with”, “predicted”, “mediated”, “caused” and “explained” distinct. Check the support for “demonstrated”, “proved”, “robust” and “validated”.
 - Retain evidential hedges. Remove redundancy without erasing uncertainty or different uncertainty sources.
 - Distinguish “no evidence of a difference” from “evidence of no difference”. A p-value above a threshold alone does not establish equivalence.
-- Preserve units, abbreviations, meaningful hyphenation and UK/US spelling. Do not impose a universal ban on hyphens or em dashes.
+- Preserve units, abbreviations, meaningful hyphenation and UK/US spelling. Follow the scoped punctuation preferences in [plain academic author style](../profiles/plain-academic.md); they are not a universal ban on hyphens or a rule identifying AI prose.
 - Use discipline-appropriate participant terminology. Do not assume all subjects are humans or all groups are intervention/control.
 
 ## Information order

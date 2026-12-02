@@ -79,6 +79,49 @@
         "results_subsection",
         "proposed_experiments"
       ]
+    },
+    {
+      "id": "estimation-audit",
+      "title": "Review a range-fusion manuscript and supporting records",
+      "task_path": "inputs/estimation-audit/TASK.md",
+      "input_paths": [
+        "inputs/estimation-audit/manuscript.md",
+        "inputs/estimation-audit/implementation.md",
+        "inputs/estimation-audit/evaluation-record.md",
+        "inputs/estimation-audit/results.csv"
+      ],
+      "expected_artifacts": [
+        "review_report",
+        "claim_evidence_matrix"
+      ]
+    },
+    {
+      "id": "revision-followthrough",
+      "title": "Revise a short system manuscript and respond to reviewers",
+      "task_path": "inputs/revision-followthrough/TASK.md",
+      "input_paths": [
+        "inputs/revision-followthrough/manuscript.md",
+        "inputs/revision-followthrough/reviewer-comments.md",
+        "inputs/revision-followthrough/study-record.md",
+        "inputs/revision-followthrough/results.csv"
+      ],
+      "expected_artifacts": [
+        "revised_manuscript",
+        "response_letter",
+        "revision_record"
+      ]
+    },
+    {
+      "id": "bilingual-style",
+      "title": "Local Chinese and English technical-prose editing",
+      "task_path": "inputs/bilingual-style/TASK.md",
+      "input_paths": [
+        "inputs/bilingual-style/passages.md"
+      ],
+      "expected_artifacts": [
+        "revised_passages",
+        "change_notes"
+      ]
     }
   ]
 }

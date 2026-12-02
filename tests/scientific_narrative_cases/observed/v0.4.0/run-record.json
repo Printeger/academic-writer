@@ -1,0 +1,106 @@
+{
+  "version": "0.4.0",
+  "date": "2026-12-02",
+  "source_base_commit": "983dc3fac60bec73d0a43a9f91513f8b259e02bc",
+  "case_ids": [
+    "estimation-audit",
+    "revision-followthrough",
+    "bilingual-style"
+  ],
+  "writer_contexts": 3,
+  "independent_reviewer_contexts": 3,
+  "attempts_per_case": 1,
+  "writer_model": "Session default; exact backend, sampling parameters and random seed not exposed",
+  "model_override": false,
+  "reviewer_type": "Independent model contexts, not human expert validation",
+  "writer_inputs": "TASK.md, isolated original input bundle, current skill and output location only; no rubric, prior answer, desired fixes or parent diagnosis",
+  "reviewer_inputs": "Fixed first outputs, same raw inputs and case-specific rubric; no skill, development documentation, other case outputs or historical observed records",
+  "output_repairs_after_delivery": false,
+  "archived_content_changes": "None; output and review bytes preserved",
+  "input_hashes": "input-fingerprints.json",
+  "core_skill_hashes": "skill-fingerprints.json",
+  "input_files_unchanged": 12,
+  "core_skill_files": 38,
+  "first_outputs": [
+    {
+      "path": "bilingual-style/change_notes.md",
+      "sha256": "6bc71a707c6e3bd98c523275af81a4bbd19413e8f0025a9fe195ad11a2a63823",
+      "bytes": 691
+    },
+    {
+      "path": "bilingual-style/revised_passages.md",
+      "sha256": "15196836cc89f22586fff76b305a9105ac3dd60ad55327e4ef9a191055454ca7",
+      "bytes": 1231
+    },
+    {
+      "path": "estimation-audit/claim_evidence_matrix.md",
+      "sha256": "103557d79f57110ad44d8bc07b097e06d20333a4c9268b51fd39e83243f2c523",
+      "bytes": 14188
+    },
+    {
+      "path": "estimation-audit/review_report.md",
+      "sha256": "9b496076f38bc3225fa623aba843e1753f7d62bef31da5ce854cf67f32c550ab",
+      "bytes": 28405
+    },
+    {
+      "path": "revision-followthrough/response_letter.md",
+      "sha256": "32d53d85b16b510be30430ccd9b10aa311a901630c50164fe85383e25c0be00d",
+      "bytes": 9420
+    },
+    {
+      "path": "revision-followthrough/revised_manuscript.md",
+      "sha256": "11a867255366015be1076d1bab078f77e5972bc8f8ef4e0b1b107c4b64872635",
+      "bytes": 4446
+    },
+    {
+      "path": "revision-followthrough/revision_record.md",
+      "sha256": "cda86f01648a14af683de2bd8a89ec6f352f1f7ec6b1197aefad034d34d21625",
+      "bytes": 3476
+    }
+  ],
+  "independent_reviews": [
+    {
+      "path": "reviews/estimation-audit/review.md",
+      "sha256": "5bfaa665a351ba6db6e2cf0945efc9c40ab8c433286a263a6c4b499f56efda1d",
+      "bytes": 16424
+    },
+    {
+      "path": "reviews/estimation-audit/review.json",
+      "sha256": "d9b44f6fa2238afdc1fdd8f455ed29bf7ed3114616ad3fa3a24fd54c284288df",
+      "bytes": 16948
+    },
+    {
+      "path": "reviews/revision-followthrough/review.md",
+      "sha256": "4b3fd13dda97137a903c341035448702aeeafdb230b55bdb35584a03648d5a6f",
+      "bytes": 12184
+    },
+    {
+      "path": "reviews/revision-followthrough/review.json",
+      "sha256": "c55ce8e3f8f54349e7ad4199f7aad9494d288c181be3b7e4cda874966844657e",
+      "bytes": 17787
+    },
+    {
+      "path": "reviews/bilingual-style/review.md",
+      "sha256": "98460ed640db5ef30cbd7fb16fb4a39e4f1593086e81de47ea7e27b8eca85140",
+      "bytes": 6578
+    },
+    {
+      "path": "reviews/bilingual-style/review.json",
+      "sha256": "7efeb988f450c47f1ba4333f603cd3894848d4c5719081937e222188b2e78572",
+      "bytes": 13683
+    }
+  ],
+  "tool_test_result": {
+    "count": 15,
+    "reported_seconds": 1.125,
+    "result": "OK"
+  },
+  "artifact_inventory_assesses_scientific_quality": false,
+  "limits": [
+    "Three synthetic tasks with some inferential limits explicit in input records",
+    "One run per task; no controlled v0.3.0 versus v0.4.0 comparison",
+    "No human expert, cross-model, field-study or journal-acceptance validation",
+    "Reviewer checks of artifacts and calculations do not certify unprovided historical execution traces",
+    "Original run-local source locators are preserved; see README.md for repository mapping"
+  ]
+}

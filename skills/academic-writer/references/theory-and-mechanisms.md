@@ -16,6 +16,14 @@ Do not promote an observation to a theorem, or a local code check to a community
 
 Before strengthening a claim, fill: `claim | type | system/population | assumptions | input/intervention class | proof/test | rival explanation/counterexample | conclusion scope`. If a necessary element is missing, narrow the wording or state what is still needed. Preserve existing evidence; do not invent experiments or proofs.
 
+## Decide whether a formal statement helps
+
+Use a theorem, proposition, lemma or corollary when a precise result and its conditions carry the argument or provide a useful step that readers need to distinguish from surrounding explanation. Judge its scientific or logical role, not the number of formal environments. A supporting lemma need not be a separate novelty claim.
+
+For each formal statement, check what it establishes, why the paper needs it, whether its assumptions and quantifiers are explicit, and whether the proof supports exactly that conclusion. Use [mathematical-audit](mathematical-audit.md) to independently check the derivation and implementation relation. A proof sketch or numerical check must retain its actual status.
+
+Present standard identities, routine optimization steps and implementation consistency as attributed background or ordinary derivation when that is clearer. Do not rename a standard identity as a new theorem, invent terminology to imply novelty, or convert an empirical observation into a proved result. If removing a formal environment, retain the necessary assumptions, derivation and references. Keep a genuine theoretical contribution visible even in an empirically oriented paper.
+
 ## Observability and indistinguishability
 
 1. Specify the state, unknown quantity, dynamics, observation function, noise model, initial-state knowledge, input history and observation horizon. Separate instantaneous sensing from inference from a sequence.

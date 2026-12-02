@@ -6,6 +6,8 @@
 
 Select two or three papers by article type, reasoning task and domain rather than prestige alone. A systems/resource paper may be a better guide for a dataset contribution than an unrelated mechanistic paper in a higher-impact venue.
 
+Honor a preference for established or earlier exemplars as a selection preference, not a claim that publication date proves human authorship or quality. Use current, relevant literature to assess novelty even when older papers guide prose and narrative. Add newly inspected exemplars only with their actual access scope and source locators.
+
 For each selected record, use its specific source locations and access notes. Ask how it introduces the question, connects methods to a difficulty, selects evidence, interprets limitations and makes figures do analytical work. Transfer those reasoning moves, not exact phrases, claims or experimental requirements.
 
 Profiles separate source-derived observations from editorial recommendations. Source examples do not establish a mandatory passive-voice ratio, section order, seed count, figure count or journal acceptance requirement.

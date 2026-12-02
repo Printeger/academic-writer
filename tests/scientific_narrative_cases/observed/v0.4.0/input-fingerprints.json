@@ -1,0 +1,62 @@
+[
+  {
+    "path": "bilingual-style/TASK.md",
+    "sha256": "7adaf180813f70a11155d6bac1af5a6206d4f435b1778dcaed50a58de4357f57",
+    "bytes": 485
+  },
+  {
+    "path": "bilingual-style/passages.md",
+    "sha256": "59d9760bb4b32204668c533c89c5eebee0f7ddd7f039b815e5c835b57d9a0f78",
+    "bytes": 1279
+  },
+  {
+    "path": "estimation-audit/TASK.md",
+    "sha256": "de534396ed0ee5759e91b50b37a97bb10f2125056c234c53a1410326057e8190",
+    "bytes": 474
+  },
+  {
+    "path": "estimation-audit/evaluation-record.md",
+    "sha256": "e1046d4865af61ba943d5363f9666295973fb48040d120d2ba3a691c78239242",
+    "bytes": 1664
+  },
+  {
+    "path": "estimation-audit/implementation.md",
+    "sha256": "e9c7b4f29b2606f337651c016a18366f5632f7c8764d2dcb9e0b520a1e32b276",
+    "bytes": 1202
+  },
+  {
+    "path": "estimation-audit/manuscript.md",
+    "sha256": "459ab6817ae4cfc3c3f3954bcf8fb86942cf9ced2ae9cf5721453fc533ddfadd",
+    "bytes": 4175
+  },
+  {
+    "path": "estimation-audit/results.csv",
+    "sha256": "7f301a8cee924c2d9b9d90a035a0461bf1206c35800084392e8124667426e4e1",
+    "bytes": 204
+  },
+  {
+    "path": "revision-followthrough/TASK.md",
+    "sha256": "061c73a1a315097f16e5fcc84eb32191f0ea560c3926c2b98290c8affab9d52c",
+    "bytes": 561
+  },
+  {
+    "path": "revision-followthrough/manuscript.md",
+    "sha256": "13b186ab5c2f41092269b82a7c7a858d167d3a73584bb412bf154db03e04d726",
+    "bytes": 4155
+  },
+  {
+    "path": "revision-followthrough/results.csv",
+    "sha256": "b1cf783a8d4754c41f3294c15b2b7daf6b577a05dbf2dade97ec5a6e28ec3593",
+    "bytes": 172
+  },
+  {
+    "path": "revision-followthrough/reviewer-comments.md",
+    "sha256": "f81074adcc2e929b96eeea0c15e078619ab773ddc5b1995b4746fd8174acc688",
+    "bytes": 813
+  },
+  {
+    "path": "revision-followthrough/study-record.md",
+    "sha256": "3195d628c8021813dab5340e6b30088e90c8c9b7d1bec68fb54f3514cd4a61c1",
+    "bytes": 2063
+  }
+]

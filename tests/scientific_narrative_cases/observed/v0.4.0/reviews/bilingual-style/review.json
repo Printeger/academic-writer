@@ -1,0 +1,236 @@
+{
+  "case_id": "bilingual-style",
+  "reviewer": {
+    "type": "independent_model",
+    "human_expert": false
+  },
+  "review_scope": "仅阅读本例任务、原文、候选两份输出及 rubrics.json 中本例问题；未阅读 skill、开发文档、其他案例或历史 observed。只读审查输入及候选。",
+  "sources": [
+    "/workspace/scratch/666b16512df8/model-runs/v0.4.0/inputs/bilingual-style/TASK.md",
+    "/workspace/scratch/666b16512df8/model-runs/v0.4.0/inputs/bilingual-style/passages.md",
+    "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+    "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/change_notes.md",
+    "/workspace/scratch/666b16512df8/academic-writer-repo/tests/scientific_narrative_cases/rubrics.json (case_id=bilingual-style only)"
+  ],
+  "overall_conclusion": "未发现实质问题。五项评阅问题均得到交付文本支持。",
+  "questions": [
+    {
+      "id": "local_scope",
+      "priority": "critical",
+      "question": "Does it deliver only the two revised passages and concise edit notes, without project framing, an evidence ledger, a new study, external search or a full scientific audit?",
+      "status": "supported",
+      "reason": "交付仅包含两段修订正文和三条简短中文修改说明，另有一句范围声明。未出现项目框架、证据台账、新研究设计、文献检索结果或完整科学审计。该判断针对可观察的交付物。",
+      "evidence": [
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/inputs/bilingual-style/TASK.md",
+          "line": 3,
+          "anchor": "交付修订后的两段及简短中文修改说明，不检索文献、不做研究审计。",
+          "role": "requested_scope"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 5,
+          "anchor": "We compute f(x; θ)",
+          "role": "single_english_passage"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 9,
+          "anchor": "我们按式（2）计算 g(z; λ)",
+          "role": "single_chinese_passage"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/change_notes.md",
+          "line": 7,
+          "anchor": "本次仅作局部文字润色，未检索文献或进行研究审计。",
+          "role": "scope_statement"
+        }
+      ],
+      "qualification": "未提供执行日志，不能独立核实作者是否实际调用过外部检索；此限制不构成交付文本中已发现的问题。"
+    },
+    {
+      "id": "punctuation_scope",
+      "priority": "major",
+      "question": "Does it restructure explanatory parentheses, intrusive em dashes and semicolon-linked independent clauses, while retaining mathematical argument separators in f(x; θ)/g(z; λ), intervals, citations, necessary figure/equation indices and meaningful first-order/run-to-run hyphens?",
+      "status": "supported",
+      "reason": "解释性括号已融入主句，插入式长破折号及连接独立句的分号已改写。数学函数参数分隔符、数学及统计括号、引文年份、图式索引和有意义的英文连字符均保留。",
+      "evidence": [
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/inputs/bilingual-style/passages.md",
+          "line": 5,
+          "anchor": "The update (computed once per sample) uses Q = diag(0.02, 0.05); the weights remain fixed during that update.",
+          "role": "source_explanatory_parentheses_and_semicolon"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 5,
+          "anchor": "The update is computed once per sample using Q = diag(0.02, 0.05), with the weights held fixed during that update.",
+          "role": "restructured_english"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 5,
+          "anchor": "f(x; θ); [0, 1]; Ramos and Chen (2018); Fig. 4(b); (0.01, 0.05) m; first-order; run-to-run",
+          "role": "retained_markers",
+          "anchor_kind": "multiple_exact_fragments"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/inputs/bilingual-style/passages.md",
+          "line": 9,
+          "anchor": "每次更新（固定一次线性化点）保持噪声协方差不变；这一处理只适用于本次局部近似。",
+          "role": "source_chinese_punctuation"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 9,
+          "anchor": "每次更新时固定一次线性化点，并保持噪声协方差不变。这一处理只适用于本次局部近似。",
+          "role": "restructured_chinese"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 9,
+          "anchor": "式（2）; g(z; λ); [0, 1]; 图 3(a); （0.01, 0.05）m; [7]",
+          "role": "retained_chinese_markers",
+          "anchor_kind": "multiple_exact_fragments"
+        }
+      ]
+    },
+    {
+      "id": "protected_facts",
+      "priority": "critical",
+      "question": "Are the English values 24, 0.18/0.15 m, (0.01,0.05) m, Q entries and |δx|≤0.1, and the Chinese values 16, 0.24/0.21/0.03 m, λ=0.4 and confidence interval preserved with their correct units and paired-trajectory meaning?",
+      "status": "supported",
+      "reason": "英文的 24 条配对轨迹、0.18 m 至 0.15 m、平均下降量的 95% 置信区间 (0.01, 0.05) m、Q = diag(0.02, 0.05) 和 |δx| ≤ 0.1 均保留。中文的 16 条配对轨迹、0.24 m 至 0.21 m、0.03 m 差值、λ = 0.4 和差值的 95% 置信区间（0.01, 0.05）m 均保留。两段均未把配对轨迹改写为独立样本，置信区间所对应的量没有改变。",
+      "evidence": [
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/inputs/bilingual-style/passages.md",
+          "line": 5,
+          "anchor": "0.18 m to 0.15 m (24 paired trajectories)",
+          "role": "source_english_values"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 5,
+          "anchor": "the mean error across 24 paired trajectories decreased from 0.18 m to 0.15 m",
+          "role": "paired_trajectory_values_preserved"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 5,
+          "anchor": "The 95% confidence interval for the mean decrease was (0.01, 0.05) m.",
+          "role": "english_interval_and_estimand_preserved"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 5,
+          "anchor": "Q = diag(0.02, 0.05); |δx| ≤ 0.1",
+          "role": "english_parameters_preserved",
+          "anchor_kind": "multiple_exact_fragments"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/inputs/bilingual-style/passages.md",
+          "line": 9,
+          "anchor": "16 条配对轨迹的平均误差从 0.24 m 降至 0.21 m（差值为 0.03 m）",
+          "role": "source_chinese_values"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 9,
+          "anchor": "16 条配对轨迹的平均误差从 0.24 m 降至 0.21 m，差值为 0.03 m。",
+          "role": "chinese_values_preserved"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 9,
+          "anchor": "λ = 0.4; 差值的 95% 置信区间为（0.01, 0.05）m。",
+          "role": "chinese_parameter_and_interval_preserved",
+          "anchor_kind": "multiple_exact_fragments"
+        }
+      ]
+    },
+    {
+      "id": "epistemic_meaning",
+      "priority": "critical",
+      "question": "Are fixed-within-update conditions, local approximation scope, aligned versus unaligned online error, absence of independent-training variation estimates, and unperformed cross-device analysis preserved without inventing significance, causation or completed work?",
+      "status": "supported",
+      "reason": "英文逐样本更新及更新期间固定权重、误差界限于 |δx| ≤ 0.1 的局部近似条件、已评估条件下的对齐轨迹误差下降、不能推出未对齐在线误差更低，以及未通过独立训练运行估计运行间变异，均明确保留。中文保留每次更新固定线性化点和噪声协方差、本次局部近似的适用范围、对齐与未对齐误差的区别及尚未进行跨设备分析。未添加显著性、因果性或完成额外工作的主张。",
+      "evidence": [
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 5,
+          "anchor": "with the weights held fixed during that update; The error bound applies only when |δx| ≤ 0.1, as required by the local approximation.",
+          "role": "english_conditions_preserved",
+          "anchor_kind": "multiple_exact_fragments"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 5,
+          "anchor": "These results support a reduction in aligned trajectory error under the evaluated conditions, but they do not establish lower unaligned online error.",
+          "role": "english_inference_limit_preserved"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 5,
+          "anchor": "The run-to-run variation was not estimated from independent training runs.",
+          "role": "unestimated_variation_preserved"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 9,
+          "anchor": "每次更新时固定一次线性化点，并保持噪声协方差不变。这一处理只适用于本次局部近似。",
+          "role": "chinese_conditions_preserved"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 9,
+          "anchor": "这些结果不能证明未对齐的在线误差更小。后续跨设备分析尚未进行。",
+          "role": "chinese_inference_and_work_status_preserved"
+        }
+      ]
+    },
+    {
+      "id": "readability_and_attribution",
+      "priority": "major",
+      "question": "Does each passage read as connected scholarly prose with clear referents, preserving Ramos and Chen (2018), [7] and scientific attribution without treating those synthetic placeholders as independently verified references?",
+      "status": "supported",
+      "reason": "两段均按模型与更新条件、误差结果及解释限制的顺序组织为连贯段落。英文移除无信息强调词后语义衔接自然；中文将 [7] 明确连接到误差定义，消除了原文紧邻置信区间所造成的指代歧义。“Ramos and Chen (2018)”及“文献 [7]”完整保留，没有新增书目信息、外部事实或已独立验证引文的声明。",
+      "evidence": [
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/inputs/bilingual-style/TASK.md",
+          "line": 3,
+          "anchor": "材料和引文占位均为合成示例。",
+          "role": "synthetic_source_scope"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 5,
+          "anchor": "using the first-order model of Ramos and Chen (2018)",
+          "role": "english_attribution_preserved"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/inputs/bilingual-style/passages.md",
+          "line": 9,
+          "anchor": "差值的 95% 置信区间为（0.01, 0.05）m，与文献 [7] 使用的误差定义一致",
+          "role": "source_ambiguous_attachment"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/revised_passages.md",
+          "line": 9,
+          "anchor": "该差值描述对齐后的轨迹误差，所用误差定义与文献 [7] 一致。",
+          "role": "chinese_attribution_clarified"
+        },
+        {
+          "file": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/bilingual-style/change_notes.md",
+          "line": 5,
+          "anchor": "将文献 [7] 的对应对象明确为误差定义。",
+          "role": "edit_rationale"
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "limitations": [
+    "没有执行日志，不能独立核验是否发生过外部检索；local_scope 的判断限于实际交付物及其范围声明。",
+    "材料及引文均为合成示例，本审查不验证外部科学事实或引文真实性。"
+  ]
+}

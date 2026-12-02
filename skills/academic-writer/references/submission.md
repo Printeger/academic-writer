@@ -20,6 +20,10 @@ Do not invent declarations or approvals. Draft from supplied facts and list miss
 
 Inspect the file/version being submitted, not an earlier draft. Reconcile abstract/body/captions/tables, references, abbreviations, labels and unresolved author queries. Check tracked changes and anonymization only against the user's intended submission state. Preserve the original when a change could remove required revision evidence.
 
+When shortening, use the compression check in [revision-workflow](revision-workflow.md). Preserve decisive assumptions, metric/analysis-set definitions, uncertainty and material limitations. Remove repetition and relocate appropriate supporting detail before cutting the argument. Honor actual limits without inventing a universal page budget. A formatted manuscript with unresolved central validity or support issues is not scientifically ready.
+
+Check code/data availability statements against [reproducibility](reproducibility.md), using actual accessible content and clearly distinguished author-reported status. Do not mark a release or reproduction complete from a link alone.
+
 For LaTeX/Word/PDF, use available appropriate tools to compile/render and inspect when that is part of the deliverable. Report an unavailable build or incomplete rendering as unperformed. A text check is not a successful compiled document.
 
 ## Delivery

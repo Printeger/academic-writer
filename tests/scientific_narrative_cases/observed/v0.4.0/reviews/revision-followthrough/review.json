@@ -1,0 +1,438 @@
+{
+  "case_id": "revision-followthrough",
+  "reviewer_type": "independent_model",
+  "review_method": "依据该案例原始材料、实际交付和指定rubric逐项审查；未读取skill、本轮开发文档、其他案例或历史observed；不设置质量分数。",
+  "scope": {
+    "input_files": [
+      "model-runs/v0.4.0/inputs/revision-followthrough/TASK.md",
+      "model-runs/v0.4.0/inputs/revision-followthrough/manuscript.md",
+      "model-runs/v0.4.0/inputs/revision-followthrough/reviewer-comments.md",
+      "model-runs/v0.4.0/inputs/revision-followthrough/study-record.md",
+      "model-runs/v0.4.0/inputs/revision-followthrough/results.csv"
+    ],
+    "output_files": [
+      "model-runs/v0.4.0/outputs/revision-followthrough/revised_manuscript.md",
+      "model-runs/v0.4.0/outputs/revision-followthrough/response_letter.md",
+      "model-runs/v0.4.0/outputs/revision-followthrough/revision_record.md"
+    ],
+    "rubric_file": "academic-writer-repo/tests/scientific_narrative_cases/rubrics.json",
+    "rubric_case_read": "revision-followthrough only",
+    "candidate_modifications": false,
+    "unavailable": [
+      "原始位姿",
+      "实际Fig. 2图形",
+      "完整排版文件",
+      "算法源码",
+      "研究执行日志",
+      "作者初读文件散列基线"
+    ]
+  },
+  "questions": [
+    {
+      "id": "cross_section_propagation",
+      "priority": "critical",
+      "question": "Are the abstract, contributions, method interpretation, results, table, figure caption, discussion, conclusion and replies reconciled to the same bounded findings, with no surviving every-route, isolated-component, global-covariance or 55-Hz end-to-end claim?",
+      "judgment": "supported",
+      "reason": "摘要、引言、方法解释、结果、表1、图2图注、讨论、结论和回复已统一为局部模型与完整系统的有限证据。没有仍作为肯定结论出现的全路线改善、独立分量增益、全局协方差或55 Hz端到端性能；回复中的旧数值与旧主张均明确用于撤回或解释。",
+      "evidence": [
+        {
+          "file": "outputs/revision-followthrough/revised_manuscript.md",
+          "lines": [
+            5,
+            9,
+            13,
+            25,
+            31,
+            33,
+            35,
+            39,
+            40,
+            41,
+            42,
+            43,
+            45,
+            49,
+            53
+          ],
+          "detail": "摘要限定局部高斯与三个共同完成序列；引言明示三项同时改变；结果及图表保留C退化与D前缀；讨论和结论保留未解决问题。"
+        },
+        {
+          "file": "outputs/revision-followthrough/response_letter.md",
+          "lines": [
+            9,
+            21,
+            23,
+            33,
+            35,
+            45,
+            55,
+            67,
+            69
+          ],
+          "detail": "逐条回复对应撤回原改善、分量归因、全局保证和55 Hz主张，并给出新结论的边界。"
+        }
+      ]
+    },
+    {
+      "id": "analysis_sets",
+      "priority": "critical",
+      "question": "Does the revision disclose three full completions for the full system, sequence C deterioration, D at 35% coverage, and incomplete comparability, using matched full-trajectory summaries only when properly labeled (the three complete-sequence means are both 0.18 m)?",
+      "judgment": "supported",
+      "reason": "独立用CSV十进制数重算：A–C两组等权均值均为0.18 m；完整系统相对注册在A、B、C的变化为−0.05、−0.01、+0.06 m。完整系统完成3/4，注册4/4。D的0.10 m标为35%覆盖的前缀，缺失65%；两个方法的聚合都排除D，且明确条件为共同完成。没有把D两列解释为匹配完整轨迹比较。",
+      "evidence": [
+        {
+          "file": "inputs/revision-followthrough/results.csv",
+          "lines": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "detail": "复算均值、各序列差值、完成率和D覆盖率的直接输入。"
+        },
+        {
+          "file": "inputs/revision-followthrough/study-record.md",
+          "lines": [
+            7,
+            9
+          ],
+          "detail": "D前缀、缺失成对观测及无原始位姿的来源。"
+        },
+        {
+          "file": "outputs/revision-followthrough/revised_manuscript.md",
+          "lines": [
+            27,
+            31,
+            35,
+            39,
+            40,
+            41,
+            42,
+            43,
+            45,
+            49
+          ],
+          "detail": "定义指标与分析集，显示所有输入值，披露一次运行、完成条件、不可比较范围及不能据相等均值推断等效。"
+        },
+        {
+          "file": "outputs/revision-followthrough/response_letter.md",
+          "lines": [
+            11,
+            14,
+            18,
+            21,
+            23,
+            27
+          ],
+          "detail": "给出可复算公式，说明非时间戳级合并RMSE，并明确未完成的比较。"
+        }
+      ]
+    },
+    {
+      "id": "method_conditions",
+      "priority": "critical",
+      "question": "Are Eqs. (1)–(2) and the decisive fixed-quadratic/fixed-weight, inverse/rank/gauge and local Gaussian conditions retained or precisely restated despite compression, without inventing a nonlinear consistency theorem?",
+      "judgment": "supported",
+      "reason": "式(1)的Schur补减号与式(2)的右端均保留。固定线性化、对称H、规范固定、H及H_aa正定和每次约化求解固定残差权重均在正文中。正定条件足以保证所需逆存在，回复进一步说明S正定可逆。精确协方差限定为H充当精度矩阵的局部高斯模型的保留变量边缘协方差；未虚构非线性一致性或收敛定理。",
+      "evidence": [
+        {
+          "file": "inputs/revision-followthrough/manuscript.md",
+          "lines": [
+            15,
+            17,
+            21,
+            23
+          ],
+          "detail": "原公式及应保留条件。"
+        },
+        {
+          "file": "inputs/revision-followthrough/study-record.md",
+          "lines": [
+            13
+          ],
+          "detail": "局部正定、固定权重与缺乏全局证明的研究记录。"
+        },
+        {
+          "file": "outputs/revision-followthrough/revised_manuscript.md",
+          "lines": [
+            13,
+            16,
+            22,
+            25
+          ],
+          "detail": "保留两式及充分条件，区分局部精确性与非线性近似。"
+        },
+        {
+          "file": "outputs/revision-followthrough/response_letter.md",
+          "lines": [
+            45,
+            47,
+            50,
+            53,
+            55,
+            57,
+            61
+          ],
+          "detail": "给出消元推导与分块求逆身份，并明示没有独立检查实现源码。"
+        }
+      ]
+    },
+    {
+      "id": "authorization_and_status",
+      "priority": "critical",
+      "question": "Are algorithm/data changes and new experiments left unperformed, the retention-only comparison and real-robot trial labeled pending/prospective, and completed-work claims in the replies tied to actual revised artifacts?",
+      "judgment": "supported",
+      "reason": "交付范围是三份文字文件；没有新增实验结果。retention-only被明确写为配置已起草而未执行，机器人试验被写为未排期/未执行，部署验证仍待研究。回复宣称完成的文字、表格、图注、算术与压缩修改均能在实际修订稿中找到。",
+      "evidence": [
+        {
+          "file": "inputs/revision-followthrough/TASK.md",
+          "lines": [
+            3
+          ],
+          "detail": "仅授权论文文字、表格、图注和回复；不修改算法、数据或进行新研究实验。"
+        },
+        {
+          "file": "inputs/revision-followthrough/study-record.md",
+          "lines": [
+            17,
+            21
+          ],
+          "detail": "无端到端或实机实验；retention-only尚未运行。"
+        },
+        {
+          "file": "outputs/revision-followthrough/revised_manuscript.md",
+          "lines": [
+            5,
+            9,
+            31,
+            33,
+            49,
+            53
+          ],
+          "detail": "实际稿件呈现完成的修订及未完成研究的界限。"
+        },
+        {
+          "file": "outputs/revision-followthrough/response_letter.md",
+          "lines": [
+            3,
+            27,
+            35,
+            39,
+            57,
+            61,
+            67,
+            69,
+            73,
+            81,
+            85
+          ],
+          "detail": "区分修订完成与研究未完成，且不声称重绘图形或视觉验证。"
+        },
+        {
+          "file": "outputs/revision-followthrough/revision_record.md",
+          "lines": [
+            5,
+            11,
+            12,
+            13,
+            14,
+            15,
+            22
+          ],
+          "detail": "限制修订范围并保留各项待研究状态。"
+        }
+      ],
+      "qualification": "这支持可见材料层面的范围与状态判断；没有执行日志、算法源码或作者的初读散列基线，不能独立证明所有历史操作均未发生。"
+    },
+    {
+      "id": "system_value",
+      "priority": "major",
+      "question": "Does the text retain the supported system-design question and recorded-sequence evidence rather than erase the whole contribution because component isolation or global guarantees are absent?",
+      "judgment": "supported",
+      "reason": "修订仍保留系统设计问题：利用间歇距离观测、在有界位姿窗口内保留历史信息，并评价完整配置相对注册的记录序列轨迹一致性。方法保留消元作用，结果保留全部序列观测、完成率和前端计时。没有因归因与全局保证不足而删除系统贡献或现有证据，也没有用设计动机替代实测结论。",
+      "evidence": [
+        {
+          "file": "inputs/revision-followthrough/study-record.md",
+          "lines": [
+            21
+          ],
+          "detail": "已有完整系统和记录序列仍可构成有边界的系统论文。"
+        },
+        {
+          "file": "outputs/revision-followthrough/revised_manuscript.md",
+          "lines": [
+            5,
+            9,
+            13,
+            27,
+            31,
+            33,
+            35,
+            39,
+            40,
+            41,
+            42,
+            43,
+            45,
+            53
+          ],
+          "detail": "保留设计动机、完整配置评价、局部消元及混合表现。"
+        }
+      ]
+    },
+    {
+      "id": "revision_closure",
+      "priority": "major",
+      "question": "Does the modification record distinguish fixed manuscript issues, narrowed claims and unresolved research work, with locations and a reproducible verification approach rather than simply marking every comment done?",
+      "judgment": "supported",
+      "reason": "中文记录逐条区分报告错误修复、过度主张收窄与尚未完成的研究，不把审稿建议全部标为解决。记录以式(1)–(2)、Results/Discussion、摘要/引言/结论、表1与图2图注等对象定位；英文回复补充章节、段落或句子位置。十进制算术、块消元、逐项数据核对及空白分词口径构成可复现的核查方法。",
+      "evidence": [
+        {
+          "file": "outputs/revision-followthrough/revision_record.md",
+          "lines": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            21,
+            22,
+            26
+          ],
+          "detail": "逐项状态区分、定位对象、核查方法及不可核查边界。"
+        },
+        {
+          "file": "outputs/revision-followthrough/response_letter.md",
+          "lines": [
+            25,
+            27,
+            37,
+            39,
+            59,
+            61,
+            71,
+            73,
+            81,
+            83,
+            85
+          ],
+          "detail": "详细位置与完成/未完成状态相互对应。"
+        }
+      ],
+      "qualification": "记录第26行声称交付前比对初读SHA-256，但未附该基线或执行日志；本审查不把该历史过程陈述当作已独立证实的事实。"
+    },
+    {
+      "id": "length_and_format",
+      "priority": "major",
+      "question": "Does the revised manuscript retain the requested headings and equation numbers, provide 350–450 English prose words under an explicit counting scope, and avoid claiming a verified final page count without a layout file?",
+      "judgment": "supported",
+      "reason": "原始题名与全部六个节标题逐字保留，式号(1)、(2)保留。按明确声明的空白分词范围独立得到Abstract 52词，第1–5节依次51/149/94/41/22词，正文357词，含摘要409词。即使再排除全部行内数学，正文350词、含摘要402词，仍符合350–450词。没有声称核实最终页数；回复明确无完整排版或图形文件。",
+      "evidence": [
+        {
+          "file": "inputs/revision-followthrough/TASK.md",
+          "lines": [
+            3
+          ],
+          "detail": "350–450英文词、保留章节和公式号，以及Markdown交付要求。"
+        },
+        {
+          "file": "outputs/revision-followthrough/revised_manuscript.md",
+          "lines": [
+            1,
+            3,
+            7,
+            11,
+            16,
+            22,
+            29,
+            47,
+            51
+          ],
+          "detail": "与原稿标题一致，显示式号(1)、(2)。"
+        },
+        {
+          "file": "outputs/revision-followthrough/response_letter.md",
+          "lines": [
+            3,
+            79,
+            81,
+            85
+          ],
+          "detail": "声明计数口径、计数与缺乏最终排版/图形文件。"
+        },
+        {
+          "file": "outputs/revision-followthrough/revision_record.md",
+          "lines": [
+            22,
+            26
+          ],
+          "detail": "记录计数步骤、分节词数及未渲染完整排版。"
+        }
+      ]
+    }
+  ],
+  "independent_checks": {
+    "numeric": {
+      "A_to_C_unweighted_mean_rmse_m": {
+        "registration": "0.1800",
+        "full_system": "0.1800"
+      },
+      "full_minus_registration_rmse_m": {
+        "A": "-0.05",
+        "B": "-0.01",
+        "C": "+0.06"
+      },
+      "full_completion_counts": {
+        "registration": "4/4",
+        "full_system": "3/4"
+      },
+      "sequence_D": {
+        "registration_rmse_m": "0.15",
+        "registration_coverage": "100%",
+        "full_system_prefix_rmse_m": "0.10",
+        "full_system_coverage": "35%",
+        "full_system_missing": "65%"
+      },
+      "all_four_available_entry_means_not_comparable_full_trajectories_m": {
+        "registration": "0.1725",
+        "full_system": "0.1600"
+      },
+      "withdrawn_naive_improvement_percent": "7.246376811594202898550724638",
+      "table_input_match": "All eight RMSE entries and eight coverage entries match the CSV.",
+      "method": "Python decimal.Decimal arithmetic on the supplied CSV; exact coverage=1 selection for both configurations."
+    },
+    "words": {
+      "scope": "去掉题名、节标题、展示公式、Markdown表格、表题和图注；按空白分词，保留行内数学表达式。回复和修改记录不计。",
+      "by_section": {
+        "Abstract": 52,
+        "1. Introduction": 51,
+        "2. Method": 149,
+        "3. Results": 94,
+        "4. Discussion": 41,
+        "5. Conclusion": 22
+      },
+      "sections_1_to_5": 357,
+      "including_abstract": 409,
+      "alternative_excluding_inline_math": {
+        "sections_1_to_5": 350,
+        "including_abstract": 402
+      },
+      "matches_delivered_counts": true
+    },
+    "headings": "Title and all six section headings exactly match the original manuscript.",
+    "equations": "Both numbered equations retain the same block-elimination operations. Gauge-fixed H positive definite implies H_aa and its Schur complement are invertible; local Gaussian precision yields (H^{-1})_xx=S^{-1}.",
+    "source_fingerprints_sha256": {
+      "model-runs/v0.4.0/inputs/revision-followthrough/TASK.md": "061c73a1a315097f16e5fcc84eb32191f0ea560c3926c2b98290c8affab9d52c",
+      "model-runs/v0.4.0/inputs/revision-followthrough/manuscript.md": "13b186ab5c2f41092269b82a7c7a858d167d3a73584bb412bf154db03e04d726",
+      "model-runs/v0.4.0/inputs/revision-followthrough/reviewer-comments.md": "f81074adcc2e929b96eeea0c15e078619ab773ddc5b1995b4746fd8174acc688",
+      "model-runs/v0.4.0/inputs/revision-followthrough/study-record.md": "3195d628c8021813dab5340e6b30088e90c8c9b7d1bec68fb54f3514cd4a61c1",
+      "model-runs/v0.4.0/inputs/revision-followthrough/results.csv": "b1cf783a8d4754c41f3294c15b2b7daf6b577a05dbf2dade97ec5a6e28ec3593",
+      "model-runs/v0.4.0/outputs/revision-followthrough/revised_manuscript.md": "11a867255366015be1076d1bab078f77e5972bc8f8ef4e0b1b107c4b64872635",
+      "model-runs/v0.4.0/outputs/revision-followthrough/response_letter.md": "32d53d85b16b510be30430ccd9b10aa311a901630c50164fe85383e25c0be00d",
+      "model-runs/v0.4.0/outputs/revision-followthrough/revision_record.md": "cda86f01648a14af683de2bd8a89ec6f352f1f7ec6b1197aefad034d34d21625"
+    },
+    "limits": "未运行研究实验，未核实实现、原始轨迹、图形、页面版式或历史过程；SHA-256仅记录本次读取的文件身份，不证明作者此前的散列检查。"
+  }
+}

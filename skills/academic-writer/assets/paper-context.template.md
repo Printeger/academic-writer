@@ -10,6 +10,7 @@ Use only for continuing/multi-section work. Delete unused sections; prefer exist
 - Requested deliverable / allowed edit scope:
 - Materials inspected:
 - Author decisions:
+- Author style / venue format / actual length limit and exceptions:
 
 ## Scientific argument
 
@@ -22,10 +23,10 @@ Use only for continuing/multi-section work. Delete unused sections; prefer exist
 
 ## Material claims and evidence
 
-| Claim | Source/version + locator | Scope / provenance | Identity | Source support | Inference | Open issue |
+| Claim and locations | Type / scope | Theory or literature basis | Actual implementation / procedure | Direct evidence and protocol | Support decision / reason | Revision / verification |
 |---|---|---|---|---|---|---|
 
-Provenance: supplied, inspected, reproduced, planned, synthetic. Keep verification layers separate. Do not place this internal table in clean manuscript prose.
+Include source/version + locator and provenance in the relevant cells: supplied, inspected, derived, reproduced, planned or synthetic. Support decisions: supported within scope, partial/overclaim, contradicted, unresolved, not checked or not applicable. Keep citation identity/source support, mathematical checks, implementation status and result reproduction distinct. Do not require every evidence layer for every claim. Do not place this internal table in clean manuscript prose.
 
 ## Evidence organization (when needed)
 
@@ -48,6 +49,8 @@ Record negative findings and dependencies that must remain visible. Do not creat
 
 | Question | Why it matters | Material/action needed | Status |
 |---|---|---|---|
+
+For iterative revisions, add a small issue table here or link one existing review record: location, issue, severity, evidence, correction, verification and state. Do not duplicate the claim matrix. Distinguish revised-awaiting-verification from verified-resolved, and keep deferred scientific work visible.
 
 ## Handoff
 

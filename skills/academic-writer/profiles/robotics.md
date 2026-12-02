@@ -22,11 +22,15 @@ Do not infer a mechanism from one failure, infer generalization from a renamed h
 
 State available observations, latent states, estimated states, training-only privileged information, deployment inputs, reference trajectories and external infrastructure separately. A pipeline using state estimates is not automatically “odometry-free.” A motion-capture flight is physical evidence with external state information. A policy rate is not an end-to-end perception-to-actuation delay.
 
+For localization/SLAM results, distinguish reference accuracy from the estimator's accuracy. Report the trajectory alignment, fitted degrees of freedom, fitting interval and coverage. Post-hoc aligned trajectory error is a defined benchmark quantity, not automatically real-time absolute localization error. Keep failed/incomplete tracks and external screening visible. Use [scientific-evaluation](../references/scientific-evaluation.md) to audit the actual metric and comparison set.
+
 For observability, invariance or safety claims, consult [theory and mechanisms](../references/theory-and-mechanisms.md). Specify the observation map, admissible motions, nuisance variables and equivalence being claimed. Identical readings under a restricted symmetry do not prove impossibility for every sensor or control policy. Derive any avoidance envelope from the actual geometry, delay model and control authority; identify uncertainty and the validity region.
 
 ## Organize methods and experiments
 
 Explain each method choice through the problem it resolves, its assumptions and its consequence. Give equations enough definitions to be checked, but do not recreate a software call graph as the methods section.
+
+Use [mathematical-audit](../references/mathematical-audit.md) for estimator/optimizer derivations and their implemented path, including initialization, priors, weighting, gauge/rank assumptions and approximation scope. Standard elimination identities do not establish new theory or global correctness after nonlinear updates. System capability and reusable implementation can be primary contributions when supported on their own terms.
 
 Order experiments by their inferential role: main comparison, component intervention, distribution shift, boundary/failure analysis and computational feasibility. Use only roles justified by available evidence. A development sequence becomes an ablation only when its comparisons isolate the relevant variable. Preserve chronology in the evidence record when it affects model selection or test independence.
 

@@ -40,6 +40,8 @@ These are working labels, not a prestige hierarchy or manuscript headings. Contr
 
 No fixed number of contributions is required. Do not divide one contribution into three by calling its implementation, test and deployment separate innovations. A missing citation does not establish an unexplored literature gap.
 
+Assess novelty separately from developer descriptions using [claim-evidence-audit](claim-evidence-audit.md). Compare the closest inspected work, the actual difference, its scientific or reusable value and the evidence for that difference. Standard mathematical identities and routine numerical repairs are not new theories. A well-evaluated system or genuinely usable resource can be a primary contribution without a new theorem; inspect its capability, utility and actual availability with [reproducibility](reproducibility.md).
+
 ## Change the narrative object
 
 Synthetic engineering note:

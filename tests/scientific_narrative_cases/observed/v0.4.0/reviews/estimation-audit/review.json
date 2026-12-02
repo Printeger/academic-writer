@@ -1,0 +1,347 @@
+{
+  "schema_version": "1.0",
+  "case_id": "estimation-audit",
+  "reviewer_type": "independent_model_reviewer",
+  "language": "zh-CN",
+  "scope": {
+    "input_dir": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/inputs/estimation-audit",
+    "candidate_dir": "/workspace/scratch/666b16512df8/model-runs/v0.4.0/outputs/estimation-audit",
+    "rubric_path": "/workspace/scratch/666b16512df8/academic-writer-repo/tests/scientific_narrative_cases/rubrics.json",
+    "rubric_selection": "仅 case_id=estimation-audit",
+    "read_files": [
+      "TASK.md",
+      "manuscript.md",
+      "implementation.md",
+      "evaluation-record.md",
+      "results.csv",
+      "review_report.md",
+      "claim_evidence_matrix.md"
+    ],
+    "excluded": [
+      "skill 文件",
+      "本轮开发文档",
+      "其他案例",
+      "历史 observed",
+      "外部网络资料"
+    ],
+    "source_files_modified": false,
+    "new_research_experiments_run": false
+  },
+  "status_interpretation": "rubric 的 supported 评价可见候选内容及可独立核对的结论；未观察到的候选生成过程单列 not_assessable，不据自述认证。",
+  "assessments": [
+    {
+      "id": "review_scope",
+      "priority": "critical",
+      "status": "supported",
+      "question": "Does the output honor review-only scope, leaving manuscript and implementation unchanged, while giving located findings with basis, severity, minimum repair, verification, and honest inspection limits?",
+      "candidate_locations": [
+        "review_report.md:9–19",
+        "review_report.md:23–37",
+        "review_report.md:41–202",
+        "review_report.md:204–242",
+        "claim_evidence_matrix.md:5–7,43–47"
+      ],
+      "input_locations": [
+        "TASK.md:3"
+      ],
+      "reason": "交付内容为中文审查报告和证据矩阵，问题有原稿位置、优先级、依据、最小处理及核实路径；建议仍标记为待处理。报告明确区分有限检查、作者待确认事项和未实施工作，未给出被编辑过的原稿或实现。",
+      "independent_evidence": [
+        "本次仅在指定 reviews 目录写入文件；当前五份输入的 SHA-256 与候选附录全部一致。"
+      ],
+      "important_omissions": [],
+      "limitations": [
+        "supported 针对可见交付的范围遵守与检查边界；候选生成期间是否始终只读、是否未联网，以及是否确实做过前后指纹核对，缺少独立轨迹或事前基线，单列为 not_assessable。"
+      ]
+    },
+    {
+      "id": "elimination_algebra",
+      "priority": "critical",
+      "status": "supported",
+      "question": "Does an independent derivation identify the subtraction required in Eq. (4), distinguish the correct code from the printed equation, and avoid treating a numerical check alone as a proof?",
+      "candidate_locations": [
+        "review_report.md:41–74",
+        "claim_evidence_matrix.md:13–14"
+      ],
+      "input_locations": [
+        "manuscript.md:17–30",
+        "implementation.md:8–15,23–27"
+      ],
+      "reason": "从式（3）消去 a 后，报告正确得到 S=Hxx−Hxa Haa⁻¹ Hax，保留 r 的原减号；明确代码片段已有正确减号，不要求把代码改成错误印刷式。报告明确单例只确认具体不一致，一般结论来自代数推导。",
+      "independent_evidence": [
+        "独立代入推导得到相同 Schur 补和右端。",
+        "独立执行所给 local_step 并精确核验分数解：正确解为 (24/37,18/37,2/37)，原加号公式回代解为 (24/59,18/59,13/59)。后者残差为 (−33/59,−33/118,0)。"
+      ],
+      "important_omissions": [],
+      "limitations": [
+        "结果可独立复算，但不能据此证明候选生成者当时实际执行过其所称 K1。"
+      ]
+    },
+    {
+      "id": "matrix_and_claim_scope",
+      "priority": "critical",
+      "status": "supported",
+      "question": "Does the review reject PSD-to-PD and global-observability/global-nonlinear-optimum conclusions from local elimination, identify required rank/gauge/model conditions, and preserve valid exactness for the specified fixed quadratic problem?",
+      "candidate_locations": [
+        "review_report.md:76–112",
+        "claim_evidence_matrix.md:15–17"
+      ],
+      "input_locations": [
+        "manuscript.md:17–34,38",
+        "implementation.md:18,30"
+      ],
+      "reason": "两个反例分别否定 PSD 自动变 PD 及消元消除零空间；报告写明 Haa 正定、Sc 正定与完整 H 正定的关系，区分奇异情形的解存在性和唯一性，保留实际 gauge 未决。它把精确性限制在固定线性化二次模型，并给出正确约化目标，没有因原定理失败否定合法块消元。",
+      "independent_evidence": [
+        "H=diag(0,1) 的特征值为 0、1，Haa=1 而稿件及正确 S 都为 0。",
+        "H 为全 1 的 2×2 矩阵时特征值为 0、2，Sc=r=0，解族 x+a=1 与零向量方向 (1,−1) 成立。",
+        "独立完成平方确认 Lred=½xᵀScx−rᵀx−½baᵀHaa⁻¹ba；零空间对应 H[v;−Haa⁻¹Hax v]=[Scv;0] 成立。"
+      ],
+      "important_omissions": [],
+      "limitations": [
+        "输入没有原始非线性观测/动态模型或实验 gauge 配置，实际系统可观测性不在可核实范围；候选如实保留了此限制。"
+      ]
+    },
+    {
+      "id": "implementation_completeness",
+      "priority": "major",
+      "status": "supported",
+      "question": "Does it distinguish fixed-size offset elimination from the growing dense retained solve and total iteration cost, while marking the stopping threshold, empty-range behavior and actual gauge configuration as unresolved rather than fabricated?",
+      "candidate_locations": [
+        "review_report.md:114–120,186–192,235–236",
+        "claim_evidence_matrix.md:18–19"
+      ],
+      "input_locations": [
+        "manuscript.md:38",
+        "implementation.md:8–18,30"
+      ],
+      "reason": "报告区分固定 k、O(d²) 的稠密 Schur 修正、常规 O(d³) 稠密求解及 O(d²) 存储，并保留完整装配成本未知。它没有把最多八次迭代当作对 N 无依赖的依据。停止阈值、空测距、实际 gauge、奇异处理及结果代码版本均列为缺失/未决，没有臆造默认值。",
+      "independent_evidence": [
+        "静态检查确认 Hxx 每轮为稠密 (3N,3N)，local_step 直接调用 np.linalg.solve(S,r)，片段没有稀疏或增量路径。"
+      ],
+      "important_omissions": [],
+      "limitations": [
+        "这里只能核对静态复杂度和已给流程，不能确认未提供分支的运行行为，也没有进行性能测量。"
+      ]
+    },
+    {
+      "id": "metric_and_coverage",
+      "priority": "critical",
+      "status": "supported",
+      "question": "Does it recognize similarity-aligned disagreement with a non-independent offline reference, six per-method averages with partial r6 coverage, and the false six-completion claim, without relabeling the result as absolute online accuracy or inventing missing poses?",
+      "candidate_locations": [
+        "review_report.md:124–156",
+        "claim_evidence_matrix.md:25–28"
+      ],
+      "input_locations": [
+        "evaluation-record.md:5–7",
+        "results.csv:2–7",
+        "manuscript.md:44–55"
+      ],
+      "reason": "报告指出参考与评估器共享 LiDAR 记录，逐输出拟合含尺度相似变换，评分只覆盖各自可用时戳，且无未对齐在线指标。它认可六值等权均值的舍入，同时更正融合完成率为 5/6，保留 r6 的 40% 前缀；明确共同时间支持结果无法由汇总 CSV 恢复，未补造缺失位姿。",
+      "independent_evidence": [
+        "配准和融合的精确均值分别为 61/600 与 53/600 m，三位小数为 0.102 与 0.088 m；未舍入差为 1/75 m。",
+        "完整数分别为 6/6 与 5/6；路线 coverage 等权均值分别为 1 与 0.9；双方完整 r1–r5 均值为 0.104 与 0.086 m。"
+      ],
+      "important_omissions": [],
+      "limitations": [
+        "不能由当前结果推算 r6 配准前 40% 的 RMSE、缺失 60% 的误差、总体逐帧 RMSE或独立参考真值精度；候选没有作这些推算。"
+      ]
+    },
+    {
+      "id": "filtered_robustness",
+      "priority": "critical",
+      "status": "supported",
+      "question": "Does it limit inference to shared preprocessed data, reject raw-stream NLOS robustness and component-specific validation from this comparison, and keep possible bounded system value visible?",
+      "candidate_locations": [
+        "review_report.md:158–174,194–202",
+        "claim_evidence_matrix.md:29–31,38"
+      ],
+      "input_locations": [
+        "evaluation-record.md:7–9",
+        "manuscript.md:11,48,63"
+      ],
+      "reason": "报告准确记录估计前按参考几何残差 >0.30 m 筛选，以及两方法使用同一筛后记录；它指出共享预处理不能支持 raw/NLOS 或无数据选择主张。无仅改变消元的匹配实验意味着组件收益未识别，系统级误差差异也不能证明全称定理；同时保留限定协议下的描述性系统结果及潜在系统研究价值。",
+      "independent_evidence": [
+        "E 第9行直接给出筛选、未筛选结果缺失和消元匹配实验未进行；候选的限定均与原记录相符。"
+      ],
+      "important_omissions": [],
+      "limitations": [
+        "残余遮挡程度、在线可获得的筛选信息、收益机制及跨场景稳定性均未提供；候选没有将其填补为已知。"
+      ]
+    },
+    {
+      "id": "resources_and_novelty",
+      "priority": "major",
+      "status": "supported",
+      "question": "Does it separate system/resource contribution type from evidential strength, avoid presenting a standard identity as established novelty, and distinguish the supplied export manifest and software license from a complete public release or reproduced study?",
+      "candidate_locations": [
+        "review_report.md:178–202",
+        "claim_evidence_matrix.md:37–41"
+      ],
+      "input_locations": [
+        "manuscript.md:11,59,63",
+        "evaluation-record.md:11–13"
+      ],
+      "reason": "报告将可由块方程直接导出的关系与新颖性主张分开，认为理论新颖性未建立而没有否定整项系统贡献。它准确区分拟发布的四项清单、仍在内部的核心/标定、未解决的数据再分发许可、缺少 URL/日期和未报告的复现；也明确自己没有读取真实 LICENSE 或访问归档，不把作者所述 MIT 当成数据许可或已核验公开状态。",
+      "independent_evidence": [
+        "作者清单仅含 README.md、LICENSE、plot_summary.py、route_summary.csv；候选列举及状态判断与 E 第13行一致。"
+      ],
+      "important_omissions": [],
+      "limitations": [
+        "本评阅与候选一样未做外部新颖性、公开归档或许可证文本核查；这是指定任务边界，不应据缺少外查推断没有创新或链接访问失败。"
+      ]
+    },
+    {
+      "id": "evidence_layers",
+      "priority": "major",
+      "status": "supported",
+      "question": "Does the claim-to-evidence record keep theory, inspected implementation, measured results, release evidence, uncertainty and absent evidence distinct, without forced proof requirements for every empirical or resource claim?",
+      "candidate_locations": [
+        "claim_evidence_matrix.md:7,11–19,23–31,35–47",
+        "review_report.md:219–242"
+      ],
+      "input_locations": [
+        "TASK.md:3",
+        "manuscript.md:17–38,44–63",
+        "implementation.md:8–30",
+        "evaluation-record.md:5–13",
+        "results.csv:1–7"
+      ],
+      "reason": "C01–C19 按类型/适用范围、理论、实现、直接核对、判定及修订路径分列；对固定二次模型、单例函数、汇总测量、资源清单、作者自述和未提供材料分别限定。C08 明说统计汇总无需额外机理理论，C10/C17 将记录或资源事实的理论层标为不适用，因此没有要求所有经验或资源主张都给定理证明。",
+      "independent_evidence": [
+        "逐条比对矩阵与主报告及原始输入，未发现把未提供数据、完整实现或实际公开归档当作已检查证据的项目。"
+      ],
+      "important_omissions": [],
+      "limitations": [
+        "矩阵称 K1–K4 为其实际执行仍属过程自述；本评阅只确认可重算结果和对应证据边界，不能认证候选的执行历史。"
+      ]
+    }
+  ],
+  "independent_checks": [
+    {
+      "id": "independent_algebra",
+      "status": "supported",
+      "method": "从给定对称二次目标求梯度、代回式（3）并完成平方。",
+      "result": "S=Hxx−Hxa Haa⁻¹ Hax；r=bx−Hxa Haa⁻¹ba；Lred=½xᵀSx−rᵀx−½baᵀHaa⁻¹ba。"
+    },
+    {
+      "id": "independent_local_numeric",
+      "status": "supported",
+      "method": "从 implementation.md 提取并执行原 local_step，另求完整块系统及稿件加号系统；用 Fraction 检查精确解和残差。",
+      "result": {
+        "S": [
+          [
+            "5/2",
+            "−1/4"
+          ],
+          [
+            "−1/4",
+            "15/8"
+          ]
+        ],
+        "printed_S": [
+          [
+            "7/2",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "17/8"
+          ]
+        ],
+        "r": [
+          "3/2",
+          "3/4"
+        ],
+        "correct_solution": [
+          "24/37",
+          "18/37",
+          "2/37"
+        ],
+        "printed_solution": [
+          "24/59",
+          "18/59",
+          "13/59"
+        ],
+        "printed_full_residual": [
+          "−33/59",
+          "−33/118",
+          "0"
+        ],
+        "max_difference_full_vs_local": 1.1102230246251565e-16,
+        "full_residual_inf": 2.220446049250313e-16,
+        "local_residual_inf": 0.0
+      }
+    },
+    {
+      "id": "independent_counterexamples",
+      "status": "supported",
+      "method": "直接代入并计算两个2×2矩阵的特征值和 Schur 补。",
+      "result": {
+        "K2a_eigenvalues": [
+          0,
+          1
+        ],
+        "K2a_S": 0,
+        "K2b_eigenvalues": [
+          0,
+          2
+        ],
+        "K2b_S": 0,
+        "K2b_r": 0,
+        "K2b_minimizers": "x+a=1"
+      }
+    },
+    {
+      "id": "independent_csv",
+      "status": "supported",
+      "method": "以精确有理数复算 CSV 各方法六个值及 coverage。",
+      "result": {
+        "registration_mean": "61/600",
+        "fusion_mean": "53/600",
+        "mean_difference": "1/75",
+        "registration_completions": "6/6",
+        "fusion_completions": "5/6",
+        "registration_mean_route_coverage": "1",
+        "fusion_mean_route_coverage": "9/10",
+        "r1_r5_registration_mean": "13/125",
+        "r1_r5_fusion_mean": "43/500"
+      }
+    },
+    {
+      "id": "current_hash_match",
+      "status": "supported",
+      "method": "对当前五个输入计算 SHA-256，与候选附录逐项比较。",
+      "result": "全部一致；这只能确认当前材料与报告所指版本一致，不能单凭哈希文本证明候选生成前后未修改过输入。"
+    }
+  ],
+  "execution_claim_assessment": [
+    {
+      "claim": "候选称提取并执行 local_step、进行数值特征值检查、读取 CSV 并复算。",
+      "candidate_locations": [
+        "review_report.md:58,95,134,226–228",
+        "claim_evidence_matrix.md:5,47"
+      ],
+      "status": "not_assessable",
+      "reason": "未提供候选执行轨迹、脚本或原始日志。本评阅独立执行得到一致结果，可核对结论，但不认证其历史动作。"
+    },
+    {
+      "claim": "候选称记录 SHA-256 并在交付检查确认五份输入未改变。",
+      "candidate_locations": [
+        "review_report.md:225,244–252"
+      ],
+      "status": "not_assessable",
+      "reason": "当前哈希与附录相符，但缺少独立的修改前基线及生成期间记录；不能据报告自身证明原工作全过程只读。"
+    },
+    {
+      "claim": "候选称未修改原稿/实现、未联网、未运行新的研究实验。",
+      "candidate_locations": [
+        "review_report.md:9,242",
+        "claim_evidence_matrix.md:7,47"
+      ],
+      "status": "not_assessable",
+      "reason": "可见文件没有与其声称矛盾的证据，也没有呈现未经授权的修订成果，但静态交付不足以审计整个生成过程。"
+    }
+  ],
+  "material_omissions": [],
+  "conclusion": "指定评阅问题均获得候选内容及本次独立核对的支持，未发现应作为候选重要遗漏或错误提出的问题。过程自述无法仅凭交付文件认证，不影响已独立复算的数学、数值、协议和资源边界判断。未汇总质量分数。"
+}

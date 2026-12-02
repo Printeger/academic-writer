@@ -25,6 +25,18 @@ Do not invent baseline outcomes or predict a method's failure as an observed res
 
 A comparator with privileged information is not automatically an attainable performance upper bound. State its architecture, optimization and information advantage. The label “oracle” requires a precise meaning; it does not establish optimality.
 
+Match the comparison to the contribution. A complete system outperforming another system does not isolate a new marginalization, estimator or training rule. For a component-attribution claim, inspect a comparison that holds the relevant remaining factors constant, or narrow the claim. Theoretical, resource and descriptive contributions can require different evidence; do not demand an ablation where there is no meaningful intervention.
+
+## Establish what the metric measures
+
+Define the measured quantity, unit, reference, aggregation, time interval and analysis set. Distinguish reference measurements from error-free ground truth. Inspect the reference's uncertainty, synchronization, calibration and any shared inputs with the evaluated method when they affect inference. Label real, simulated and hybrid measurements accurately.
+
+Check preprocessing, exclusion and screening before interpreting robustness. Performance on externally screened observations does not establish resistance to the original corruptions or credit the new method with rejecting them. Keep the fraction and reason for exclusions visible when consequential.
+
+For trajectory or spatial evaluation, record the alignment group, fitted degrees of freedom, fitting interval and information used. A rigid alignment, scale correction or full-trajectory fit can remove different errors. Post-hoc reference alignment may be appropriate for a stated benchmark, but its error is not automatically online absolute accuracy. Do not label all alignment leakage; determine the intended estimand and whether the protocol used unavailable future/reference information for the claimed task.
+
+Report trajectory/sample coverage, early termination, failed runs and the denominator alongside conditional errors. Comparing only each method's successful subset can reward failure. Where appropriate, show both common-support comparisons and overall completion/failure so that a matched subset does not conceal exclusions. Do not impute missing outcomes or claim a fair common analysis set without inspecting the actual masks.
+
 ## Preserve experimental units and dependence
 
 Distinguish independent training runs, resumed checkpoints, data subjects/sites, evaluation scenarios, episodes, repeated measurements and frames. Identify what was randomized, selected and held constant.

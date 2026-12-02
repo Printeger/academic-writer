@@ -22,6 +22,8 @@ List the figures alongside the paper's principal claims. Check whether a reader 
 
 Each panel must add a comparison, variable, condition or step. Keep relevant negative conditions; do not select only attractive trajectories. In sequential-control work, distinguish representative illustration from aggregate evidence.
 
+Combine panels when the combined view helps a scientific comparison or explanation. Do not merge unrelated figure functions solely to reduce page count if doing so obscures the method, setup or decisive evidence. Remove genuine duplication before sacrificing distinct reasoning tasks.
+
 Separate proposed analytic boundaries, fitted relationships and observed results visually and verbally. A “safety envelope” requires the assumptions and supporting analysis in [theory-and-mechanisms](theory-and-mechanisms.md). A curve inferred from average latency alone is not a validated guarantee.
 
 ## Connect text, image and caption

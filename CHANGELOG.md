@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.4.0 — 2026-12-02
+
+### Turn manuscript lessons into operational standards
+
+- Add applicable claim-to-evidence auditing across theory/literature, actual implementation/procedure and direct evidence, with precise support and inspection states.
+- Add independent mathematical audits for definitions, units, algebra, probability, rank, approximation and boundary conditions, including implementation correspondence and explicit coverage.
+- Add a staged revision workflow with consequence-based P0–P4 findings, smallest supported repairs, dependency updates and verification before closure.
+- Add reproducibility/resource checks that distinguish available artifacts, inspected contents, executed commands and actually reproduced findings; preserve valid system/resource contributions.
+- Add an overridable plain academic author-style profile for Chinese and English, with protected mathematical/statistical notation, citations and required formats.
+- Add one optional review record, extend the existing project context, and preserve local editing as a lightweight task.
+
+### Strengthen existing writing and review paths
+
+- Route whole-paper drafts and substantive revisions through applicable claim checks, mathematical review and reproducibility evidence.
+- Inspect alignment, reference quality, screening, coverage, component attribution and runtime scope before interpreting comparisons.
+- Choose formal statements by their role in the argument, preserving assumptions when removing unnecessary theorem environments or compressing prose.
+- Reconcile title/abstract, contributions, equations, results, captions, conclusions and replies after changing a central claim.
+- Extend figure consistency, closest-work reading and source/version checks without expanding the previously inspected ten-paper corpus.
+
+### Evaluation and documentation
+
+- Add three original synthetic cases for mathematical/evidence review, manuscript revision with dependent claims, and bilingual local style. Keep task inputs separate from reviewer rubrics.
+- Preserve v0.3.0 fixtures and observations. Record new first outputs, review evidence and limitations separately.
+- Update Chinese/English usage documentation and map generalized lessons to their implementing modules; exclude private manuscripts and research data.
+- Retain existing installer and checker behavior. Tool tests and model observations are distinct; see the validation record for executed scope.
+
 ## 0.3.0 — 2026-11-30
 
 ### Scientific argument before drafting

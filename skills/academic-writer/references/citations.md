@@ -16,6 +16,8 @@ If identifiers or metadata disagree, report the mismatch and likely candidate se
 
 Inspect the actual passage, table, figure or methods section relevant to the claim. Record a useful locator (page/section/table/paragraph or URL and version/access date). An abstract may support a narrow abstract-level statement but not an unseen detailed claim. Do not claim full-text verification when only a snippet or abstract was available.
 
+For central novelty, research-gap or closest-method comparisons, inspect the relevant methods and evaluations, including assumptions and conditions. Do not infer an absent capability from a title or abstract, or manufacture a gap by describing prior work unfairly. Separate recent evidence about the research frontier from older exemplar papers selected to study exposition.
+
 Check corrections, retractions and version differences when relevant to current validity or requested verification. Preserve nuance: a correction may affect one result rather than invalidate all findings. Use official notices where available.
 
 ## Status and output

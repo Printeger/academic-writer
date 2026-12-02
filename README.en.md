@@ -1,12 +1,23 @@
 # Academic Writer
 
-**v0.3.0 — From scientific questions to complete manuscripts in Chinese and English.**
+**v0.4.0 — Scientific questions, evidence audits and verifiable manuscript revisions in Chinese and English.**
 
-[中文说明](README.md) · [Design](docs/design.md) · [Scientific narrative](docs/scientific-narrative.md) · [Paper corpus](docs/corpus-sources.md) · [Validation](docs/validation.md) · [Changelog](CHANGELOG.md)
+[中文说明](README.md) · [Design](docs/design.md) · [Lessons into practice](docs/usage-lessons.md) · [Scientific narrative](docs/scientific-narrative.md) · [Paper corpus](docs/corpus-sources.md) · [Validation](docs/validation.md) · [Changelog](CHANGELOG.md)
 
 Academic Writer integrates Academic Humanizer v0.1.0 into manuscript planning, drafting, editing, translation, citation checking, figures, review and rebuttal. Natural prose is a shared requirement throughout the workflow; a paragraph edit remains a paragraph edit.
 
-## Scientific narrative in v0.3.0
+## Review and revision standards in v0.4.0
+
+Four new on-demand modules connect actual manuscript lessons to drafting and revision:
+
+- **Claim-to-evidence audit:** distinguish applicable theory/literature, implemented procedure, direct evidence and support status. Missing, uninspected and inapplicable evidence remain distinct.
+- **Mathematical audit:** independently check consequential derivations, definitions, units, matrix conditions, approximations and boundary cases, then compare the actual implementation and conclusion scope. Numerical agreement does not prove a theorem.
+- **Revision workflow:** prioritize findings by consequence, make supported authorized repairs, update dependent passages and record actual verification. Edited wording and a resolved scientific issue are different states.
+- **Reproducibility and resources:** trace reported results to the relevant code, configuration, inputs and outputs. Assess system/resource value and actual release contents without confusing a link or unit-test pass with reproduction.
+
+A default, overridable author style reduces explanatory parentheses, parenthetical em dashes and semicolon-linked independent clauses. Preserve mathematical/statistical notation, citations, meaningful hyphens and required formats. Compression retains decisive assumptions and evidence while respecting explicit limits. A short polish still produces a short edited passage without a full audit.
+
+## Scientific narrative foundation from v0.3.0
 
 Complete manuscripts and major rewrites now pass through question framing, argument design and evidence selection before drafting. The paper explains what the study establishes, why the design addresses the question, and which evidence supports the answer.
 
@@ -68,7 +79,9 @@ Return the revised text and a concise change table.
 ```text
 $academic-writer
 Review this manuscript, make supported revisions and draft point-by-point replies.
-Tie each completed-action statement to an actual change and location.
+Check applicable claims, mathematical assumptions, implementation and results.
+Update the abstract, contributions, tables/captions and conclusion consistently.
+Tie completed-action statements to actual changes, locations and verification.
 ```
 
 ```text
@@ -83,6 +96,8 @@ and whether the inference is warranted. Give source locators and access limitati
 - Scientific meaning: numbers, units, groups, uncertainty, negation, attribution and analysis status.
 - Natural expression: concrete subjects/verbs, meaningful transitions and stable terminology, with no word blacklists or sentence quotas.
 - Evidence discipline: no invented results, references, methods, gaps, novelty or limitations.
+- Applicable support checks: theory, implementation and empirical evidence are not compulsory layers for every article type.
+- Revision closure: located issues, consequence-based priority, minimal repairs and actual verification; preserve unperformed research as pending.
 - Proportional workflow: no compulsory project scaffolding for small edits; one optional context file for continuing work.
 - Honest delivery: review-only stays read-only; review-and-fix proceeds; unfinished analyses never become completed claims.
 
@@ -104,6 +119,6 @@ The checker reads UTF-8 Markdown, text and TeX, never modifies inputs, and needs
 
 It does not validate meaning, statistics, source existence or source support. Swapping the same numbers between claims can be missed. No AI-authorship score is produced. Document editing, rendering, plotting and scholarly retrieval depend on the host's available tools; unavailable work must be reported accurately.
 
-The repository contains exactly one installable skill, on-demand reasoning/task/language modules, five profiles, a ten-paper corpus, two optional templates, a checker, an installer and reproducible fixtures. `eval_cases.py show` exposes tasks and inputs without reading the separate review rubrics. `review` supplies reviewer questions after writing; `check` inventories artifacts and hashes without grading scientific quality. Executed runs and limitations are recorded in [validation](docs/validation.md).
+The repository contains exactly one installable skill, 25 on-demand reference modules, five discipline/design profiles plus one author-style profile, a ten-paper corpus, three optional templates, a checker, an installer and nine synthetic task fixtures. `eval_cases.py show` exposes tasks and inputs without reading the separate review rubrics. `review` supplies reviewer questions after writing; `check` inventories artifacts and hashes without grading scientific quality. Executed runs and limitations are recorded in [validation](docs/validation.md).
 
 Original implementation: [MIT](LICENSE). The source review distinguishes ideas adopted from upstream packages from copied material; no upstream scripts or large prompt passages are bundled. See [third-party notices](THIRD_PARTY_NOTICES.md).
