@@ -1,0 +1,51 @@
+# Build the paper in iterations
+
+Use for a new manuscript or major reconstruction. For ongoing edits resume at the earliest affected decision. Keep the [role assignments](editorial-team.md) separate from the argument. Put working material in [project notes](project-context.md) or the [optional notebook](notebook.md). Do not make the reader sit through the production process.
+
+## 1. Find the active manuscript and constraints
+
+Identify the paper root, entry file, included sections, bibliography, figure sources, export paths, current render, data revision and intended output. Resolve competing editions from author directions, the build entry point, labels and current render. Timestamps and remembered figure numbers alone are unreliable. Check whether generated files are stale. Preserve the original. If two editions remain plausible, work on the shared material and resolve the target before replacing either.
+
+Inspect the current [venue rules](submission.md) before allocating space. Verify year, track, article type, review stage, template and bibliography, body/reference/supplement page accounting, anonymity, AI and figure policies. Record official source and date. Keep policy, exemplar observations and author preferences distinct. If no destination is known, use a provisional genre and avoid arbitrary compression.
+
+Index evidence before proposing novelty. Identify selected checkpoints, data exclusions, essential definitions, implementation and source versions. Ask what a peer could learn or do differently after reading. Treat that answer as a working hypothesis.
+
+## 2. Learn the field before choosing the skeleton
+
+Build a manuscript-specific study of 10–20 relevant leading papers using the [corpus guide](corpus-guide.md). Inspect both prose and real figure designs. Extract writing and visual choices that solve problems in this paper. Test the novelty claim against current closest work independently. Do not start a fresh search for a revision with adequate unchanged sources. Reopen only gaps affected by the change.
+
+Give the specialists the same evidence basis. Collect independent initial judgments before settling on a story. Compare two plausible leads if the emphasis is genuinely undecided. For each ask what readers gain, which figure or analysis would make them believe it, and what rival explanation survives. Select the most valuable supported answer. Reject both a release narrative and an exciting unsupported mechanism.
+
+## 3. Design the paper, figures and experiments together
+
+Build the following in order, revisiting earlier decisions as necessary. Keep identifiers in notes only. Reuse author-approved material.
+
+1. **Position and claims.** State the reader's question, the best prior answer and its relevant boundary, the new idea, what changes and why it matters. Grade the demonstrated contribution, provisional explanation and supporting implementation. Link each material claim to exact sources and a support decision in the [evidence map](claim-evidence-audit.md).
+2. **Paragraph blueprint.** Choose section order and rough space. For each paragraph identify the reader's current question, what they should understand next, the warrant or signpost and the transition. Distinguish statements that need proof from results that need a comparison. Join fragments that serve one purpose. Sketch where the paper can slow down to explain a difficult idea. Do not turn these notes into repetitive topic sentences.
+3. **Figure storyboard.** Assign one central visual question to each figure. Specify panel reading order, source, first callout, one-sentence caption claim, print size, expected wrong reading and production route. Remove redundant panels and table duplication. Follow [figure narrative](figure-narrative.md) and [Visualist](figure-studio.md).
+4. **Experiment or analysis plan.** Work backwards from what would persuade a skeptical peer. Map each claim to a decisive observation, rival prediction, matched comparator or control, data split, unit, metric, uncertainty, exclusions, failure reporting, source and status. Distinguish completed, exploratory, planned and unavailable evidence. For theory use assumptions, proof obligations and counterexamples. For qualitative work trace interpretation to material and competing readings. Never invent results to complete the storyboard.
+5. **Read the skeleton alone.** Read the proposed title, headings, figure sequence and caption claims. Can a peer reconstruct the idea, decisive comparison and consequence? If a result would answer a different question, reframe or propose the smallest discriminating test. If the user asked for a plan, return it here. Otherwise expose a consequential choice briefly and continue authorized work. Pause for an outline decision only if requested or genuinely necessary.
+
+Example with invented planning material. A restoration method returns estimates for more images. The rival explanation is that it also admits much noisier cases. Plan one comparison of error on the shared images and one coverage count over all attempts. If masks are unavailable, reserve the shared-error panel as planned. Lead with the verified coverage gain where supported. Do not describe two different survivor sets as paired.
+
+## 4. Draft a connected master
+
+For a methods paper, usually write the design rationale and method, then evidence and results, positioning and introduction, discussion and conclusion, then abstract and title. Start elsewhere when the discipline or evidence warrants it. Display order serves the reader. Writing order serves accuracy.
+
+Insert reviewed concept previews into a working copy. Request explicit confirmation of the exact preview before editable illustration work. Continue text and real data plots while waiting. Never promote previews to submission art by renaming files.
+
+Keep one scientific master. Derive a separate target copy if shortening, anonymizing or reformatting would lose details. Respect a hard user limit from the outset. Shorten repeated exposition before cutting definitions or the decisive comparison. Propagate scientific corrections back to the master and refresh affected derivatives.
+
+## 5. Correct, reread and return to the right decision
+
+Run a clean scientific read, a separate Editor language pass and an actual page inspection as applicable. Use [revision workflow](revision-workflow.md) for disposition and evidence of closure. Check for a buried contribution as seriously as a claim beyond the evidence. A reviewer worry becomes manuscript text only if it changes interpretation.
+
+| Discovery | Return to | Recheck |
+|---|---|---|
+| Closest work already answers the proposed gap | Position and blueprint | Title, abstract, related work, contributions and comparisons |
+| Outcome definition, exclusion, implementation or comparison changed | Evidence map and analysis plan | Derivations, numerical summaries, visual sources, interpretation and replies |
+| A figure is attractive but gives a false first impression | Storyboard and source | Composition, preview decision, export, callouts, caption and printed page |
+| A paragraph needs an apology to make sense | Claim support or reader transition | State the finding directly and keep the material condition at the point of inference |
+| Template or destination changed | Applicable policy and target copy | Length, layout, metadata, anonymity and disclosures |
+
+Stop when the requested artifact works, consequential changes have been rechecked and remaining unknowns are explicitly scoped. Do not request another round merely for variation. Deliver the current manuscript, then a short account of material decisions, evidence gaps and the next consequential author choice. Distinguish author sign-off from editorial readiness. Never submit on the author's behalf without authorization.

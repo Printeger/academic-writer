@@ -122,6 +122,21 @@
         "revised_passages",
         "change_notes"
       ]
+    },
+    {
+      "id": "active-edition",
+      "title": "Revise a short communication on lighting and mark detection",
+      "task_path": "inputs/active-edition/TASK.md",
+      "input_paths": [
+        "inputs/active-edition/handoff.md",
+        "inputs/active-edition/editions.md",
+        "inputs/active-edition/tuesday.csv",
+        "inputs/active-edition/artwork.md"
+      ],
+      "expected_artifacts": [
+        "revised_manuscript",
+        "production_note"
+      ]
     }
   ]
 }

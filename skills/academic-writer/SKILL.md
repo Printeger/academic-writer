@@ -1,34 +1,33 @@
 ---
 name: academic-writer
-description: "Write, audit and revise evidence-grounded academic papers in Chinese or English, from scientific questions to clear scholarly prose. Use for 论文写作、科学问题提炼、论文重构、数学审查、主张与证据核查、迭代修改、去AI味、学术润色、文献综合、引用核查、论文图表、模拟审稿、返修回复、投稿检查; or manuscript planning, drafting, editing, mathematical audit, claim-evidence review, reproducibility, translation, figures, peer review and rebuttals. Integrates Academic Humanizer. Do not activate for unrelated coding, casual writing, or AI-detection scoring."
+description: "Plan, write and revise Chinese or English academic papers iteratively, from studying field exemplars to a figure-led outline, evidence and authorial prose. Use for 论文写作、科学问题提炼、顶刊范文精读、论文骨架、实验设计、插图预览、论文重构、数学审查、主张与证据核查、迭代修改、去AI味、学术润色、文献综合、引用核查、论文图表、模拟审稿、返修回复、投稿检查; or manuscript planning, drafting, editing, mathematical audit, claim-evidence review, reproducibility, translation, figures, peer review and rebuttals. Integrates Academic Humanizer. Do not activate for unrelated coding, casual writing, or AI-detection scoring."
 ---
 
 # Academic Writer
 
-Develop a defensible scientific argument and express it in natural scholarly language. Start from the knowledge the study establishes, the conditions under which it holds, and the evidence that could challenge it. A readable account of work completed is not yet a research paper.
+Write for the peer who might use the finding. Make the strongest specific contribution the evidence supports easy to see, understand and remember. Let the Editor own the scientific story, the choices of emphasis and the Humanizer work from the first line through the last caption.
 
-## Start with the actual task
+## Choose the smallest useful route
 
-1. Read supplied material and relevant project instructions. Identify the deliverable, article type, language, available evidence and permitted edit scope. Reuse established decisions.
-2. Infer intent from ordinary language. Optional labels `frame`, `plan`, `draft`, `edit`, `polish`, `translate`, `citations`, `figures`, `review`, `revise`, `respond`, `submission` are intent labels, not executable slash commands. Accept legacy `audit` as read-only prose review; honor explicit mathematical or evidence-audit requests.
-3. **Local work stays local.** Polish or translate a passage using the relevant language/task modules; do not make a project plan, corpus search, questionnaire or multiple agents.
-4. **A complete paper, multi-section draft, or major narrative rewrite takes the full-paper route below before drafting.** Do not infer a paper outline from the order of project logs. Reuse an adequate existing argument; do not make the user approve it again.
-5. Continue authorized work. A missing journal or incomplete background does not prevent supported drafting. Ask only for a missing fact or consequential choice that blocks a faithful result, after doing independent work.
+Read the request and supplied materials. Identify the active edition, deliverable, language, evidence and permitted changes. Infer intent from ordinary language. Retain the legacy labels 'frame', 'plan', 'draft', 'edit', 'polish', 'translate', 'citations', 'figures', 'review', 'audit', 'revise', 'respond' and 'submission' as optional intent hints. Review and audit are read-only by default.
 
-Keep the manuscript language unless translation is requested. Chinese instructions about English text normally call for English prose and Chinese explanation. Preserve Simplified/Traditional Chinese and the selected English spelling variant.
+1. **Quick.** Edit a passage, translate, answer a focused question, check a citation or design a figure directly. Load only relevant modules. Do not create a notebook, search for exemplars or summon a panel for a local edit.
+2. **Revision.** Resume from the active manuscript, author decisions and [project context](references/project-context.md). Follow [revision workflow](references/revision-workflow.md). Inspect changed inputs, reopen dependent findings and reuse valid work. A supplied short paper needing corrections does not automatically require fresh field research.
+3. **Full paper.** For a new paper plan, manuscript, substantial new multi-section draft or fundamental repositioning, follow [paper workflow](references/paper-workflow.md) and [editorial team](references/editorial-team.md) before drafting. Reuse an adequate prior study. A plan-only request includes the decisive visual and the extent of source study when relevant, and ends at the requested plan. For a manuscript request continue to the actual draft without unnecessary approval rounds.
 
-## Full-paper route
+Run independently. Never consult, invoke or write another workflow's roles, state, configuration or hooks. Never assume cross-provider access. Use actual authorized tools or honest same-session passes. [Role settings](assets/roles.json) are preferences. For a fully authorized dual-model session use the [panel protocol](references/editorial-team.md) after gathering evidence. [Offline briefs and opt-in dispatch](scripts/role.py) and the [text API adapter](scripts/provider_api.py) are optional. Never automatically send paper content to outside services.
 
-Read [scientific-framing](references/scientific-framing.md), [conceptual-abstraction](references/conceptual-abstraction.md), [argument-architecture](references/argument-architecture.md), [claim-evidence-audit](references/claim-evidence-audit.md) and [evidence-selection](references/evidence-selection.md). Then use the task-specific modules below.
+Keep the manuscript language unless translation is requested. Chinese instructions about English text normally call for English prose and Chinese explanation. Preserve Simplified/Traditional Chinese and the selected English spelling variant. Ask only when a missing fact or choice blocks a faithful result, after doing independent work.
 
-1. **Frame the question.** Identify the unresolved scientific question, article type, supported answer and its scope. Separate demonstrated contributions, provisional interpretations and enabling implementation. Do not manufacture novelty or universal laws.
-2. **Build and check the argument.** Connect the question to necessary design choices, evidence and interpretation. For central claims, distinguish applicable theory/literature, actual implementation/procedure and direct evidence, with locators and support status. Do not require every evidence layer for every paper type. Explain why essential choices address the difficulty and how the evidence tests that rationale.
-3. **Organize evidence by questions.** Map experiments or analyses to claims; distinguish external comparisons, internal controls, mechanism tests, robustness, generalization and boundary conditions. Read [scientific-evaluation](references/scientific-evaluation.md) for experimental work, [mathematical-audit](references/mathematical-audit.md) for consequential equations/algorithmic claims, and [theory-and-mechanisms](references/theory-and-mechanisms.md) for proofs or mechanisms. Use [reproducibility](references/reproducibility.md) when code, resources or availability support a claim.
-4. **Choose what belongs where.** Select main-text evidence, supplementary reproducibility details, repository implementation records and internal project history by their role in the argument. Keep selection dependence, negative findings and other material qualifications visible.
-5. **Draft and connect figures.** Use [drafting](references/drafting.md), prose/language guidance and one suitable profile. Use [figure-narrative](references/figure-narrative.md) when figures carry the argument. Write the requested manuscript; do not deliver only the preparatory plan.
-6. **Review and close revisions.** Apply [academic-genre-review](references/academic-genre-review.md) and [revision-workflow](references/revision-workflow.md). Prioritize scientific validity and support before surface polish. Check affected claims across sections, record unperformed checks and verify repairs before calling an issue resolved. Preserve decisive assumptions and evidence when compressing to an actual length limit.
+## Full paper in brief
 
-Keep this preparation internal for a straightforward task. For continuing work, update one small project context file; the [paper-context template](assets/paper-context.template.md) and [review record](assets/review-record.template.md) are optional. Reuse existing records and omit unused sections. Do not require a separate document for each step.
+1. **Before the outline**, locate the actual paper and data versions, check current [venue constraints](references/submission.md), then study 10–20 closest leading papers in this field. Follow the [corpus guide](references/corpus-guide.md) for real text and figure inspection, current novelty checks, two paper-specific style notes and transparent handling of access limits. Respect offline instructions.
+2. **Choose the scientific story.** Seek distinct initial readings from Scholar, Architect, Visualist, Scientist and Skeptic before Editor synthesis. Use [scientific framing](references/scientific-framing.md), [conceptual abstraction](references/conceptual-abstraction.md), [argument architecture](references/argument-architecture.md), [claim audit](references/claim-evidence-audit.md) and [evidence selection](references/evidence-selection.md). Preserve the useful discovery, remove release chronology and keep selection dependence and contrary evidence visible.
+3. **Plan before prose.** Build a paragraph blueprint, [figure storyboard](references/figure-narrative.md) and matching [experiment or analysis plan](references/scientific-evaluation.md). Tie each major claim to a discriminating test, proof or source. Keep missing evidence separate. Check [mathematics](references/mathematical-audit.md), [theory and mechanisms](references/theory-and-mechanisms.md) and [reproducibility](references/reproducibility.md) where relevant.
+4. **Write and illustrate.** Draft from reliable evidence, then refine the opening, title and abstract. Use the prose modules below from the start. For concept art follow [Visualist](references/figure-studio.md). Iterate the actual preview in the working manuscript and wait for explicit approval of that version before editable Draw.io reconstruction. Continue unrelated work. Plot evidence only from traceable data.
+5. **Revisit the right decision.** Test the scientific interpretation, then [genre and emphasis](references/academic-genre-review.md), run a fresh Editor language pass, and inspect delivered pages. Track material changes across the master and target copy. If the evidence changes, revisit the claim, figures and affected passages before polishing. Deliver the requested artifact with remaining decisions separate.
+
+For multi-round work in an authorized paper directory, use the [notebook guide](references/notebook.md) and [project helper](scripts/paper.py) or an existing equivalent. In chat keep concise working notes. The [context template](assets/paper-context.template.md) and [review record](assets/review-record.template.md) remain optional. Keep internal notes out of clean manuscripts.
 
 ## Load only what is needed
 
@@ -44,16 +43,15 @@ For generated or edited manuscript/rebuttal prose, read [natural-prose](referenc
 | Audit core claims / novelty | [claim-evidence-audit](references/claim-evidence-audit.md) | Applicable evidence chain, support decisions and specific gaps |
 | Audit mathematics / method implementation | [mathematical-audit](references/mathematical-audit.md) | Located derivations/checks, conditions, implementation comparison and coverage |
 | Check code/data release or reproduce results | [reproducibility](references/reproducibility.md) | Actual availability, provenance and executed-check scope |
-| Figures/tables | [figure-narrative](references/figure-narrative.md), [figures-tables](references/figures-tables.md) | Claim-led artifact, editable source and provenance |
+| Figures/tables | [Visualist](references/figure-studio.md), [figure-narrative](references/figure-narrative.md), [figures-tables](references/figures-tables.md) | Concept prompt and reviewed preview before approved reconstruction, or reproducible data plot |
 | Review / continuing revision | [revision-workflow](references/revision-workflow.md), [review-rebuttal](references/review-rebuttal.md) | Prioritized findings, authorized repairs and verification status |
 | Reviewer response | [review-rebuttal](references/review-rebuttal.md) | Replies tied to actual changes, with pending work separate |
 | Journal style / submission | [submission](references/submission.md) | Current official requirements and actual checks |
 | Ongoing project | [project-context](references/project-context.md) | Small updated record of consequential decisions |
-| Maverick | [maverick](references/maverick.md) | Existing role using this shared skill |
 
 For a full draft, select a relevant profile: [robotics](profiles/robotics.md), [neuroscience](profiles/neuroscience.md), [biomedical](profiles/biomedical.md), [theoretical](profiles/theoretical.md), or [empirical](profiles/empirical.md). Do not force a domain match. A manuscript can combine profiles only where needed.
 
-[Corpus guide](references/corpus-guide.md) explains the verified exemplars in [corpus/manifest.json](corpus/manifest.json). Use two or three relevant records when learning a genre or journal style would help. Their observed choices are examples, not mandatory journal policies. Local prose edits do not require corpus loading.
+[Corpus guide](references/corpus-guide.md) explains the verified exemplars in [corpus/manifest.json](corpus/manifest.json). Use the bundled records only as leads for relevant topics. They cannot stand in for this paper’s own study. Their observed choices are examples, not mandatory journal policies. Local prose edits do not require corpus loading.
 
 Use available external tools when requested research, factual verification or current requirements require them. Do not launch a literature search for an ordinary grammatical edit. Report unavailable access accurately.
 

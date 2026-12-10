@@ -20,6 +20,8 @@ For central novelty, research-gap or closest-method comparisons, inspect the rel
 
 Check corrections, retractions and version differences when relevant to current validity or requested verification. Preserve nuance: a correction may affect one result rather than invalidate all findings. Use official notices where available.
 
+For a generated or substantially edited bibliography, verify every affected record, including full ordered author lists through the last author, publication type, year, volume, issue, article number or pages and DOI when assigned. Check online-first records against the version cited. Do not guess unassigned fields. Reconcile cited keys and unused entries against the actual build and target style. Distinguish metadata checks from inspection of the cited claim.
+
 ## Status and output
 
 | Layer | Statuses |

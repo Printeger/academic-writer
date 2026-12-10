@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 — 2026-12-10
+
+- Route local edits, continuing revisions and full papers separately. Retire the external workflow integration contract and isolate all optional state in the current paper.
+- Start a full paper with active-edition and venue checks, a project-specific study of 10–20 leading papers, a paragraph blueprint, a figure storyboard and a plan for discriminating experiments or analyses.
+- Merge Editor and Humanizer. Add Scholar, Architect, Visualist, Scientist and Skeptic as scoped functions. Include local task briefs, optional text dispatch and a fresh copyedit pass.
+- Connect concept prompts to reviewed in-paper previews and version-specific author approval before editable reconstruction. Keep setup assets and empirical evidence separate.
+- Add a resumable notebook with dependency hashes, separate reading and visual coverage, stage records and stale approval detection.
+- Expand offline tests and include the synthetic active-edition revision case with a separate rubric.
+
 ## 0.4.0 — 2026-12-02
 
 ### Turn manuscript lessons into operational standards

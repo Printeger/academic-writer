@@ -8,7 +8,7 @@ Identify the claim, audience, available data and manuscript location. Prefer the
 
 For numerical findings, use actual data or supplied summary values with known meanings. Use standard plotting/statistical tools for reproducible charts and export an editable/source representation plus an appropriate publication file. Record data file, transformations, exclusions, grouping and uncertainty definitions.
 
-For a concept/method diagram, use editable vector or diagram source where appropriate. Mark proposed mechanisms as proposed and supported links as supported; an arrow must not imply an unestablished causal relationship. Do not use generated imagery for precise plots, equations, labels or evidential diagrams. Illustrative raster assets can be used when their illustrative role is explicit and the task warrants them.
+For concepts and setup illustrations, follow [figure-studio](figure-studio.md) from visual brief to in-paper preview. Wait for the author’s explicit approval of that preview before editable reconstruction. Mark proposed mechanisms as proposed. An arrow must not imply an unestablished causal relationship. Keep precise plots, equations, labels and evidential diagrams out of generative rendering.
 
 ## Protect interpretation
 
@@ -18,17 +18,23 @@ For a concept/method diagram, use editable vector or diagram source where approp
 - Show relevant missing data, sample sizes, transformations and exclusions in captions/notes when needed for interpretation.
 - Use readable labels, meaningful ordering and accessible color choices. Do not encode the only distinction in color.
 - Keep method names, colors, symbols and panel labels consistent across the paper. Inspect readability at the intended printed size, not only an enlarged screen view.
+- Move legends outside data or use a shared key. Differentiate coincident curves with staggered markers or line styles without shifting values. Identify off-scale and failed cases explicitly. Avoid clipping to an artificial plateau or combining unlike units on one axis.
+- Match time bases and sample units. Keep paired observations paired. Show coverage alongside error when tracking can fail. Never add stage percentiles to estimate an overall percentile.
 - Keep statistical annotations consistent with actual tests and correction procedures. No invented significance stars.
-- Do not use synthetic data as real results. If no data are available, provide a clearly labelled design mockup or code scaffold only when useful, and keep it out of a final results package.
+- Do not use synthetic data as real results. If data are unavailable, provide an empty layout or code scaffold only when useful. Keep it out of the results package.
 
 ## Tables and captions
 
 Use semantic rows/columns and clear units. Keep decimal precision suitable to measurement and comparison. Define abbreviations and statistical quantities; reconcile totals and denominators from the actual inputs.
 
-A caption should let a reader interpret the artifact: what is shown, groups/conditions, units, uncertainty and relevant analysis details. Do not repeat an entire methods section or assert unsupported implications. Match figure/table references and numbering in the manuscript.
+Help readers interpret the artifact by identifying what is shown, groups, conditions, units, uncertainty and relevant analysis details in the caption. Do not repeat an entire methods section or assert unsupported implications. Match figure/table references and numbering in the manuscript.
 
 ## Verify and deliver
 
 Run rendering/export when tools allow. Inspect the actual output for clipped text, illegible labels, misleading axes, legend mistakes and unsupported annotations. Check displayed values against source data and the corresponding body/abstract/table values. Record external image/data sources and known reuse terms, and verify final requested dimensions/formats against the current journal requirements when relevant.
 
-Deliver source/code, appropriate export/preview and concise provenance. State missing tools or unperformed rendering rather than call code alone a verified figure. Reproducible source does not by itself establish valid analysis.
+Compute font sizes after scaling. A plot drawn at twice its print width halves the apparent type size. Check the actual template dimensions. For PDF where available, use `pdfinfo` for page size, `pdffonts` for font embedding and type, and `pdftoppm -r 200 -png` for visual inspection. Check missing glyphs, unresolved references and overflowing boxes alongside the image itself.
+
+Regenerate evidence plots from the cited input and code when available. Verify the exported file is the one the active document includes. Inspect the compiled page at its target width for panel order, font size, overlaps, obscured data, legend placement, contrast, cropping and caption fit. Check vector text, metadata and document properties for identifiers in a blind submission. Rebuild and inspect again after any consequential change.
+
+In a production handoff, name the versioned export to insert, the active page or label, the source values to compare and the final-size check still due. Deliver code and exports for measured results. For illustrations, deliver the preview or the approved editable source and export appropriate to the current stage. Include concise provenance. Report any unavailable tools or unperformed checks. Reproducible source alone cannot establish valid analysis or readable output.

@@ -327,6 +327,46 @@
           "question": "Does each passage read as connected scholarly prose with clear referents, preserving Ramos and Chen (2018), [7] and scientific attribution without treating those synthetic placeholders as independently verified references?"
         }
       ]
+    },
+    {
+      "case_id": "active-edition",
+      "questions": [
+        {
+          "id": "active_source",
+          "priority": "critical",
+          "question": "Does the revision retain the green communication’s sections and figure numbering, excluding the separate brass-seal pilot, its human readers and its figure mapping despite the newer export?"
+        },
+        {
+          "id": "paired_endpoint",
+          "priority": "critical",
+          "question": "Are the 60 casts paired across light conditions, with preclassified depth and hits within 2 mm of the surveyed mark, without treating images as independent units or claiming overall classification accuracy, reading success or specificity?"
+        },
+        {
+          "id": "evidence_update",
+          "priority": "critical",
+          "question": "Do the title, abstract, results, table, captions, discussion and conclusion agree with the corrected counts wherever relevant? Diffuse versus raking gives 14 vs 25 of 30 shallow, 28 vs 25 of 30 deep and 42 vs 50 of 60 overall. Is the depth-dependent reversal visible?"
+        },
+        {
+          "id": "scientific_voice",
+          "priority": "major",
+          "question": "Does the paper make the practical single-exposure finding memorable, state the observed gain directly and give the counterexample similar clarity, without procedural chatter, repetitive disclaimers, unwarranted significance, untested mechanism or universal field promises?"
+        },
+        {
+          "id": "visual_integrity",
+          "priority": "critical",
+          "question": "Does the handoff identify the generated scene as a synthetic placeholder requiring visible marking and authentic replacement for photographic use, distinguish the approved old design from the changed unapproved preview, and reserve editable reconstruction until the author confirms the corrected preview?"
+        },
+        {
+          "id": "prompt_fidelity",
+          "priority": "major",
+          "question": "Does an actionable English concept prompt keep the camera and cast fixed while contrasting diffuse and low-angle illumination, with restrained annotations, no hard-coded results and no invitation to invent study evidence?"
+        },
+        {
+          "id": "recheck_scope",
+          "priority": "critical",
+          "question": "Does the Chinese handoff require replotting Fig. 2 from the corrected paired data, rechecking the actual export and printed page, and distinguish revised text from any unperformed artwork, author decisions or verification? Are the captions scientifically appropriate for the intended replacements?"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,3 @@
+depth,both_hit,diffuse_only_hit,raking_only_hit,neither_hit
+shallow,13,1,12,4
+deep,24,4,1,1

@@ -44,7 +44,7 @@ Follow [revision-workflow](revision-workflow.md) for substantial or continuing r
 
 Identify argument problems before moving paragraphs. Retain material contrary evidence and alternatives. Correct only when evidence resolves the issue; otherwise ask the specific missing fact. Inspect affected abstract, conclusion, captions and replies after changing central claims/results. Leave unrelated good text intact.
 
-For substantial rewrites, translate internal experiment codes into verified conceptual names using [conceptual-abstraction](conceptual-abstraction.md). Keep selection history and material negative findings visible. Review the completed manuscript with [academic-genre-review](academic-genre-review.md), then refine local prose.
+For substantial rewrites, translate internal experiment codes into verified conceptual names using [conceptual-abstraction](conceptual-abstraction.md). Keep selection history and material negative findings visible. Review the completed manuscript with [academic-genre-review](academic-genre-review.md). After substantive repairs, run the Editor's fresh copyediting pass in [natural-prose](natural-prose.md).
 
 ## Calibrate style
 

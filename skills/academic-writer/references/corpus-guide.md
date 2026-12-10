@@ -2,9 +2,27 @@
 
 [corpus/manifest.json](../corpus/manifest.json) contains verified bibliographic records and short original analyses of published papers. It is a small curated exemplar collection, not a training dataset, a comprehensive literature review or an official style manual.
 
-## Choose a useful comparison
+## Study the target field before outlining
 
-Select two or three papers by article type, reasoning task and domain rather than prestige alone. A systems/resource paper may be a better guide for a dataset contribution than an unrelated mechanistic paper in a higher-impact venue.
+For a new full manuscript, aim to study **10–20 distinct, relevant papers** in leading journals for the field. Prefer the target venue and close matches in research question, design and type of contribution. Include the strongest competing explanations and papers with informative figures. When a discipline publishes decisive work in conferences, include relevant flagship proceedings and explain the selection. Do not use prestige or citation counts alone. Keep the built-in collection as optional leads. Reuse inspected material of the same version when appropriate.
+
+1. Describe the question, alternative terms, measurement or method, closest competing approach and target venues. Search in combinations, including contrary outcomes. Inspect primary papers, follow citations to predecessors and forward to recent challengers where accessible. Record query, date, coverage limits and why the candidates fit. Do not include confidential identifiers in search queries.
+2. Merge preprints and publications of the same study. Check metadata and the version actually inspected. Separate current novelty evidence from craft exemplars. Trace each novelty comparison to the precise methods and evaluation conditions using [citations](citations.md).
+3. Read the opening, transition to the method, decisive comparison, interpretation and ending where applicable. Identify a specific writing decision and what the reader understands because of it. Inspect at least one relevant actual figure per visual exemplar using a rendered PDF page or source image. Capture how the eye enters, what comparison is visible at publication size, what the caption adds and what to avoid. Never infer appearance from a caption, metadata or a model's recollection.
+4. Count searched candidates, examined bodies and visually inspected records separately. Replace irrelevant or inaccessible candidates where possible. If access, field size, a figure-free genre or the user's scope limits the study, state the exact shortfall and its effect. Continue supported work with a provisional style. Never pad the count or imply that unwitnessed reading occurred. Honor an explicit no-search constraint.
+5. Turn the study into two short style notes before fixing the outline. In WRITING_STYLE link a concrete rhetorical move to paper IDs, locators, the reader effect, its intended use here and a case where it fails. Include the author's preferred voice. In FIGURE_STYLE link real examples to scene choice, panel order, annotation budget, accessible color meanings, print width, type and caption jobs. Compare at least one counterexample when available. Choose moves by their value for this manuscript. Avoid replicas and borrowed language.
+
+For a **revision**, update only affected sources, policies or contested comparisons. A local polish needs no literature survey. Do not substitute a style study for a systematic review.
+
+## Manuscript record format
+
+Use one array in the project's own corpus.json with the [notebook](notebook.md), or an existing equivalent. This illustrative schema describes an empty record. Replace all fields with real observations before counting.
+
+```json
+[{"id":"","title":"","venue":"","url":"","doi":"","version":"","accessed":"","fit":"","access":"metadata","locator":"","move":"","figure":"","visual":"","transfer":""}]
+```
+
+Use a stable ID, source URL, venue and publication year together, DOI if assigned, exact reading version, ISO access date and reason for fit. Use access values metadata, abstract, sections or full. For sections or full record the text locator, observed move and transfer decision. Supply figure locator and visual observation together only for images actually inspected. Do not write inaccessible candidates as completed records. Store full search notes and coverage caveats with the style decisions.
 
 Honor a preference for established or earlier exemplars as a selection preference, not a claim that publication date proves human authorship or quality. Use current, relevant literature to assess novelty even when older papers guide prose and narrative. Add newly inspected exemplars only with their actual access scope and source locators.
 

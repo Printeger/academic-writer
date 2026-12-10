@@ -7,7 +7,7 @@ The material teaches choices about questions, methods, comparisons, figures and 
 ## Use the collection
 
 1. Identify the manuscript's discipline, study design and the editorial decision being made.
-2. Select two or three records using `domain`, `paper_type` and `retrieval_tags`. Read their `version_note`, `inspection_note` and `limits` before their analytical notes.
+2. For background leads in the [per-paper study](../references/corpus-guide.md), select matching records using `domain`, `paper_type` and `retrieval_tags`. Read their `version_note`, `inspection_note` and `limits` before their analytical notes.
 3. Inspect the indicated original sections if the decision needs more detail. Verify the current destination and access rights; an earlier successful read does not guarantee future availability.
 4. Transfer a rhetorical function, such as connecting a control to a rival explanation, to the user's evidence. Do not import the source paper's findings, novelty claim, numbers or technical assumptions.
 5. Record which examples informed the choice. If relevant full text cannot be read, say so; use `abstract_only`, `metadata_only` or `partial_full_text` rather than inventing a detailed analysis.

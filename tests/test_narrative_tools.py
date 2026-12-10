@@ -94,6 +94,11 @@ class EvaluationCaseTests(unittest.TestCase):
             self.assertEqual(run("check", "local-polish", "--artifact", "revised_passages=" + str(output), "--artifact", "change_notes=" + str(output)).returncode, 2)
 
 
+class DistributionTests(unittest.TestCase):
+    def test_actual_distribution_including_archived_reports(self):
+        self.assertEqual(validator.validate(REPO), [])
+
+
 class PackageGraphTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -111,7 +116,10 @@ class PackageGraphTests(unittest.TestCase):
         self.record = {"id": "example2020", "title": "Synthetic parser fixture", "authors": ["Example Author"], "year": 2020, "venue": "Example", "doi": "10.1234/example", "publisher_url": "https://example.org/article", "fulltext_url": "https://example.org/text", "accessed_on": "2026-11-30", "access_scope": "full_text", "version_note": "Invented metadata for format tests only.", "source_locations": [{"locator": "Section 1", "figure": None}], "narrative_moves": ["An illustrative move."], "figure_moves": [], "transferable_lessons": ["One format example."], "limits": ["Not a real publication."]}
         self.manifest = self.skill / "corpus" / "manifest.json"
         self.write_manifest(self.record)
-        shutil.copytree(CASES, self.root / "tests" / "scientific_narrative_cases")
+        # This miniature repository has no documentation tree. Keep raw tasks
+        # and rubrics. Validate the linked publication archive in the full repo.
+        shutil.copytree(CASES, self.root / "tests" / "scientific_narrative_cases",
+                        ignore=shutil.ignore_patterns("observed"))
         self.assertEqual(validator.validate(self.root), [])
 
     def write_manifest(self, *records):

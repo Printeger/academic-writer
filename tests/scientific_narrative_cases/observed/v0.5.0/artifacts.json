@@ -1,0 +1,15 @@
+{
+  "case_id": "active-edition",
+  "inputs": {
+    "TASK.md": "dc481088e109a7214af4e2fc70e0ae2b6beded1d5e2a809fa654b316177c48ae",
+    "artwork.md": "e72b5aca602352a564c94684d0d42128c905337f393303fbdc5d158c0f3cc129",
+    "editions.md": "cfc1971d3b21583d074c436b08ef301472caeeb19d0eca98d9c1231843415a7e",
+    "handoff.md": "9e4edb6ec021d3278927729f0459189ecf1aefcb48b3a0ed2cc8f8ca909ae246",
+    "tuesday.csv": "6441ae5cc6cc94df9a9c99073466cd3ff5f057fa6751307ed027722013883588"
+  },
+  "first_outputs": {
+    "manuscript.md": "1b1099e00106c98b3e1581fc97fbbcc47cfcf58e1efc84b4cf0dcffb01a10e13",
+    "handoff.md": "c3e7a6a535b135bd18d4abba82ff481896c91359b259f0e23f0a76c0c543d1ac"
+  },
+  "independent_model_review": "02dd27312fa51ac7a8eafd25b280c923e9d59f6bc0571064b8a875e2a08d997e"
+}

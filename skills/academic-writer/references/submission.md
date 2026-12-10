@@ -6,6 +6,8 @@ Use the named journal, article type and destination. If absent, complete general
 
 Inspect current official author instructions and the relevant article-type requirements. Record source URL/access date and applicable version when available. Distinguish official requirements from sample-paper conventions and optional preferences. Do not rely on remembered word limits, formatting or disclosure policies.
 
+Do this at the start of a paper and again before preparing the target copy. Distinguish the current review stage from camera-ready rules. Check the official class, sample, bibliography package, PDF size and whether references and appendices count toward length. Do not change mandated margins, fonts or float spacing to force a fit. Keep a scientific master and derive the constrained copy.
+
 ## Check applicable items
 
 - Article type, structure, word/abstract limits, required headings and keywords.
@@ -25,6 +27,13 @@ When shortening, use the compression check in [revision-workflow](revision-workf
 Check code/data availability statements against [reproducibility](reproducibility.md), using actual accessible content and clearly distinguished author-reported status. Do not mark a release or reproduction complete from a link alone.
 
 For LaTeX/Word/PDF, use available appropriate tools to compile/render and inspect when that is part of the deliverable. Report an unavailable build or incomplete rendering as unperformed. A text check is not a successful compiled document.
+
+## Inspect what the reader actually receives
+
+- Confirm the entry point, label-to-number mapping and current output. Trace included figures to the source that generated each export. Check stable references after rebuilding with the paper’s actual toolchain. Resolve undefined citations, missing glyphs, bookmark problems, clipping and overfull boxes. Inspect page count, paper size and font embedding against applicable requirements.
+- Render the final copy, inspect every page for a final submission or just affected pages for a targeted edit. Check inline matrices, equation width, float order, type at physical size, dense legends, table symbols, column balance and transitions to references and appendices. Verify a changed direction or panel label in both captions and prose.
+- For anonymous review inspect text and acknowledgements, PDF metadata, embedded vector labels and raster text, and supplements, links and filenames. Inspect the resulting document after redaction. Avoid weakening scientific descriptions. Keep author details recoverable for the final version.
+- Reconcile the final abstract, title, summary for the submission system and key visual with the same scoped contribution. Inspect the actual package for synthetic placeholders, provisional author queries, missing disclosures, inactive versions and private notes.
 
 ## Delivery
 

@@ -11,6 +11,7 @@ Run after a complete draft or substantial narrative rewrite. This is a reasoned 
 | Does the method have a rationale? | Design explanation, equations, assumptions and component tests | Explain why necessary choices address the difficulty; flag missing evidence |
 | Do results answer distinct questions? | Section order, controls, denominators and negative findings | Organize by comparison purpose rather than chronology |
 | Is interpretation warranted? | Mechanisms, theorem statements, generality and causal verbs | Supply explicit assumptions/proof or calibrate to observed evidence |
+| Does the reader see the strongest supported result? | Compare the clearest result or proof with the lead claim, title and key figure | Restore a buried insight or trade-off. Remove unnecessary apologies without upgrading causal or novelty claims |
 | Can outsiders read the paper? | Internal IDs, unexplained labels and terminology | Use meaningful concepts with a traceable mapping |
 | Is engineering detail proportionate? | Main-text space and role of QA/build records | Retain scientific information; relocate routine operational records |
 | Do figures advance the argument? | Figure order, captions and text references | Give each figure a clear comparison or reasoning job |
@@ -18,6 +19,8 @@ Run after a complete draft or substantial narrative rewrite. This is a reasoned 
 | Are claims consistent across sections? | Abstract/results/discussion/conclusion/captions | Reconcile scope, uncertainty, comparisons and contribution status |
 
 For a substantive audit, use [claim-evidence-audit](claim-evidence-audit.md) to distinguish theory, implementation and direct evidence. Check consequential formulas with [mathematical-audit](mathematical-audit.md). A natural narrative can still conceal an invalid derivation or a capability absent from the evaluated implementation.
+
+Read the title, abstract, main figure captions and conclusion as a busy colleague would. State what changed relative to the closest relevant comparison and why it matters, where applicable. Then check the body. If this reading sells the result short or promises too much, locate the mismatch. Treat either direction as a real editorial issue. Send the Editor the supporting passage and the smallest correction needed. Leave speculative objections in the review.
 
 ## Catch failures that surface editing misses
 

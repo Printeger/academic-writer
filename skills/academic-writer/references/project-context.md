@@ -2,7 +2,11 @@
 
 Use for continuing or multi-section work, not every paragraph. Read existing instructions, manuscript, relevant results and decisions before creating new state.
 
-## One context file
+## Reuse the active paper’s record
+
+For a full project with file access use [the notebook](notebook.md) when an equivalent does not exist. Keep records within this paper only. Read status before editing. Track the active build entry, source and export paths, inspected PDF and paper version. Treat old labels as leads until reconciled against the current build.
+
+## Lightweight alternative
 
 Use an existing equivalent or, if helpful, `paper-context.md` beside the manuscript. The asset template is optional; omit irrelevant sections. Record:
 

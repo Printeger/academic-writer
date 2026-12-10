@@ -22,6 +22,16 @@ Connect known information to the next claim. Split sentences containing proposit
 
 A paragraph need not contain a topic sentence, evidence, interpretation and boundary every time. Retain useful synthesis; remove closing slogans that merely praise the paper.
 
+Let the important verb carry the finding. When a careful colleague says “We measured X”, do not turn it into “It is important to emphasize that we could only measure X”. Make a necessary restriction concrete. Reserve “only” for an actual exclusion or a meaningful contrast.
+
+## Show the problem in the reader's terms
+
+Suppose the paper compares hourly counts with the distribution of intervals between arrivals. A possible opening is
+
+> The same hourly count can describe cars arriving steadily throughout the hour or in a single burst. To distinguish these patterns, we examine the intervals between successive arrivals.
+
+The reader can picture what the count loses and why the method uses intervals. The example illustrates a logical possibility. To describe it as an observed pattern or claim that a method resolves it, check the actual data and comparison first.
+
 ## Synthetic examples
 
 Before: “The measurements were obtained from 120 participants, and it was found that X was associated with Y after adjustment for age.”

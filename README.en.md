@@ -1,14 +1,28 @@
 # Academic Writer
 
-**v0.4.0 — Scientific questions, evidence audits and verifiable manuscript revisions in Chinese and English.**
+**v0.5.0 · Study the field, design the paper and its figures, then write and revise in one authorial voice.**
 
 [中文说明](README.md) · [Design](docs/design.md) · [Lessons into practice](docs/usage-lessons.md) · [Scientific narrative](docs/scientific-narrative.md) · [Paper corpus](docs/corpus-sources.md) · [Validation](docs/validation.md) · [Changelog](CHANGELOG.md)
 
 Academic Writer integrates Academic Humanizer v0.1.0 into manuscript planning, drafting, editing, translation, citation checking, figures, review and rebuttal. Natural prose is a shared requirement throughout the workflow; a paragraph edit remains a paragraph edit.
 
-## Review and revision standards in v0.4.0
+## Start with the actual task
 
-Four new on-demand modules connect actual manuscript lessons to drafting and revision:
+- **Quick.** Edit a paragraph or check a specific citation directly.
+- **Revision.** Find the active edition, reuse decisions and revisit dependent claims, artwork, captions and summaries when inputs change.
+- **Full paper.** Check the current venue rules, then study 10–20 leading papers close to the question. Track text and actual figure inspection separately. Build a paragraph blueprint, figure storyboard and matched experiment or analysis plan before prose. Use a separate target copy when compression or anonymization could lose material.
+
+The Editor owns Humanizer, authors the manuscript, checks for buried discoveries and overclaims, then rereads the clean copy. Editor, Scholar and Architect prefer Gemini high. A fresh copyedit uses medium. Visualist, Scientist and Skeptic prefer Codex high, with optional xhigh for difficult scientific disputes. These preferences do not imply that a provider ran. The workflow is independent of Maverick and never needs its files or settings.
+
+Use the [role guide](skills/academic-writer/references/editorial-team.md) for offline briefs and optional, explicitly authorized text dispatch. The bundled adapter uses Gemini and OpenAI APIs with caller-selected model IDs and API keys. It does not inherit CLI logins. For a live panel, explicitly authorize sharing reviews with the Editor. The host supplies literature access, rendering and image tools.
+
+[Visualist](skills/academic-writer/references/figure-studio.md) places concept previews in the draft and requires author approval of the exact version before editable Draw.io reconstruction. Label synthetic photos and replace them before final use. Use only real evidence for plots. The [notebook](skills/academic-writer/references/notebook.md) tracks stages and fingerprints under the active paper’s own `.academic-writer/`. Existing project records remain usable.
+
+[Full workflow](skills/academic-writer/references/paper-workflow.md) · [Example revision](tests/scientific_narrative_cases/observed/v0.5.0/manuscript.md) · [Chinese walkthrough](docs/workflow.md)
+
+## Review and revision standards
+
+Four on-demand modules connect actual manuscript lessons to drafting and revision:
 
 - **Claim-to-evidence audit:** distinguish applicable theory/literature, implemented procedure, direct evidence and support status. Missing, uninspected and inapplicable evidence remain distinct.
 - **Mathematical audit:** independently check consequential derivations, definitions, units, matrix conditions, approximations and boundary cases, then compare the actual implementation and conclusion scope. Numerical agreement does not prove a theorem.
@@ -98,10 +112,10 @@ and whether the inference is warranted. Give source locators and access limitati
 - Evidence discipline: no invented results, references, methods, gaps, novelty or limitations.
 - Applicable support checks: theory, implementation and empirical evidence are not compulsory layers for every article type.
 - Revision closure: located issues, consequence-based priority, minimal repairs and actual verification; preserve unperformed research as pending.
-- Proportional workflow: no compulsory project scaffolding for small edits; one optional context file for continuing work.
+- Proportional workflow: no compulsory project scaffolding for small edits; reusable notes or a local notebook for continuing work.
 - Honest delivery: review-only stays read-only; review-and-fix proceeds; unfinished analyses never become completed claims.
 
-Chinese and English have separate expression guides. Manuscript language stays unchanged unless translation is requested. Maverick may call this skill from its existing roles; see the [workflow contract](skills/academic-writer/references/maverick.md).
+Chinese and English have separate expression guides. Manuscript language stays unchanged unless translation is requested.
 
 Full-paper fidelity does not require reproducing every log number in the main text. Select and relocate material with provenance, while keeping selection dependence, negative findings and uncertainty that change interpretation. A wording-only edit retains substantive content.
 
@@ -119,6 +133,6 @@ The checker reads UTF-8 Markdown, text and TeX, never modifies inputs, and needs
 
 It does not validate meaning, statistics, source existence or source support. Swapping the same numbers between claims can be missed. No AI-authorship score is produced. Document editing, rendering, plotting and scholarly retrieval depend on the host's available tools; unavailable work must be reported accurately.
 
-The repository contains exactly one installable skill, 25 on-demand reference modules, five discipline/design profiles plus one author-style profile, a ten-paper corpus, three optional templates, a checker, an installer and nine synthetic task fixtures. `eval_cases.py show` exposes tasks and inputs without reading the separate review rubrics. `review` supplies reviewer questions after writing; `check` inventories artifacts and hashes without grading scientific quality. Executed runs and limitations are recorded in [validation](docs/validation.md).
+The repository contains exactly one installable skill, 28 on-demand reference modules, five discipline/design profiles plus one author-style profile, a ten-paper corpus, three optional templates, an installer, optional scripts and ten synthetic task fixtures. `eval_cases.py show` exposes tasks and inputs without reading the separate review rubrics. `review` supplies reviewer questions after writing; `check` inventories artifacts and hashes without grading scientific quality. Executed runs and limitations are recorded in [validation](docs/validation.md).
 
 Original implementation: [MIT](LICENSE). The source review distinguishes ideas adopted from upstream packages from copied material; no upstream scripts or large prompt passages are bundled. See [third-party notices](THIRD_PARTY_NOTICES.md).

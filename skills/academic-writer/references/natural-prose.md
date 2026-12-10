@@ -1,20 +1,32 @@
 # Natural scholarly prose
 
-## Priorities
+## Write as the author from the first sentence
 
-Keep information and argument ahead of surface rhythm. Identify what each sentence contributes: finding, evidence, explanation, boundary, method, contrast or navigation. Revise wording that obscures that job; do not erase the job to shorten the sentence.
+Let the Editor own both the argument and the Humanizer work. Ask why a colleague needs this sentence here. What can the reader now see, distinguish, explain or do? Give a concrete answer before polishing the rhythm. A definition, a well-placed pause or a transition can earn its place by making the next insight possible.
 
-Treat the following as contextual questions, not automatic substitutions. Connectors, passive voice and parallel lists can be appropriate. Nothing in this guide identifies authorship.
+Use the author's best passages to recover their choice of subjects, verbs, cadence and level of explanation. Preserve an apt phrase or unexpected observation. Learn how related papers guide the eye from prose to a figure and back. Never borrow distinctive wording or invent an author's motives. Without a voice sample, address an interested peer directly and precisely.
+
+Find the detail that carries the idea. Let readers encounter a discrepancy, see why an ordinary comparison misses it, or picture what a measurement records. Return to that detail when the result changes its meaning. Use only material the study supplies. Skip this move when a direct statement is clearer.
 
 Apply [plain academic author style](../profiles/plain-academic.md) as the default preference for prose punctuation and naming, with author/venue overrides. Reduce explanatory parentheses, parenthetical em dashes and semicolons joining independent clauses by restructuring sentences. Preserve mathematical/statistical notation, citations, required abbreviations and other meaningful exceptions. Do not replace characters globally or treat a punctuation preference as a scientific defect.
 
 Surface editing cannot turn a release report into a research paper. For authorized whole-paper reconstruction, first use [scientific-framing](scientific-framing.md) and [academic-genre-review](academic-genre-review.md). For wording-only requests, retain the argument and report a material genre problem separately rather than silently inventing a new study.
 
-Do not replace concrete project jargon with abstract academic jargon. Name the observed relationship, design reason, comparison or limitation directly. A paper should contain reasoned interpretation at the warranted level, not only impeccable logs or a stack of cautious disclaimers.
-
 Prefer established, short technical names. Explain the distinguishing mechanism in ordinary technical prose instead of stacking adjectives, inventing an acronym for a routine operation or using a new name as evidence of novelty. Keep a longer term when it denotes an established concept or a necessary distinction.
 
+## Argue for the strongest supported contribution
+
+Test the lead sentence in both directions. Change claims only within the requested scope. For wording-only work, preserve the author's degree of certainty and flag consequential evidence concerns separately.
+
+- **Too weak?** If the evidence answers the question, say what happened. Replace an inventory of tests, generic potential or an apology with the actual difference and its value to the reader. Give a decisive null or adverse finding the same care.
+- **Too broad?** Locate the exact step that exceeds the evidence. Keep a measured difference direct, put an uncertain explanation in its own clause or sentence, and limit extrapolation precisely where it begins. Weakening every verb cannot repair a false comparison.
+- **Does the qualification matter here?** Retain conditions, uncertainty and competing explanations that change how readers understand the result. State a shared condition once where the scope stays clear. Repeat it where a figure, abstract or passage must stand alone. Put untested reviewer worries, audit logistics and requests for missing material in author notes. Never turn an unknown detail into a confirmed limitation.
+
+Suppose a study compares median error on frames tracked by both methods and counts tracking failures over the full sequences. “The method may have some potential” hides the finding. “The method improves tracking” hides the cost. With the corresponding evidence, write “On frames tracked by both methods, our method had lower median error than the baseline. Across the full sequences, it lost track more often.” Keep the reported estimates and uncertainty. If each method used its own set of tracked frames, name the two denominators and avoid claiming a matched comparison.
+
 ## Fifteen checks
+
+Use these as questions when a passage needs attention. Keep useful parallelism, navigation and passive voice. No single feature identifies authorship.
 
 | Check | Apply | Preserve / avoid |
 |---|---|---|
@@ -34,11 +46,15 @@ Prefer established, short technical names. Explain the distinguishing mechanism 
 | 14. Journal style | Infer conventions from relevant samples and current official guidance | Do not copy distinctive phrases or extrapolate a journal rulebook from 2–3 paragraphs |
 | 15. Read aloud | Read as an explanation to a knowledgeable colleague; untangle syntax | Technical prose need not be casual; do not claim to have heard audio |
 
-## Remove defensive padding carefully
+## Reread with fresh eyes
 
-Narrow a claim to its actual scope instead of stacking “may potentially perhaps” or “在一定程度上可能…”. Keep a precise qualifier where it matters. Preserve substantive alternative explanations and uncertainty. Remove repeated generic caveats only when nothing material is lost.
+For a substantial draft, give the same Editor a separate copyediting pass. Start with the clean current manuscript, figures at reading size and a small sample of the author's preferred prose. Set previous critiques and revision history aside. Use fresh context when available. A reread by the writer does not count as independent scientific review.
 
-Do not add a limitation the author has not established. If an unreported design detail could change interpretation, ask outside the manuscript rather than declare it a study limitation.
+1. Read straight through as a colleague. At the first stumble, identify the missing referent, unexplained jump, buried finding or interruption. Read the paragraph aloud in the target language or simulate the reading silently. Repair the cause while keeping the author's register.
+2. Close the notes and restate the main contribution in one plain sentence. If that sentence is clearer or more specific than the opening, consider using it. Check it against the evidence before adopting it.
+3. Compare the edited text with the source and the resolved scientific findings. Restore lost conditions, attribution, uncertainty or counterevidence. Route substantive conflicts back to the relevant evidence check, then reread the affected passages. Stop once another edit would merely trade synonyms.
+
+For a local edit, do this silently on the requested passage only. Keep editorial deliberation out of the clean copy.
 
 ## Synthetic examples with protected facts
 
@@ -60,9 +76,9 @@ If no test is supplied, ask separately whether “significantly” is statistica
 
 **Unsupported substantive assertions**
 
-Before: “该方法具有良好的预测能力，并能有效解释消费行为。”
+Before: “该方法在消费行为预测方面具有良好的表现，并能有效解释消费行为。”
 
-After: “该方法能够预测并解释消费行为。”
+After: “该方法能较好地预测消费行为，也能有效解释这种行为。”
 
 Both prediction and explanation remain claims requiring support. Do not replace them with an invented metric or quietly merge them.
 

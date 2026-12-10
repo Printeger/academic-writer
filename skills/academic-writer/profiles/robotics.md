@@ -38,6 +38,14 @@ Before recommending a baseline, check task compatibility, sensing modality, avai
 
 Report the experimental unit: training run, episode, map, route, robot or site. Separate variation across independently trained policies from variation across rollouts of one policy. Choose repetition and uncertainty summaries for the claim and data; do not enforce a universal three-to-five-seed rule. Keep failures and denominators visible, and label statistics conditional on successful trials.
 
+## Make learning contributions visible
+
+For a robot learning paper, test a compact introduction, related work, method, experiments and conclusion structure against current exemplars and the venue. Explain information flow from problem and physical constraint through representation, state update, policy and control, then training. Reserve comparison details for evaluation. Combine or split sections to match the science.
+
+Distinguish a new optimizer from representation or policy design, training objectives and deterministic control or safety mechanisms. Name the strongest supported layer positively. If unclear, map each component by learned versus fixed and deployed versus training-only. Check the sampling and likelihood evaluation points, any projection, termination versus truncation, masks, timing, coordinates and fallback against the version actually run. Do not downplay a contribution to representation simply because optimization is standard.
+
+Where training is part of the claim, consider one diagram of learning signals and the deployment boundary and a separate data plot of learning dynamics from actual runs. Test the draft from both learning and control perspectives. If a track is lost, separate completion from fragment error. Use one failure legend and one denominator definition across text, table and plot. Never report a failed sequence as completed because a prefix has a score.
+
 ## Separate academic and project information
 
 Use concepts in headings and the argument: sensing degeneracy, component contribution, cross-engine transfer, environment shift or failure regime. Retain standard dataset/sequence identifiers when they enable comparison. Map internal run codes to semantic labels in the reproducibility record instead of losing traceability.
@@ -62,7 +70,7 @@ This is a menu, not a mandatory five-figure template. Match trajectory overlays 
 
 Corpus IDs: `vinsmono2018`, `orbslam2_2017`, `robotcar2017`, `egoplanner2021`, `latency2019`, `agileflight2021`, `cpcflight2021`, `softsim2020`.
 
-Select two or three records by manuscript type and evidence role from [the manifest](../corpus/manifest.json); do not load or imitate the whole corpus. These are editorial interpretations of specific papers, not venue-wide rules.
+For background leads within the [per-paper study](../references/corpus-guide.md), select relevant records by manuscript type and evidence role from [the manifest](../corpus/manifest.json); do not load or imitate the whole corpus. These are editorial interpretations of specific papers, not venue-wide rules.
 
 | Need | Record and original source |
 | --- | --- |

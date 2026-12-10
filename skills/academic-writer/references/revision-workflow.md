@@ -6,13 +6,13 @@ Use for full reviews, substantive revisions, continuing rounds and submission pr
 
 | Request | Work to perform |
 |---|---|
-| New paper from research material | Frame the question, audit applicable central claims, build the scientific argument and draft the supported paper |
+| New paper from research material | Follow the [full workflow](paper-workflow.md) from source study through design, drafting and review |
 | Review only | Inspect the supplied version and deliver located, prioritized findings; leave the manuscript unchanged |
 | Review and revise | Inspect, perform supported authorized repairs, verify affected dependencies and deliver the revised manuscript |
 | Another revision round | Read the latest artifact and previous decisions, address changed/open issues and recheck their dependencies |
-| Submission preparation | Confirm scientific scope, inspect the final artifacts and then check current target requirements |
+| Submission preparation | Check current target requirements first, confirm scientific scope, then inspect the final artifacts |
 
-Do not add approval gates to already authorized work. A manuscript revision authorizes prose and argument corrections supported by the evidence; it does not by itself authorize a different algorithm, changed raw data, new costly experiments or invented analyses. Distinguish proposed research work from completed editorial work.
+Respect the [illustration confirmation](figure-studio.md) before editable reconstruction. Continue other authorized work. A manuscript revision authorizes prose and argument corrections supported by the evidence; it does not by itself authorize a different algorithm, changed raw data, new costly experiments or invented analyses. Distinguish proposed research work from completed editorial work.
 
 ## Establish a stable working basis
 

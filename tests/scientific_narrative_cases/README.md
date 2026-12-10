@@ -1,6 +1,6 @@
 # Scientific narrative regression exercises
 
-Nine original synthetic cases exercise whole-paper reasoning, substantive review and scope control. The mobile-navigation bundle supports a 1,500–2,200 word manuscript; the psychology case checks a different research tradition. Theory, reliability, local English editing with Chinese notes, and Chinese reconstruction of confounded development logs supply boundary cases. Version 0.4.0 adds estimation-audit, revision-followthrough and bilingual-style, using raw synthetic manuscript/implementation/evaluation materials and separate review rubrics. No real private manuscript or research data is included.
+Ten original synthetic cases exercise whole-paper reasoning, substantive review and scope control. The mobile-navigation bundle supports a 1,500–2,200 word manuscript; the psychology case checks a different research tradition. Theory, reliability, local English editing with Chinese notes, and Chinese reconstruction of confounded development logs supply boundary cases. Version 0.4.0 adds estimation-audit, revision-followthrough and bilingual-style, using raw synthetic manuscript/implementation/evaluation materials and separate review rubrics. Version 0.5.0 adds active-edition, a paired-data revision with competing manuscript versions and changing figure approvals. No real private manuscript or research data is included.
 
 ## Execution and independent review
 
