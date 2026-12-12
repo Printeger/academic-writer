@@ -21,6 +21,10 @@ For Full paper and any delegated Revision pass, enforce the assigned provider an
 
 Keep the manuscript language unless translation is requested. Chinese instructions about English text normally call for English prose and Chinese explanation. Preserve Simplified/Traditional Chinese and the selected English spelling variant. Ask only when a missing fact or choice blocks a faithful result, after doing independent work.
 
+## Experimental section author
+
+For an explicit request to use the independent Abstract Writer, read the [author guide](references/abstract-writer.md). Use the [brief schema](assets/abstract-brief.schema.json) after checking body claims and contrary evidence. [Prepare the request](scripts/abstract_writer.py) with verified original exemplars. Preview is local. An authorized [native AGY call](scripts/agy_text.py) uses a fresh session. Review the draft independently against the full evidence and with a clean reader, then return corrections to the same writing role. Keep the original full-paper path and simple wording edits unchanged.
+
 ## Four creative loops
 
 1. **Research and ideation.** Identify the active edition and [venue constraints](references/submission.md). Study 10–20 relevant leading papers using the [corpus guide](references/corpus-guide.md). Distinguish original figures, full reads, sections, notes and metadata. Report access gaps. Collect five independent specialist judgments before Editor synthesis. Compare two or three distinct leads where supported. Use [scientific framing](references/scientific-framing.md), [conceptual abstraction](references/conceptual-abstraction.md), [argument architecture](references/argument-architecture.md) and [evidence selection](references/evidence-selection.md).
