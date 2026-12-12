@@ -80,6 +80,16 @@ class AuthorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             agy_text.parse_stream(job, "\n".join(map(encode, [start, dict(event="tool"), end])))
 
+    def test_concurrent_recovery_does_not_redraft(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Pilot.__new__(Pilot)
+            p.root, p.authorized = Path(tmp), True
+            with patch.object(p, "_call", side_effect=lambda *args: p.call(*args)) as run:
+                with self.assertRaisesRegex(ValueError, "already in progress"):
+                    p.call("same", "editor", "same")
+                self.assertEqual(run.call_count, 1)
+            self.assertFalse(list((p.root / "active").iterdir()))
+
     def test_no_reused_session_or_stale_resume(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Pilot.__new__(Pilot)

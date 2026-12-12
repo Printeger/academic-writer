@@ -47,6 +47,23 @@ class Pilot:
         return "gpt-6.3-astra"
 
     def call(self, key, role, brief, mode="main"):
+        # Claim before looking up the cache. A competing worker cannot spend a
+        # second call on the same revision while the first one is returning.
+        if not self.authorized:
+            return self._call(key, role, brief, mode)
+        directory = self.root / "active"
+        directory.mkdir(exist_ok=True)
+        lock = directory / digest(key)
+        try:
+            lock.mkdir()
+        except FileExistsError:
+            raise ValueError("Assignment already in progress: " + key) from None
+        try:
+            return self._call(key, role, brief, mode)
+        finally:
+            lock.rmdir()
+
+    def _call(self, key, role, brief, mode):
         spec = routing.request(role, mode, None, brief)
         model = ("gemini-4-neon-" + spec["effort"] if spec["provider"] == "gemini"
                  else self.codex_model(key))
