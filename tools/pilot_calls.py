@@ -48,7 +48,7 @@ class Pilot:
         path = self.root / "calls" / (key + ".json")
         if path.exists():
             record = load(path)
-            if record["fingerprint"] != fingerprint or routing.validate(
+            if record["fingerprint"] != fingerprint or record["request"] != request or routing.validate(
                     record["receipt"], role, mode, model, brief, record["output"]):
                 raise ValueError("Stale or corrupted call: " + key)
             return record["output"].strip()

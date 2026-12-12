@@ -9,7 +9,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from write_abstracts import iap_brief, write
-from pilot_calls import Pilot, save, load, encode
+from pilot_calls import Pilot, encode
 import agy_text
 import routing
 import abstract_writer
