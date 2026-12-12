@@ -8,7 +8,7 @@ Academic Writer integrates Academic Humanizer v0.1.0 into manuscript planning, d
 
 ## New in v0.7.1
 
-For an original abstract, ask three authors to frame the paper independently or give them a fixed question. The chief chooses anonymously. Scientific reviewers flag material errors and the selected role revises. Keep repositioning proposals separate from the original manuscript. Local edits and legacy projects retain their existing routes. See the [experimental guide](skills/academic-writer/references/authorship.md) and [IAP trial design](docs/v0.7.1-trial.md).
+For an original abstract, ask three authors to frame the paper independently or give them a fixed question. The chief chooses anonymously. Scientific reviewers flag material errors and the selected role revises. Keep repositioning proposals separate from the original manuscript. Local edits and legacy projects retain their existing routes. See the [experimental guide](skills/academic-writer/references/authorship.md) and [IAP trial design](docs/v0.7.1-trial.md) · [IAP results](docs/iap-v0.7.1-result.md).
 
 ## The four loops
 

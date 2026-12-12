@@ -76,6 +76,16 @@ def manuscripts(run):
                        load(run.root / "calls" / "probe-retold.json")["output"].strip(),
                        "## 单独编写的编辑示例 · 不计入模型试验",
                        (run.root / "reference-revised.txt").read_text().strip()])
+    paragraphs.append("## 同一问题、同一写作指令的模型试验")
+    for stage in ("screening", "replication"):
+        table = load(run.root / "private" / (stage + ".json"))
+        for key, row in sorted(table["results"].items()):
+            call = load(run.root / "calls" / (key + ".json"))
+            label = "初选" if stage == "screening" else "复测 " + str(1 + int(key.split("_")[1]))
+            ranks = " / ".join(map(str, row["ranks"]))
+            paragraphs.extend(["### " + call["request"]["model"] + " · " + label,
+                               f"三位读者名次 {ranks}，共 {row['words']} 词。",
+                               call["output"].strip(), "核查意见　" + table["votes"]["author_scientist"][key]["reason"]])
     return "\n\n".join(paragraphs) + "\n"
 
 

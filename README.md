@@ -12,7 +12,7 @@ Academic Writer 将 Academic Humanizer v0.1.0 的表达修订能力融入论文�
 
 可以直接说“根据正文重新构思英文摘要。给三位作者独立选题，主编匿名选一份。把需要调整正文的方案单列，保留原稿。”也可以指定必须回答的研究问题。只润色原句时仍走轻量编辑。
 
-[使用与模型分工](skills/academic-writer/references/authorship.md) · [IAP 比较设计](docs/v0.7.1-trial.md) · [独立探索](docs/v0.7.1-exploration.md)。这是实验性摘要流程，尚未确立跨论文优势。
+[使用与模型分工](skills/academic-writer/references/authorship.md) · [IAP 比较设计](docs/v0.7.1-trial.md) · [独立探索](docs/v0.7.1-exploration.md) · [试验结果](docs/iap-v0.7.1-result.md)。这是实验性摘要流程，尚未确立跨论文优势。
 
 ## 新版怎么用
 
