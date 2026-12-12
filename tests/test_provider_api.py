@@ -109,6 +109,12 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(self.invoke(DEEP, openai(message("OK"), reasoning=None))[-1]["effort_source"],
                          "requested")
 
+    def test_invocation_id_preserved_if_reported(self):
+        reply = dict(gemini({"text": "ok"}), responseId="native-response-1")
+        self.assertEqual(self.invoke(PACKET, reply)[-1]["session_id"], "native-response-1")
+        self.assertEqual(self.invoke(DEEP, openai(message("ok"), id="resp-2"))[-1]["session_id"], "resp-2")
+        self.invoke(DEEP, openai(message("ok"), id=KEYS["OPENAI_API_KEY"]), code=6)
+
     def test_no_transmission_on_bad_inputs(self):
         for packet in [b"\xff", b"{", {}, dict(PACKET, model="../../elsewhere"),
                        dict(PACKET, brief=KEYS["GEMINI_API_KEY"]), dict(PACKET, provider="invalid")]:

@@ -18,7 +18,7 @@ Run after a complete draft or substantial narrative rewrite. This is a reasoned 
 | Is the prose scholarly and natural? | Paragraph purpose, transitions and terminology | Remove empty abstractions, defensive padding and templated rhetoric |
 | Are claims consistent across sections? | Abstract/results/discussion/conclusion/captions | Reconcile scope, uncertainty, comparisons and contribution status |
 
-For a substantive audit, use [claim-evidence-audit](claim-evidence-audit.md) to distinguish theory, implementation and direct evidence. Check consequential formulas with [mathematical-audit](mathematical-audit.md). A natural narrative can still conceal an invalid derivation or a capability absent from the evaluated implementation.
+For a substantive audit, use [claim-evidence-audit](SCIENTIFIC_DOCTRINE.md) to distinguish theory, implementation and direct evidence. Check consequential formulas with [mathematical-audit](mathematical-audit.md). A natural narrative can still conceal an invalid derivation or a capability absent from the evaluated implementation.
 
 Read the title, abstract, main figure captions and conclusion as a busy colleague would. State what changed relative to the closest relevant comparison and why it matters, where applicable. Then check the body. If this reading sells the result short or promises too much, locate the mismatch. Treat either direction as a real editorial issue. Send the Editor the supporting passage and the smallest correction needed. Leave speculative objections in the review.
 

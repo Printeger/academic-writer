@@ -8,7 +8,9 @@ import sys
 import tempfile
 import unittest
 
-SOURCE = Path(__file__).resolve().parents[1] / "skills/academic-writer/scripts/codex_dispatch.py"
+REPO = Path(__file__).resolve().parents[1]
+SKILL = Path(os.environ.get("ACADEMIC_WRITER_SKILL_DIR", REPO / "skills/academic-writer"))
+SOURCE = SKILL / "scripts/codex_dispatch.py"
 SPEC = importlib.util.spec_from_file_location("aw_codex_dispatch", SOURCE)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
@@ -33,6 +35,10 @@ else:
     if mode == 'fail':
         print(json.dumps({'type':'turn.failed'})); sys.exit(1)
     print(json.dumps({'type':'thread.started','thread_id':'fake-id','model':'wrong' if mode=='mismatch' else args[args.index('-m')+1],'reasoning_effort':effort}))
+    if mode == 'duplicate':
+        print(json.dumps({'type':'thread.started', 'thread_id':'replay'}))
+    if mode == 'malformed':
+        print('[]')
     Path(args[args.index('--output-last-message')+1]).write_text('advice')
     if mode != 'incomplete':
         print(json.dumps({'type':'turn.completed'}))
@@ -91,7 +97,7 @@ class NativeRouteTests(unittest.TestCase):
         self.assertEqual(self.run_role('visualist','--deep').returncode, 2)
 
     def test_failures_not_substituted(self):
-        for mode in ('fail','mismatch','incomplete'):
+        for mode in ('fail','mismatch','incomplete','duplicate','malformed'):
             result = self.run_role('skeptic', env={'AW_FAKE_MODE':mode})
             self.assertEqual(result.returncode, 2, result.stderr)
             report = json.loads(result.stdout)

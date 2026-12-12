@@ -137,6 +137,20 @@
         "revised_manuscript",
         "production_note"
       ]
+    },
+    {
+      "id": "pulse-window",
+      "title": "Time allocation in a level logger",
+      "task_path": "inputs/pulse-window/TASK.md",
+      "input_paths": [
+        "inputs/pulse-window/draft.md",
+        "inputs/pulse-window/lab.md",
+        "inputs/pulse-window/paired.csv"
+      ],
+      "expected_artifacts": [
+        "manuscript",
+        "production_note"
+      ]
     }
   ]
 }

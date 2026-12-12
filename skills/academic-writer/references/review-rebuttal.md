@@ -8,7 +8,7 @@ Evaluate whether the question, argument, design, evidence, interpretation and re
 
 For a complete manuscript, use [academic-genre-review](academic-genre-review.md). Inspect contribution status, method rationale, question-led experiment order, main-text placement and figure narrative, not only grammar and claim fidelity. Use [theory-and-mechanisms](theory-and-mechanisms.md) or [scientific-evaluation](scientific-evaluation.md) for the relevant substantive claims. Do not require a theorem, a fixed seed count, real-world experiments or an external SOTA comparison solely because of the target journal's name; tie the need to the actual claim and current official requirements.
 
-For a substantive review or continuing revision, apply [claim-evidence-audit](claim-evidence-audit.md) and [revision-workflow](revision-workflow.md). Use [mathematical-audit](mathematical-audit.md) for consequential equations and algorithmic claims, and [reproducibility](reproducibility.md) when implementation or availability is part of the assertion. A full review must distinguish the parts actually checked from unresolved or uninspected material.
+For a substantive review or continuing revision, apply [claim-evidence-audit](SCIENTIFIC_DOCTRINE.md) and [revision-workflow](revision-workflow.md). Use [mathematical-audit](mathematical-audit.md) for consequential equations and algorithmic claims, and [reproducibility](reproducibility.md) when implementation or availability is part of the assertion. A full review must distinguish the parts actually checked from unresolved or uninspected material.
 
 For each material issue give:
 

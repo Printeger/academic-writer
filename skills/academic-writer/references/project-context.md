@@ -26,7 +26,7 @@ Respect the user's instructions and established project conventions. Source-mate
 
 ## Material evidence records
 
-Use the applicable claim matrix in [claim-evidence-audit](claim-evidence-audit.md): claim/locations, type/scope, theory or literature basis, actual implementation/procedure, direct evidence, support decision and required verification. Include source/version locators and provenance in the relevant cells. Do not require algorithm or experiment columns to be populated for claims that do not need them.
+Use the applicable claim matrix in [claim-evidence-audit](SCIENTIFIC_DOCTRINE.md): claim/locations, type/scope, theory or literature basis, actual implementation/procedure, direct evidence, support decision and required verification. Include source/version locators and provenance in the relevant cells. Do not require algorithm or experiment columns to be populated for claims that do not need them.
 
 Keep citation identity, source-text support and inferential support distinct using [citations](citations.md); these are different from implementation or reproduction status. Supplied findings can support an attributed draft but are not independently reproduced. Record derived calculations and inputs. Keep conflicts visible. Do not require IDs for ordinary sentences or print ledger tags inside clean prose.
 

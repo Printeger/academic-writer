@@ -1,6 +1,6 @@
 # Reproducibility and research resources
 
-Use when assessing computational results, method implementation, system or resource contributions, code/data availability, or a requested reproduction. Follow [claim-evidence-audit](claim-evidence-audit.md) for the claim supported by each artifact. Inspect relevant materials; do not require a repository for research that does not use one.
+Use when assessing computational results, method implementation, system or resource contributions, code/data availability, or a requested reproduction. Follow [claim-evidence-audit](SCIENTIFIC_DOCTRINE.md) for the claim supported by each artifact. Inspect relevant materials; do not require a repository for research that does not use one.
 
 ## Trace the result actually reported
 

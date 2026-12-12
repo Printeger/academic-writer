@@ -7,8 +7,8 @@ v0.4.0 将实际论文修改中反复出现的问题接入 Academic Writer。保
 | 实际经验 | 执行规范 | 主要位置 |
 |---|---|---|
 | 完成功能不等于回答科学问题 | 确定问题、已有工作的局限、本文能成立的答案及适用范围 | [科学问题](../skills/academic-writer/references/scientific-framing.md) |
-| AI 容易把常规推导包装为创新 | 对照最接近工作，分开贡献类型、独特性与支持强度 | [主张与证据](../skills/academic-writer/references/claim-evidence-audit.md) |
-| 各章节合理但合起来不成立 | 为核心主张连接理论/文献、实际实现/过程、直接证据，并检查跨章节一致性 | [主张与证据](../skills/academic-writer/references/claim-evidence-audit.md) |
+| AI 容易把常规推导包装为创新 | 对照最接近工作，分开贡献类型、独特性与支持强度 | [主张与证据](../skills/academic-writer/references/SCIENTIFIC_DOCTRINE.md) |
+| 各章节合理但合起来不成立 | 为核心主张连接理论/文献、实际实现/过程、直接证据，并检查跨章节一致性 | [主张与证据](../skills/academic-writer/references/SCIENTIFIC_DOCTRINE.md) |
 | 公式正确性与结论范围容易混淆 | 独立重推关键步骤，核对假设、维度、单位、秩、近似和实现，再判断结论范围 | [数学审计](../skills/academic-writer/references/mathematical-audit.md) |
 | 系统比较被当成单个模块有效性的证明 | 按主张选择对照，区分系统性能、模块归因和机制证据 | [实验审查](../skills/academic-writer/references/scientific-evaluation.md) |
 | 对齐、参考误差、筛选和缺失轨迹改变指标含义 | 定义实际评价量，保留覆盖率、失败、筛选和参考信息 | [实验审查](../skills/academic-writer/references/scientific-evaluation.md)、[机器人配置](../skills/academic-writer/profiles/robotics.md) |
@@ -81,7 +81,7 @@ v0.4.0 将实际论文修改中反复出现的问题接入 Academic Writer。保
 
 ## 7. 作者偏好、领域惯例与普遍标准分开
 
-减少解释性括号、插入式长破折号和分号连接句，已成为默认的中英文作者文体偏好。用户可以明确覆盖。数学括号、函数参数、区间、统计报告、引文、缩写定义、子图索引、连字符、数值范围及必要期刊格式保留。通过重组句子执行，不做字符级替换。
+v0.6.0 对中英文正文与图注默认禁用解释性括号、插入式长破折号和分号。用户可以明确覆盖。数学括号、函数参数、区间、统计报告、引文、缩写定义、子图索引、连字符、数值范围及必要期刊格式保留。通过重组句子执行，不做字符级替换。
 
 “先完整后压缩”保护论证条件，仍须尊重明确的字数或页数要求。成熟论文可以作为叙事参考，年份不能证明写作来源或质量。当前研究空白仍须用相关的近期文献判断。已有十篇语料的访问与版本记录继续保留，本次没有把新的未核实论文名称当成语料扩充。
 

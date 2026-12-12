@@ -1,4 +1,4 @@
-# Natural scholarly prose
+# Literary doctrine | Natural scholarly prose
 
 ## Write as the author from the first sentence
 
@@ -8,7 +8,7 @@ Use the author's best passages to recover their choice of subjects, verbs, caden
 
 Find the detail that carries the idea. Let readers encounter a discrepancy, see why an ordinary comparison misses it, or picture what a measurement records. Return to that detail when the result changes its meaning. Use only material the study supplies. Skip this move when a direct statement is clearer.
 
-Apply [plain academic author style](../profiles/plain-academic.md) as the default preference for prose punctuation and naming, with author/venue overrides. Reduce explanatory parentheses, parenthetical em dashes and semicolons joining independent clauses by restructuring sentences. Preserve mathematical/statistical notation, citations, required abbreviations and other meaningful exceptions. Do not replace characters globally or treat a punctuation preference as a scientific defect.
+Apply [plain academic author style](../profiles/plain-academic.md) as the default preference for prose punctuation and naming, with author/venue overrides. Restructure prose to remove explanatory parentheses, interrupting long dashes and semicolons, including those in captions and abstracts. Preserve mathematical/statistical notation, citations, required abbreviations and other meaningful exceptions. Do not replace characters globally or treat a punctuation preference as a scientific defect.
 
 Surface editing cannot turn a release report into a research paper. For authorized whole-paper reconstruction, first use [scientific-framing](scientific-framing.md) and [academic-genre-review](academic-genre-review.md). For wording-only requests, retain the argument and report a material genre problem separately rather than silently inventing a new study.
 
@@ -23,6 +23,8 @@ Test the lead sentence in both directions. Change claims only within the request
 - **Does the qualification matter here?** Retain conditions, uncertainty and competing explanations that change how readers understand the result. State a shared condition once where the scope stays clear. Repeat it where a figure, abstract or passage must stand alone. Put untested reviewer worries, audit logistics and requests for missing material in author notes. Never turn an unknown detail into a confirmed limitation.
 
 Suppose a study compares median error on frames tracked by both methods and counts tracking failures over the full sequences. “The method may have some potential” hides the finding. “The method improves tracking” hides the cost. With the corresponding evidence, write “On frames tracked by both methods, our method had lower median error than the baseline. Across the full sequences, it lost track more often.” Keep the reported estimates and uncertainty. If each method used its own set of tracked frames, name the two denominators and avoid claiming a matched comparison.
+
+Read each result with the following sentence hidden. Would a reader draw an incorrect conclusion before reaching a caveat below a figure or in another section? Bring the decisive condition beside the estimate. Explain the observable event before introducing reporting logistics. Prefer a concrete subject when a long introduction about what a table lists makes the sentence hard to follow.
 
 ## Fifteen checks
 
@@ -48,7 +50,7 @@ Use these as questions when a passage needs attention. Keep useful parallelism, 
 
 ## Reread with fresh eyes
 
-For a substantial draft, give the same Editor a separate copyediting pass. Start with the clean current manuscript, figures at reading size and a small sample of the author's preferred prose. Set previous critiques and revision history aside. Use fresh context when available. A reread by the writer does not count as independent scientific review.
+After substantive repairs, send only the clean current text and optional voice sample to Editor medium in a new session as Literary Critic. Exclude history, plans, logs, reviews and desired conclusions. Report the remembered finding, first stumble, passage worth keeping and minimal repairs. Editor high makes final choices and compares against source evidence. Missing fresh context leaves this pass incomplete. A writer's own reread remains useful but cannot fill it.
 
 1. Read straight through as a colleague. At the first stumble, identify the missing referent, unexplained jump, buried finding or interruption. Read the paragraph aloud in the target language or simulate the reading silently. Repair the cause while keeping the author's register.
 2. Close the notes and restate the main contribution in one plain sentence. If that sentence is clearer or more specific than the opening, consider using it. Check it against the evidence before adopting it.

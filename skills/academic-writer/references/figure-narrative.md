@@ -1,6 +1,6 @@
 # Make figures carry the scientific argument
 
-Use when planning or revising manuscript figures. Use [figure-studio](figure-studio.md) for concept previews, approvals and production. Use [figures-tables](figures-tables.md) for evidence plots, tables and final checks.
+Use when planning or revising manuscript figures. Use [figure-studio](VISUAL_DOCTRINE.md) for concept previews, approvals and production. Use [figures-tables](figures-tables.md) for evidence plots, tables and final checks.
 
 ## Assign each figure a reasoning job
 

@@ -17,7 +17,7 @@ SCRIPT = SKILL / "scripts" / "paper.py"
 def paper(i):
     return dict(id="a" + str(i), title="Synthetic source " + str(i), venue="Fixture 2025",
                 url="https://example.org/item/" + str(i), doi="10.1234/fixture." + str(i),
-                version="publisher", accessed="2026-12-10", fit="Task match", access="sections",
+                version="publisher", accessed="2026-12-10", fit="Task match", origin="current", access="sections",
                 locator="§3", move="Open with contrast", transfer="Show the boundary first",
                 figure="Fig. 2", visual="Two aligned views")
 
@@ -74,9 +74,25 @@ class PaperTests(unittest.TestCase):
         self.assertEqual((self.foreign / "STATE.md").read_text(), "unchanged")
         self.assertEqual(len(list(self.foreign.iterdir())), 1)
         self.assertFalse((SKILL / "references" / "maverick.md").exists())
-        for path in [SKILL / "SKILL.md", *SKILL.glob("scripts/*.py"), *SKILL.glob("references/*.md"),
-                     SKILL / "assets" / "roles.json"]:
-            self.assertNotIn("maverick", path.read_text(encoding="utf-8").casefold(), path)
+        self.scope()
+        self.assertIn("Foreign", self.record("scope", "--track", ".maverick/STATE.md", fail=True))
+        self.assertEqual((self.foreign / "STATE.md").read_text(), "unchanged")
+
+    def test_distinguish_cached_from_current(self):
+        self.scope()
+        self.write("corpus", [dict(paper(i), access="full", origin="current" if i < 7 else "notes")
+                              for i in range(12)])
+        info = self.cli("status")["reading"]
+        self.assertEqual([info[k] for k in ("full_reads", "visual_records", "prior_notes")], [7, 7, 5])
+        self.assertTrue(info["shortfall"])
+
+    def test_legacy_notes_need_origin_before_counting_as_current(self):
+        self.scope()
+        row = paper(0)
+        del row["origin"]
+        self.write("corpus", [row])
+        info = self.cli("status")["reading"]
+        self.assertEqual((info["unattributed"], info["body_records"], info["visual_records"]), (1, 0, 0))
 
     def test_reading_coverage_and_honest_shortfall(self):
         self.scope()

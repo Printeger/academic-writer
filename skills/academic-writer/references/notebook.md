@@ -29,7 +29,7 @@ python3 "$SKILL/scripts/paper.py" --root "$PAPER" record submission --track revi
 | reading | After scope. [corpus.json](corpus-guide.md), WRITING_STYLE and FIGURE_STYLE. If short, add `--partial "actual access or scope reason"` and carry the gap forward |
 | plan | After reading. SCIENTIFIC_POSITION, PAPER_BLUEPRINT, CLAIM_EVIDENCE_MAP, FIGURE_STORYBOARD and EXPERIMENT_PLAN. Explain a genuinely inapplicable item briefly |
 | draft | After plan. Track the active manuscript, included sections and bibliography. Use separate working and submission paths when appropriate |
-| art | Plan in parallel with drafting. Record after the active draft is available for print checks. [figures.json](figure-studio.md) with final source, approvals as applicable, exports and reading-size checks. Leave the array empty only for a paper with no figures |
+| art | Plan in parallel with drafting. Record after the active draft is available for print checks. [figures.json](VISUAL_DOCTRINE.md) with final source, approvals as applicable, exports and reading-size checks. Leave the array empty only for a paper with no figures |
 | review | After draft. REVIEW and current figure manifest. May proceed on previews. Recheck if sources, figures or prose change |
 | submission | After review and art. SUBMISSION plus tracked target copy and relevant attachments. Record actual checks, including unresolved ones. No submission is performed |
 
@@ -37,12 +37,16 @@ Each named note has a `.md` suffix. For each stage repeat `--track` for all addi
 
 A new stage record increments its revision and invalidates dependent passes even if filenames stay unchanged. A tracked hash change, missing file or changed prerequisite makes the dependent record stale. Read the specific `recheck` list. Revisit affected content and refresh the record in dependency order. A fresh approval must come from the author, never from a script. The helper cannot verify reading, scientific truth, the authenticity of a decision or visual quality. `recorded` means documented. A partial reading remains visible. Do not infer submission readiness from a null next stage or a successful exit.
 
+## Studio records
+
+For a full project follow [studio operations](studio.md) alongside these source records. The studio validates fresh role receipts and reviewed snapshots separately. A notebook stage alone never establishes that the assigned role ran.
+
 ## Figure record example
 
-For each item in `figures.json` start with a stable ID and actual kind. Store only existing paths. Put planned paths in the storyboard.
+For an older notebook, extend each record using the [current visual schema](VISUAL_DOCTRINE.md) before final checks. For each item in `figures.json` start with a stable ID and actual kind. Store only existing paths. Put planned paths in the storyboard.
 
 ```json
 [{"id":"viewpoint","kind":"concept","source":"","preview":"","review":"","approval":"","approval_sha256":"","editable":"","synthetic":"none","disclosure":"","final":"","render_check":""}]
 ```
 
-Use `sha256sum` or equivalent on the author-approved preview and copy its hex digest into the record. Use a versioned preview file and a decision locator per [Visualist](figure-studio.md). Record real data and source files separately from generated concepts. The final art check flags missing files, placeholder photos, absent or stale preview approval, undeclared retained illustrations and incomplete inspection records. It checks supplied entries only. Reconcile the list against every figure in the actual manuscript.
+Use `sha256sum` or equivalent on the author-approved preview and copy its hex digest into the record. Use a versioned preview file and a decision locator per [Visualist](VISUAL_DOCTRINE.md). Record real data and source files separately from generated concepts. The final art check flags missing files, placeholder photos, absent or stale preview approval, undeclared retained illustrations and incomplete inspection records. It checks supplied entries only. Reconcile the list against every figure in the actual manuscript.

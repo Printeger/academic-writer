@@ -48,6 +48,7 @@ def local(root, name, *, existing=True):
     p = Path(name)
     require(not p.is_absolute() and ".." not in p.parts and p.as_posix() == name and p.parts,
             "Use a normalized path below the paper root: " + name)
+    require(not set(p.parts).intersection({".maverick", ".git", ".codex", ".gemini"}), "Foreign project or credential path")
     current = root
     for part in p.parts:
         current /= part
@@ -85,8 +86,13 @@ def initialize(root):
              for key, value in GUIDES.items()}
     files.update({"corpus.json": "[]\n", "figures.json": "[]\n", "STATE.json": content(
         {"schema": 1, "workflow": "academic-writer", "revision": 0, "records": {}})})
-    require(not base.exists(), "Notebook exists. Use status to resume. No files replaced.")
-    base.mkdir(mode=0o700)
+    # An authorized CLI preflight run may already have left isolated receipts.
+    if base.exists():
+        require(base.is_dir() and {p.name for p in base.iterdir()} == {"dispatch"}
+                and not (base / "dispatch").is_symlink() and (base / "dispatch").is_dir(),
+                "Notebook exists. Use status to resume. No files replaced.")
+    else:
+        base.mkdir(mode=0o700)
     for name, value in files.items():
         with (base / name).open("x", encoding="utf-8") as stream:
             stream.write(value)
@@ -116,7 +122,7 @@ def rows(root, name):
 
 def readings(root):
     seen = set()
-    body = visual = 0
+    body = visual = full = cached = metadata = abstract = unattributed = 0
     for item in rows(root, "corpus"):
         prefix = item["id"] + ": "
         for key in ("title", "venue", "url", "version", "accessed", "fit", "access"):
@@ -133,7 +139,17 @@ def readings(root):
         require(not seen.intersection(keys), prefix + "duplicate work, merge versions")
         seen.update(keys)
         require(item["access"] in ("metadata", "abstract", "sections", "full"), prefix + "unknown access")
+        if "origin" not in item and item["access"] in ("sections", "full"):
+            unattributed += 1
+            continue
+        if item.get("origin") == "notes":
+            cached += 1
+            continue
+        require(item.get("origin", "current") == "current", prefix + "unknown reading origin")
+        metadata += item["access"] == "metadata"
+        abstract += item["access"] == "abstract"
         if item["access"] in ("sections", "full"):
+            full += item["access"] == "full"
             for key in ("locator", "move", "transfer"):
                 require(clean(item.get(key)), prefix + "missing " + key)
             body += 1
@@ -142,7 +158,9 @@ def readings(root):
                 visual += 1
         else:
             require(not clean(item.get("visual")), prefix + "no visual analysis from metadata or abstract")
-    return {"body_records": body, "visual_records": visual, "target": "10–20", "shortfall": min(body, visual) < 10}
+    return {"body_records": body, "visual_records": visual, "full_reads": full, "sections_only": body - full,
+            "prior_notes": cached, "unattributed": unattributed, "metadata": metadata, "abstract": abstract, "target": "10–20",
+            "shortfall": min(body, visual) < 10}
 
 
 def figure_files(root, final):

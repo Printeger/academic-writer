@@ -1,10 +1,31 @@
 # Academic Writer
 
-**v0.5.1 · 先读同行的好论文，设计主线、图和实验，再逐轮写成一篇有作者声音的论文。**
+**v0.6.0 · Scientific Editorial Studio**
+
+一篇论文最值得让同行记住什么？先用证据选定答案，再安排每一节、每张图和每个关键句。
 
 Academic Writer 将 Academic Humanizer v0.1.0 的表达修订能力融入论文工作流。写初稿时就写清楚，修改时保护科学含义；只想润色一段，也能直接使用。
 
 [English](README.en.md) · [设计说明](docs/design.md) · [实战经验如何成为规范](docs/usage-lessons.md) · [科学叙事](docs/scientific-narrative.md) · [真实论文语料](docs/corpus-sources.md) · [验证记录](docs/validation.md) · [更新记录](CHANGELOG.md)
+
+## 新版怎么用
+
+```text
+$academic-writer
+这是一篇新论文。先读领域代表作，给我两到三个有实质差别的写法。
+选出最有说服力的主线，把段落、图和实验放在一起设计。等我确认再逐章写。
+```
+
+| 环节 | 你会看到什么 |
+|---|---|
+| 构思 | 阅读覆盖、最有价值的发现和不同的叙事选择。全文、章节、原图和旧笔记分开统计 |
+| 设计 | 核心主张、段落骨架、图表故事板、实验方案和从范文中提炼的风格 |
+| 逐章写 | Scholar 找本节范例，主编执笔。Architect 先独立还原每段实际作用，再对照大纲。技术和图像问题按需复核 |
+| 定稿 | 先处理科学分歧，再由独立的 Gemini medium 会话读干净稿，主编用 high 定稿。源文件、图注、图像和交付版分别检查 |
+
+完整新稿默认在核心设计处等你确认。说“按这个方向直接写完”可以直写。概念图仍要等你确认具体预览，才重建 Draw.io。润色一段或继续改现有稿件可以直接做。
+
+[角色协作](skills/academic-writer/references/review_protocol.md) · [项目调度与复核](skills/academic-writer/references/studio.md) · [版本对照盲评](tests/scientific_narrative_cases/observed/v0.6.0/review.md)
 
 ## 从哪里开始
 
@@ -24,7 +45,7 @@ Academic Writer 将 Academic Humanizer v0.1.0 的表达修订能力融入论文�
 
 **按项目续写。** 选择使用 `.academic-writer/` 时，工具按已登记文件的内容判断哪些检查需要重做。机器无法代替真实精读、作者确认或科学判断。原有的 `paper-context.md` 可继续用，不需要迁移。
 
-[分阶段用法与模型调用](docs/workflow.md) · [完整写作流程](skills/academic-writer/references/paper-workflow.md) · [制图规范](skills/academic-writer/references/figure-studio.md) · [项目记录](skills/academic-writer/references/notebook.md)
+[分阶段用法与模型调用](docs/workflow.md) · [完整写作流程](skills/academic-writer/references/paper-workflow.md) · [制图规范](skills/academic-writer/references/VISUAL_DOCTRINE.md) · [项目记录](skills/academic-writer/references/notebook.md)
 
 ## 继承的审查和修订能力
 
@@ -36,7 +57,7 @@ Academic Writer 将 Academic Humanizer v0.1.0 的表达修订能力融入论文�
 | 数学与方法审计 | 独立检查定义、维度、单位、代数、概率、秩、近似及边界；再核对实际代码和结论范围 |
 | 有闭环的修订 | 问题按 P0–P4 分级，记录位置、依据、最小修正、核实办法及实际状态；同步摘要、正文、图注与回复 |
 | 系统与资源贡献 | 认可经过验证的系统能力及可复用资源，核查“完整开源”“已复现”的实际依据 |
-| 作者文体偏好 | 默认减少解释性括号、插入式长破折号及分号连接句，保留数学、统计、引文与必要格式，可由用户覆盖 |
+| 作者文体偏好 | 正文和图注默认禁用解释性括号、插入式长破折号和分号，保留数学、统计、引文与必要格式，可由用户覆盖 |
 | 保真压缩 | 先消除重复，保留数学条件、评价口径、失败结果和影响结论的限制，再满足实际篇幅要求 |
 
 审查记录只用于需要它的任务，不自动进入论文正文。局部润色仍直接交付改稿。规则区分科学通则、领域要求与作者偏好，不把同一清单强加给理论、质性、实证和资源论文。详见[经验到规范的设计](docs/usage-lessons.md)。
@@ -119,7 +140,7 @@ $academic-writer
 把研发记录放到合适位置；缺少的证据列为作者问题。
 ```
 
-无需手动依次调用多个模块。已有充分论证时会复用；材料允许继续写作时不会停在提纲等待审批。也可只请求 Results、Discussion 或某一章节。
+已有确认过的设计会继续沿用。若希望跳过新论文的核心设计确认，请明确说“直接写完”。也可只请求 Results、Discussion 或某一章节。
 
 ### 2. 只润色一段
 
@@ -218,13 +239,25 @@ $academic-writer
 | `skills/academic-writer/scripts/paper.py` | 记录项目阶段、阅读覆盖及需要复核的工作 |
 | `skills/academic-writer/scripts/role.py` | 本地准备角色任务或显式委派文本任务 |
 | `skills/academic-writer/scripts/codex_dispatch.py` | 复用已登录 Codex CLI 运行三位独立专家，保存实际回执，不自动降级 |
-| `skills/academic-writer/scripts/manuscript_check.py` | 只读文字检查器 |
+| `scripts/coordinator.py`、`workflow_state.py`、`routing.py` | 按阶段准备简报、执行获授权的委派、核对实际回执与版本依赖 |
+| `scripts/prose_lint.py`、`figure_review.py`、`quality_gate.py` | 分别检查正文、图像和交付记录。脚本都在 `skills/academic-writer/` 内 |
+| `skills/academic-writer/scripts/manuscript_check.py` | 只读文字比较 |
 | `tools/install.py` | 用户级、项目级、自定义目录安装与更新 |
 | `tools/validate_package.py` | 包结构、引用路径、元数据和Python语法检查 |
 | `tools/eval_cases.py` | 分离任务输入和评阅标准；登记输出文件哈希 |
-| `tests/scientific_narrative_cases/` | 10个完整稿、跨领域、数学审查、迭代修订、局部润色等合成案例 |
+| `tests/scientific_narrative_cases/` | 11 个完整稿、跨领域、数学审查、迭代修订、局部润色等合成案例 |
 
-## 可选文字检查器
+## 交付前检查
+
+```bash
+python3 skills/academic-writer/scripts/prose_lint.py /path/to/main.tex --json
+python3 skills/academic-writer/scripts/figure_review.py --root /path/to/paper
+python3 skills/academic-writer/scripts/quality_gate.py --root /path/to/paper
+```
+
+第一条可以独立检查中英文正文和图注，定位解释性插入、工程残留和需要复读的表达。后两条用于有项目记录的完整流程。检查记录会随文件变化过期。程序不能确认论文质量、代替作者同意或证明外部模型身份。用法见[项目操作说明](skills/academic-writer/references/studio.md)。
+
+## 可选文字比较器
 
 ```bash
 python3 skills/academic-writer/scripts/manuscript_check.py revised.md --compare original.md

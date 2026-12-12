@@ -8,7 +8,7 @@ Identify the claim, audience, available data and manuscript location. Prefer the
 
 For numerical findings, use actual data or supplied summary values with known meanings. Use standard plotting/statistical tools for reproducible charts and export an editable/source representation plus an appropriate publication file. Record data file, transformations, exclusions, grouping and uncertainty definitions.
 
-For concepts and setup illustrations, follow [figure-studio](figure-studio.md) from visual brief to in-paper preview. Wait for the author’s explicit approval of that preview before editable reconstruction. Mark proposed mechanisms as proposed. An arrow must not imply an unestablished causal relationship. Keep precise plots, equations, labels and evidential diagrams out of generative rendering.
+For concepts and setup illustrations, follow [figure-studio](VISUAL_DOCTRINE.md) from visual brief to in-paper preview. Wait for the author’s explicit approval of that preview before editable reconstruction. Mark proposed mechanisms as proposed. An arrow must not imply an unestablished causal relationship. Keep precise plots, equations, labels and evidential diagrams out of generative rendering.
 
 ## Protect interpretation
 

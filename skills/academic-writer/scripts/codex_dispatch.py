@@ -6,6 +6,7 @@ change. The CLI still sends content to its configured service. Use only with
 user authorization. Role outputs are advice, not applied edits or proof.
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -63,13 +64,17 @@ def dispatch(args, binary, version):
     root = checked_path(args.root)
     if not root.is_dir():
         raise ValueError("Paper root must be a directory")
-    brief = checked_path(args.brief).read_text(encoding="utf-8-sig")
+    brief = checked_path(args.brief).read_bytes().decode("utf-8")
+    if "\x00" in brief:
+        raise ValueError("Invalid text brief")
     if not brief.strip():
         raise ValueError("Empty brief")
     sources = [str(checked_path(p)) for p in args.evidence]
     images = [str(checked_path(p)) for p in args.image]
     if any(not Path(p).is_file() or "," in p for p in images):
         raise ValueError("Each image must be a regular file without a comma in its path")
+    if any(not Path(path).is_file() for path in sources):
+        raise ValueError("Each evidence path must name a regular file")
     prompt = "\n\n".join(["Academic Writer only. You are a single independent, read-only specialist, not a project coordinator. Do not invoke other workflows, agents, or hooks. Use only the brief and explicitly supplied evidence. Do not write files, launch experiments, submit, or apply edits. Report actual source coverage and missing access. Return advisory findings.", config["shared"], spec["instructions"], task["instructions"] if args.deep else "", "Authorized evidence paths:\n" + "\n".join(sources + images), "Task and supplied material:\n" + brief])
     base = root / ".academic-writer"
     dest = base / "dispatch"
@@ -80,7 +85,10 @@ def dispatch(args, binary, version):
     run = dest / (args.role + "-" + uuid.uuid4().hex)
     run.mkdir(mode=0o700)
     receipt = {"workflow": "academic-writer", "role": args.role, "pass": mode,
-               "backend": "codex-cli", "requested_model": args.model, "requested_effort": effort,
+               "backend": "codex-cli", "provider": spec["provider"],
+               "brief_sha256": hashlib.sha256(brief.encode("utf-8")).hexdigest(),
+               "image_sha256": [hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in images],
+               "requested_model": args.model, "requested_effort": effort,
                "reported_model": None, "reported_effort": None, "cli_version": version,
                "session_id": None, "status": "failed", "evidence": sources, "images": images}
     with tempfile.TemporaryDirectory(prefix="aw-codex-") as work:
@@ -113,12 +121,21 @@ def dispatch(args, binary, version):
             failed = False
             for line in (run / "events.jsonl").read_text(encoding="utf-8").splitlines():
                 event = json.loads(line)
+                if not isinstance(event, dict):
+                    raise ValueError("Malformed CLI event")
                 kind = event.get("type")
                 if kind == "thread.started":
-                    receipt["session_id"] = event.get("thread_id")
+                    if receipt["session_id"] is not None or completed:
+                        raise ValueError("Expected one fresh Codex thread")
+                    thread_id = event.get("thread_id")
+                    if not isinstance(thread_id, str) or not thread_id.strip():
+                        raise ValueError("Missing CLI thread ID")
+                    receipt["session_id"] = thread_id
                     receipt["reported_model"] = event.get("model")
                     receipt["reported_effort"] = event.get("reasoning_effort")
                 elif kind == "turn.completed":
+                    if completed or not receipt["session_id"]:
+                        raise ValueError("Unexpected CLI completion event")
                     completed = True
                 elif kind in ("turn.failed", "error"):
                     failed = True
@@ -126,10 +143,14 @@ def dispatch(args, binary, version):
                 raise ValueError("Incomplete Codex run; inspect receipt and logs, do not substitute a model")
             if receipt["reported_model"] not in (None, args.model) or receipt["reported_effort"] not in (None, effort):
                 raise ValueError("CLI-reported route differs from requested route")
-            result = output.read_text(encoding="utf-8")
-            if not result.strip():
-                raise ValueError("Empty Codex result")
-            (run / "result.md").write_text(result, encoding="utf-8")
+            if receipt["image_sha256"] != [hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in images]:
+                raise ValueError("A supplied image changed during review")
+            data = output.read_bytes()
+            result = data.decode("utf-8")
+            if not result.strip() or "\x00" in result:
+                raise ValueError("Empty or invalid Codex result")
+            (run / "result.md").write_bytes(data)
+            receipt["output_sha256"] = hashlib.sha256(data).hexdigest()
             receipt["status"] = "completed_cli"
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             receipt["error"] = str(exc)
@@ -139,11 +160,11 @@ def dispatch(args, binary, version):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--codex-bin", default=os.environ.get("CODEX_BIN", "codex"))
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Check executable, supported flags and login; no model call")
-    p = sub.add_parser("run", help="Run one independent role; no model fallback")
+    p = sub.add_parser("run", allow_abbrev=False, help="Run one independent role; no model fallback")
     p.add_argument("role", choices=ROLES)
     p.add_argument("--root", required=True)
     p.add_argument("--brief", required=True)

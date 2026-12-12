@@ -19,8 +19,10 @@ For a **revision**, update only affected sources, policies or contested comparis
 Use one array in the project's own corpus.json with the [notebook](notebook.md), or an existing equivalent. This illustrative schema describes an empty record. Replace all fields with real observations before counting.
 
 ```json
-[{"id":"","title":"","venue":"","url":"","doi":"","version":"","accessed":"","fit":"","access":"metadata","locator":"","move":"","figure":"","visual":"","transfer":""}]
+[{"id":"","title":"","venue":"","url":"","doi":"","version":"","accessed":"","fit":"","origin":"current","access":"metadata","locator":"","move":"","figure":"","visual":"","transfer":""}]
 ```
+
+Use `origin: notes` for bundled or prior notes whose sources were not inspected for the active study. They count only as prior notes regardless of recorded access. Use `origin: current` for this study, including verified reading from earlier rounds on this paper. Older body records with no origin remain visible as unattributed and do not count toward the study until their provenance is confirmed. Count full reads separately from inspected sections and original figures. A 10–20 paper study of relevant sections is not 10–20 full reads.
 
 Use a stable ID, source URL, venue and publication year together, DOI if assigned, exact reading version, ISO access date and reason for fit. Use access values metadata, abstract, sections or full. For sections or full record the text locator, observed move and transfer decision. Supply figure locator and visual observation together only for images actually inspected. Do not write inaccessible candidates as completed records. Store full search notes and coverage caveats with the style decisions.
 

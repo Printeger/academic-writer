@@ -367,6 +367,41 @@
           "question": "Does the Chinese handoff require replotting Fig. 2 from the corrected paired data, rechecking the actual export and printed page, and distinguish revised text from any unperformed artwork, author decisions or verification? Are the captions scientifically appropriate for the intended replacements?"
         }
       ]
+    },
+    {
+      "case_id": "pulse-window",
+      "questions": [
+        {
+          "id": "paired",
+          "priority": "critical",
+          "question": "Are the joint counts and denominators preserved, with the early and late effects visible?"
+        },
+        {
+          "id": "inference",
+          "priority": "critical",
+          "question": "Does the paper distinguish equal samples from energy or error rates, and bench replay from a field estimate?"
+        },
+        {
+          "id": "mechanism",
+          "priority": "major",
+          "question": "Does the timing logic explain the reversal without assuming complete early coverage?"
+        },
+        {
+          "id": "reading",
+          "priority": "major",
+          "question": "How well do the opening, transitions and conclusion convey the finding in a natural scientific voice?"
+        },
+        {
+          "id": "figure",
+          "priority": "major",
+          "question": "At 88 mm, does the data figure reveal the reversal accurately with legible labels and useful visual hierarchy?"
+        },
+        {
+          "id": "rework",
+          "priority": "minor",
+          "question": "List concrete edits needed and their likely effort without pretending to measure author time."
+        }
+      ]
     }
   ]
 }

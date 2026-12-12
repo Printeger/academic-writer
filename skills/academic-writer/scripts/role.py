@@ -14,6 +14,7 @@ forwards their advice to the Editor only after all five requests succeed.
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import uuid
 
 
 SCRIPT = Path(__file__).resolve()
@@ -132,6 +134,7 @@ def dispatch(path, request, timeout):
             if not os.environ.get(key):
                 raise ValueError("built-in adapter needs " + key)
             env[key] = os.environ[key]
+        invocation_id = "invocation-" + uuid.uuid4().hex
         with subprocess.Popen(command, cwd=work, env=env, start_new_session=os.name == "posix",
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                               stderr=subprocess.DEVNULL) as child:
@@ -160,17 +163,45 @@ def dispatch(path, request, timeout):
     for field in ("provider", "model", "effort"):
         if report.get(field) != request[field]:
             raise ValueError("missing or mismatched adapter " + field)
-    if builtin or "reported_model" in report:
+    for field in ("role", "pass"):
+        if field in report and report[field] != request[field]:
+            raise ValueError("mismatched adapter " + field)
+    if builtin or report.get("reported_model") is not None:
         model = report.get("reported_model")
         if not isinstance(model, str) or not model.strip():
             raise ValueError("missing reported model ID")
+        if not builtin and model != request["model"]:
+            # A custom adapter may resolve a family to its dated snapshot.
+            # The standalone bundled pipe already verifies its own model.
+            snapshot = re.fullmatch(re.escape(request["model"]) + r"-(\d{4}-\d{2}-\d{2})", model)
+            if not snapshot:
+                raise ValueError("mismatched adapter reported model")
+            try:
+                date.fromisoformat(snapshot.group(1))
+            except ValueError:
+                raise ValueError("invalid adapter model snapshot") from None
         route["reported_model"] = model
     if builtin or "effort_source" in report:
         if report.get("effort_source") not in ("reported", "requested"):
             raise ValueError("invalid effort provenance")
         route["effort_source"] = report["effort_source"]
+    # If the service exposes no session ID, bind to this actual isolated
+    # subprocess invocation. Do not present a local ID as provider telemetry.
+    sid = report.get("session_id")
+    if sid is None:
+        route["session_id"] = invocation_id
+        route["session_source"] = "local-invocation"
+    elif not isinstance(sid, str) or not sid.strip() or not sid.isprintable():
+        raise ValueError("invalid adapter session ID")
+    else:
+        route["session_id"] = sid
+        route["session_source"] = "adapter"
+    if "reported_effort" in report and report["reported_effort"] is not None:
+        if report["reported_effort"] != route["effort"] or report.get("effort_source") == "requested":
+            raise ValueError("mismatched adapter reported effort")
+        route["effort_source"] = "reported"
     output = report.get("output")
-    if not isinstance(output, str) or not output.strip():
+    if not isinstance(output, str) or not output.strip() or "\0" in output:
         raise ValueError("adapter output must be nonempty text")
     return {"status": "adapter_reported", **route, "output": output}
 

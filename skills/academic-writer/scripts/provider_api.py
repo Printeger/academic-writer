@@ -129,7 +129,11 @@ def run(packet):
     reported, level, output = (gemini_text if provider == "gemini" else openai_text)(reply)
     check(model_matches(model, reported) and level in (None, effort), 7)
     check(output.strip() and key not in output and key not in reported)
+    sid = reply.get("responseId" if provider == "gemini" else "id")
+    if sid is not None:
+        check(isinstance(sid, str) and sid.strip() and sid.isprintable() and key not in sid)
     return {
+        **({"session_id": sid} if sid is not None else {}),
         "provider": provider, "model": model, "reported_model": reported, "effort": effort,
         "effort_source": "reported" if level is not None else "requested", "output": output,
     }

@@ -1,4 +1,10 @@
-# Trace scientific claims to their actual support
+# Scientific doctrine | Calibrate claims in both directions
+
+For each central claim write two private notes. In **Positive Findings** give the strongest supported insight in plain words, a source locator and what a peer can infer or do differently. Look for an adverse result or reversal hidden by a pooled average. In **Scientific Constraints** name the smallest condition that changes that interpretation and the exact step of any overreach. A claim can be too weak in one respect and too strong in another.
+
+Example with synthetic data. A filter halves median error among the same tracked frames but drops more frames overall. “May be useful” hides a measured gain. “Improves tracking” hides lost coverage. Lead with the gain and its population, then quantify coverage separately if supplied. Explain the mechanism as a hypothesis until the design distinguishes alternatives. Keep verification logistics in notes.
+
+## Trace scientific claims to their actual support
 
 Use before a full draft, a substantive manuscript review or a revision that changes central claims. Reuse an adequate existing record. For a local edit, inspect the affected claim only. Keep this working record outside clean manuscript prose unless the user requests it.
 
@@ -40,6 +46,8 @@ Do not average these decisions into a quality percentage. Apply only the relevan
 | A repository link, dependencies or scripts | Does it claim complete public implementation or successful independent reproduction? |
 
 Read [mathematical-audit](mathematical-audit.md), [scientific-evaluation](scientific-evaluation.md), [citations](citations.md) or [reproducibility](reproducibility.md) for the relevant checks. Keep theory, implementation and evaluation versions matched. A correct formula can describe a method the code does not implement; correct code can still answer the wrong scientific question.
+
+Check possible outcomes before interpreting magnitudes. Reconstruct a small example from the measurement rule and inspect logical invariants, such as subset relations between eligible groups. A contradiction in a summary cell warrants reconciling the counts with source records. Without those records do not diagnose individual cases or silently repair the cell. Separate results that remain identifiable from estimates that depend on the disputed entries.
 
 ## Review novelty independently
 

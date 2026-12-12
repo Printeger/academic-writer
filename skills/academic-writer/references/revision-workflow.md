@@ -12,7 +12,7 @@ Use for full reviews, substantive revisions, continuing rounds and submission pr
 | Another revision round | Read the latest artifact and previous decisions, address changed/open issues and recheck their dependencies |
 | Submission preparation | Check current target requirements first, confirm scientific scope, then inspect the final artifacts |
 
-Respect the [illustration confirmation](figure-studio.md) before editable reconstruction. Continue other authorized work. A manuscript revision authorizes prose and argument corrections supported by the evidence; it does not by itself authorize a different algorithm, changed raw data, new costly experiments or invented analyses. Distinguish proposed research work from completed editorial work.
+Respect the [illustration confirmation](VISUAL_DOCTRINE.md) before editable reconstruction. Continue other authorized work. A manuscript revision authorizes prose and argument corrections supported by the evidence; it does not by itself authorize a different algorithm, changed raw data, new costly experiments or invented analyses. Distinguish proposed research work from completed editorial work.
 
 ## Establish a stable working basis
 

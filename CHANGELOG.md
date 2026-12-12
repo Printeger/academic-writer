@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 · 2026-12-12 · Scientific Editorial Studio
+
+- Keep a single six-role skill. Add manuscript-specific research, a design decision, chapter collaboration, blind reverse outlines and a fresh medium Literary Critic before final authorship.
+- Apply the literary, scientific and visual doctrines to actual role briefs. Review overclaim and underclaim. Separate scientific errors from gaps, rival explanations and preferences.
+- Add a paper-local coordinator, validated route receipts, frozen working copies, issue follow-up, bilingual source checks, versioned art decisions and delivery coverage checks. Existing notebook stages remain available.
+- Move natural-prose, claim-evidence-audit and figure-studio into the three doctrine files. Update managed installations as a unit. Extend older figure manifests before claiming final checks.
+- Add the pulse-window synthetic manuscript comparison with anonymous model review. See [validation](docs/validation.md) for observed strengths and limitations.
+
 ## 0.5.1 — 2026-12-12
 
 - Isolate paper state, role identity and editorial decisions, not reusable execution infrastructure. Permit compatible neutral bridges, including implementations derived from Forge; do not run its persona/task lifecycle as an Academic Writer role.

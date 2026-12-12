@@ -1,4 +1,4 @@
-# Visualist • from idea to printed page
+# Visual doctrine for the Visualist
 
 Start with [the figure storyboard](figure-narrative.md). Follow the requested stage. A prompt request ends with the prompt. A review leaves files unchanged. For a full paper, plan figures before prose and place previews near their first substantive use. Reuse the active paper’s figure tree and visual conventions.
 
@@ -20,9 +20,17 @@ Keep outcomes out of concept and setup panels. Check every arrow, visible input,
 4. For concept panels budget **2–4 short English labels at most**, fewer or none when clear. Prefer geometry. Allow one indispensable short relation or necessary variables. Keep scientific marks such as angles, axes, scales and panel letters where needed. Keep titles, explanatory prose, references and captions in the manuscript. Technical prompt instructions are never a text inventory.
 5. Run the **Deletion Test**. Remove each element in turn. If losing it costs no mathematical, physical, sensor, system or interpretive information, omit it.
 
+For paired outcomes compare direct position on a common scale with length or another suitable encoding. Check both directions, denominators and the components of any total. Make a measured zero conspicuous at the baseline and visually distinct from missing or unmeasured values. Test the actual figure at column width and without color. Avoid a claim of print inspection based only on source code.
+
+## Compare visual arguments
+
+Before a teaser, method overview or core innovation figure, develop **at least two distinct compositions**. Identify a real figure that solved a related problem, record its version and panel, and explain the transferable visual idea. When none is accessible, disclose the gap and work from authorized source geometry. Do not count recoloring, relabeling or moving the legend as alternatives.
+
+For instance, compare an aligned pair of camera views that reveals the effect of a fold with a single cutaway that traces exactly which rays the fold intercepts. The pair lets a reader experience the change. The cutaway explains its cause. Pick the view that answers this paragraph’s question. Preserve the other option for comparison.
+
 ## Prompt, inspect, revise
 
-Write a specific English image prompt with the permitted source assets, composition, invariant relationships, reading order, visual constraints, reserved overlay locations and forbidden content. Keep changing numbers and results out of prompts. Keep scientific geometry, data, type and equations under deterministic control. Use the image model for composition or illustrative assets only.
+Write a separate English image prompt per composition with the permitted source assets, composition, invariant relationships, reading order, visual constraints, reserved overlay locations and forbidden content. Keep changing numbers and results out of prompts. Keep scientific geometry, data, type and equations under deterministic control. Use the image model for composition or illustrative assets only.
 
 **Example prompt for a concept preview**
 
@@ -35,6 +43,12 @@ Check the views against real or constructed geometry. Add exact sight lines from
 - Inspect the actual returned image. Check physical fidelity, inputs, hidden information, viewpoints, labels and omissions against sources, then hierarchy, whitespace and the deletion test. Reject reversed arrows, guessed geometry or invented sensors even in attractive drafts. Revise the prompt or composition for the specific defect and recheck.
 - Insert the reviewed preview in a working draft when authorized. For LaTeX, use a versioned file, a stable label, a caption and a text callout. Compile and inspect the page at reading size. Keep preview and submission builds distinct. Iterate until the science and visual reading agree, or report the precise blocker.
 
+## Independent readings
+
+Give the actual alternatives and sources to the Visualist and Scientist separately. Have the Visualist report the eye’s first inference, compare the alternatives at print size and reject a card wall even if all labels fit. Have the Scientist reconstruct the relation from the image and check its geometry, units and provenance against the method. Give the Editor the selected preview in its working page. Read the surrounding paragraph without the image, then with it. Identify the extra understanding the image earns. For evidence, check the plotted contrast and denominator independently against the data, then read the final page.
+
+If the composition obscures the relation, return to alternatives. If one arrow is wrong, fix that arrow and recheck the affected claim. If the paragraph explains the image twice, let the Editor remove the duplication. Keep reviewer notes outside the caption. A text-only model without image access cannot certify visual inspection.
+
 ## Author decision and delivery
 
 Show the in-paper preview and request explicit author confirmation for that version before creating an editable conceptual or illustrated setup figure. Silence, a successful review and approval of the outline do not count. Continue unrelated writing and evidence plots while approval is pending. A changed composition needs renewed confirmation. Reuse an existing explicit approval of the same design.
@@ -43,15 +57,40 @@ After confirmation, reconstruct in Draw.io with editable geometry, labels, conne
 
 Edit the source and regenerate the export together. Compare the approved view, editable source, export and active compiled page. Inspect [printed-size checks](figures-tables.md) after each material change. State exactly which artifact and checks remain pending.
 
-## Record only what happened
+## Bind the decisions to the art
 
-For ongoing projects use the `.academic-writer/figures.json` array with one record per stable ID. Resolve source, preview and final paths from the paper project root. Use a new preview path for each revision. Never overwrite an approved preview. Keep supporting briefs, prompts, source details, prior decisions and versions in the existing figure tree or under `figures/`. Link any existing provenance manifest. Keep blank fields for missing steps.
+For ongoing projects extend the [notebook](notebook.md) array in `.academic-writer/figures.json`. Keep stable IDs, project-relative paths and versioned previews. Retain real origins, rights and transformation details in the source record. List local inputs that must independently invalidate reviews in `inputs`. Use one row per figure. This example shows a working concept before approval. Replace all example values with actual observations and leave unperformed steps blank.
 
-| Fields | What to record |
-|---|---|
-| `id`, `kind`, `source` | Stable ID, production path and input or provenance locator. Track origin, rights, frozen version, SHA-256 of actual local inputs, transformations, generator or script, and authorizations in supporting records. |
-| `preview`, `review`, `approval` | Versioned preview path, actual visual review and fixes with that revision locator, explicit author decision tied to that preview. Leave approval empty until accepted. |
-| `synthetic`, `disclosure` | Use `none`, `placeholder` or `illustration`. Any placeholder takes precedence. Record replacement needs or permitted retained use, location of disclosure and policy basis. Preserve earlier provenance after replacement. |
-| `final`, `render_check` | Final export path and actual check of that export in the inspected manuscript version, with its page, size and result. Clear stale checks when inputs, layout or output change. A path alone cannot prove the page was inspected. |
+```json
+[{
+  "id": "fold", "kind": "concept", "purpose": "innovation",
+  "reference": "Paper R3, publisher edition, Fig. 2b, paired sight lines",
+  "source": "art/origins.md", "inputs": ["art/fold.obj"],
+  "candidates": [
+    {"layout": "Aligned camera pair", "prompt": "art/pair.txt", "renderer": "CAD", "preview": "art/pair-v2.png", "synthetic": "none"},
+    {"layout": "Cutaway with exact rays", "prompt": "art/cut.txt", "renderer": "CAD", "preview": "art/cut-v1.png", "synthetic": "none"}
+  ],
+  "preview": "art/pair-v2.png", "preview_page": "art/draft-p2.png",
+  "reviews": {"visualist": "notes/layout.md", "scientist": "notes/geometry.md", "editor": "notes/reading.md"},
+  "review": "The paired view exposes the hidden edge at column size.", "decision": "accept",
+  "review_sha256": "", "approval": "", "approval_sha256": "",
+  "editable": "", "synthetic": "none", "final": "", "page": "", "render_check": "", "render_sha256": ""
+}]
+```
 
-For a confirmed concept, set `approval` to `approved <preview> | <author decision locator>` with the exact relative preview path. For example, a decision recorded against `figures/previews/occlusion-v3.png` would use `approved figures/previews/occlusion-v3.png | decisions.md#occlusion-v3` only if that author decision exists. Record the SHA-256 of the exact approved preview in `approval_sha256` and the editable project-relative path in `editable`. Clear approval, hash, editable, final and render checks for a changed preview. Use [the notebook](notebook.md) for tracking. For illustrated setups also use a preview and the same decision record. For evidence, track the data manifest or data as source and the plot script via editable or a tracked file.
+- Set `purpose` to `teaser`, `overview`, `innovation` or `support`. One composition suffices for supporting art. Record `reference_gap` if an exemplar was inaccessible. Each preview needs its own layout, English prompt file, actual renderer, preview path and `synthetic` status. For a synthetic photo use `placeholder` with `marker` equal to the visible warning above.
+- For illustrated setup add `production: "illustration"` and follow the same preview path. For direct setup set `production` to `photo`, `cad` or `simulation`. For evidence set it to `plot` or `extraction` and point `editable` to the plot script or faithful extraction record. For direct setup and evidence omit candidates and preview fields, use `synthetic: "none"`, supply the actual final export for review and skip the editing decision.
+- Link three distinct review outputs. Each can cover multiple figures if clearly located. Set `decision` to `accept` only after addressing material problems. Never accept solely to satisfy software.
+
+Run [figure_review.py](../scripts/figure_review.py) with the existing project root. Omit `--id` for all entries.
+
+```bash
+python3 "$SKILL/scripts/figure_review.py" --root "$PAPER" --id fold --stage preview
+python3 "$SKILL/scripts/figure_review.py" --root "$PAPER" --id fold --stage edit
+python3 "$SKILL/scripts/figure_review.py" --root "$PAPER" --stage final
+```
+
+1. After inspecting the actual items, record the returned `review_sha256` for the selected inputs and reviews. Rerun to verify. Request the author’s decision on the exact preview in context.
+2. Only after explicit confirmation set `approval` to `approved art/pair-v2.png | <actual decision locator>` and `approval_sha256` to that file’s `preview_sha256`. Require `editable_allowed` before reconstruction. Changing the preview file or path voids approval. Revisit changed scientific content with the author even if the preview looks unchanged.
+3. Add the Draw.io `editable`, distinct `final` export, inspected manuscript `page` file and `render_check` describing page, size and findings. For a replaced placeholder, record the authentic `replacement` path and `rights`. Set final `synthetic` to `none` or to `illustration` with `disclosure` and `policy` basis when retaining permitted explanatory artwork.
+4. Record `render_sha256` after inspecting the exact export on the delivered page. Recheck stale dependencies before renewing either digest. Verify every actual manuscript figure against this list. The read-only helper checks files and declared decisions. Human inspection must establish originality, actual approval, scientific accuracy, visual quality, rights and complete coverage.

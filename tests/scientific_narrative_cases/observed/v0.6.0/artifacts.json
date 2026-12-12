@@ -1,0 +1,23 @@
+{
+  "case": "pulse-window",
+  "baseline": "f277e1b516a49bf8cc43af856549d43c891efbf8",
+  "cedar": "0.5.1",
+  "orchid": "0.6.0 development build before review-driven changes",
+  "blinded_model_review": true,
+  "live_cross_provider_panel": false,
+  "sha256": {
+    "observed/v0.6.0/cedar/figure.png": "de0d0210e6d05fdf60154bbd01d99477f074d626269eec0285d3bf3a39dc0969",
+    "observed/v0.6.0/cedar/manuscript.md": "af5a9d2ae14a098d0fea825434eb65b6d4ef9a30a6040f65727d01a320f3d8ca",
+    "observed/v0.6.0/cedar/note.md": "63eea4d96fc80a0ba0d6123e2a8b2952f5f56055d6ed2f7b999707aef5f52b28",
+    "observed/v0.6.0/cedar/plot.py": "3faea78486b6402f8f00012f8360eb705092e16b76df1300851ce2744fe14837",
+    "observed/v0.6.0/orchid/figure.png": "083122bf6f4aa574b8faa4b5224bfd4f5ff5fe12dc65d5544361fcab7399f619",
+    "observed/v0.6.0/orchid/manuscript.md": "12a7add53b308d1034a38f1a50df37051256660c769b352042dade00e0d9e287",
+    "observed/v0.6.0/orchid/note.md": "37b2bfb6d4ed4b1db2f6a5043fb247a394254ce48ba00779042a942657cf2122",
+    "observed/v0.6.0/orchid/plot.py": "554040d151e098f2fc0ed63c644c65bbd9206589d47bc0cf7000fcdbc417b9dd",
+    "observed/v0.6.0/review.md": "ad79ee12eae97bc19b46588b0fe35dd0b5b7e4be274a4eeb95d01691751b3c1c",
+    "inputs/pulse-window/TASK.md": "3bd148b3e21383255b9ca989a67c551faab1bfd7ee68569b1a77670cd994bc16",
+    "inputs/pulse-window/draft.md": "9d1a637144eded2688f9f3071601989eb3cea0224c0ea2d5066a2e5f79a7d035",
+    "inputs/pulse-window/lab.md": "a83a17b466b970e6132a1877a097995d6e9808d96164e33a89f52f835d54ec4b",
+    "inputs/pulse-window/paired.csv": "d81408234d93587fff1d805f7f1318ba713243ee1f28980520ee9066caef7927"
+  }
+}

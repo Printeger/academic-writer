@@ -4,10 +4,12 @@ Apply this default author preference to newly written or substantially edited Ch
 
 ## Integrate explanations into sentences
 
-- Avoid explanatory parentheses that interrupt the main proposition. Move the information into a clear clause or separate sentence, preserving its scope.
-- Avoid parenthetical em dashes. Reorganize the sentence rather than substituting commas mechanically.
-- Avoid semicolons joining independent prose clauses. Use separate sentences or an explicit logical relationship when it is supported.
+- Disallow explanatory parentheses that interrupt the main proposition. Move the information into a clear clause or separate sentence, preserving its scope.
+- Disallow parenthetical em dashes. Reorganize the sentence rather than substituting commas mechanically.
+- Disallow prose semicolons, including lists, asides, abstracts and captions. Use separate sentences or an explicit logical relationship when it is supported.
 - Prefer a short established technical name, followed by a precise definition, over a stack of promotional modifiers or a newly coined acronym with no analytical purpose.
+
+Run the [prose scanner](../scripts/prose_lint.py) on final sources. Resolve hits individually and recheck the actual render. A user or venue exception needs a reason. Never claim zero from a manual estimate.
 
 Preserve parentheses and punctuation needed for equations, function arguments, intervals, statistics, abbreviation definitions, citations, formula references, subfigure labels, code, quotations and mandated formats. Preserve subtraction, minus signs, meaningful compound-word hyphens, en-dash ranges and names. This policy targets prose insertions; it is not global character replacement. When an exception can be rewritten naturally without losing scientific meaning, use judgment.
 

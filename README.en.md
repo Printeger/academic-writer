@@ -1,10 +1,16 @@
 # Academic Writer
 
-**v0.5.1 · Study the field, design the paper and its figures, then write and revise in one authorial voice.**
+**v0.6.0 · Scientific Editorial Studio**
 
 [中文说明](README.md) · [Design](docs/design.md) · [Lessons into practice](docs/usage-lessons.md) · [Scientific narrative](docs/scientific-narrative.md) · [Paper corpus](docs/corpus-sources.md) · [Validation](docs/validation.md) · [Changelog](CHANGELOG.md)
 
 Academic Writer integrates Academic Humanizer v0.1.0 into manuscript planning, drafting, editing, translation, citation checking, figures, review and rebuttal. Natural prose is a shared requirement throughout the workflow; a paragraph edit remains a paragraph edit.
+
+## The four loops
+
+Study real papers and choose a defensible story. Design the argument, figures and experiments together. Compose one chapter at a time, drawing on section-level exemplars. A fresh Architect reads the actual paragraph sequence before comparing it to the plan. After substantive reviews, send clean text to a new Editor medium session for literary criticism. Editor high makes the final decisions. Check both overstated and understated claims.
+
+For a full new paper, wait for one core design decision unless the author has already confirmed the design or explicitly requested writing straight through. Art approval remains separate. Explore two distinct layouts for key concepts. See [studio operations](skills/academic-writer/references/studio.md) for the scheduler, native receipts, versioned checks and figure dependencies. For an isolated source check run `python3 skills/academic-writer/scripts/prose_lint.py main.tex --json`.
 
 ## Start with the actual task
 
@@ -16,7 +22,7 @@ The Editor owns Humanizer, authors the manuscript, checks for buried discoveries
 
 Use the [role guide](skills/academic-writer/references/editorial-team.md) for routing preflight, authenticated native Codex CLI dispatch and optional, explicitly authorized text dispatch. The separate API adapter uses Gemini and OpenAI APIs with caller-selected model IDs and API keys. Missing API keys do not imply missing native CLI login. No automatic host-model substitution. For a live panel, explicitly authorize sharing reviews with the Editor. The host supplies literature access, rendering and image tools.
 
-[Visualist](skills/academic-writer/references/figure-studio.md) places concept previews in the draft and requires author approval of the exact version before editable Draw.io reconstruction. Label synthetic photos and replace them before final use. Use only real evidence for plots. The [notebook](skills/academic-writer/references/notebook.md) tracks stages and fingerprints under the active paper’s own `.academic-writer/`. Existing project records remain usable.
+[Visualist](skills/academic-writer/references/VISUAL_DOCTRINE.md) places concept previews in the draft and requires author approval of the exact version before editable Draw.io reconstruction. Label synthetic photos and replace them before final use. Use only real evidence for plots. The [notebook](skills/academic-writer/references/notebook.md) tracks stages and fingerprints under the active paper’s own `.academic-writer/`. Existing project records remain usable.
 
 [Full workflow](skills/academic-writer/references/paper-workflow.md) · [Example revision](tests/scientific_narrative_cases/observed/v0.5.0/manuscript.md) · [Chinese walkthrough](docs/workflow.md)
 
@@ -29,7 +35,7 @@ Four on-demand modules connect actual manuscript lessons to drafting and revisio
 - **Revision workflow:** prioritize findings by consequence, make supported authorized repairs, update dependent passages and record actual verification. Edited wording and a resolved scientific issue are different states.
 - **Reproducibility and resources:** trace reported results to the relevant code, configuration, inputs and outputs. Assess system/resource value and actual release contents without confusing a link or unit-test pass with reproduction.
 
-A default, overridable author style reduces explanatory parentheses, parenthetical em dashes and semicolon-linked independent clauses. Preserve mathematical/statistical notation, citations, meaningful hyphens and required formats. Compression retains decisive assumptions and evidence while respecting explicit limits. A short polish still produces a short edited passage without a full audit.
+By default exclude explanatory parentheses, interrupting long dashes and semicolons from prose and captions. Honor specific author or venue overrides. Preserve mathematical/statistical notation, citations, meaningful hyphens and required formats. Compression retains decisive assumptions and evidence while respecting explicit limits. A short polish still produces a short edited passage without a full audit.
 
 ## Scientific narrative foundation from v0.3.0
 
@@ -133,6 +139,6 @@ The checker reads UTF-8 Markdown, text and TeX, never modifies inputs, and needs
 
 It does not validate meaning, statistics, source existence or source support. Swapping the same numbers between claims can be missed. No AI-authorship score is produced. Document editing, rendering, plotting and scholarly retrieval depend on the host's available tools; unavailable work must be reported accurately.
 
-The repository contains exactly one installable skill, 28 on-demand reference modules, five discipline/design profiles plus one author-style profile, a ten-paper corpus, three optional templates, an installer, optional scripts and ten synthetic task fixtures. `eval_cases.py show` exposes tasks and inputs without reading the separate review rubrics. `review` supplies reviewer questions after writing; `check` inventories artifacts and hashes without grading scientific quality. Executed runs and limitations are recorded in [validation](docs/validation.md).
+The repository contains exactly one installable skill, 30 on-demand reference modules, five discipline/design profiles plus one author-style profile, a ten-paper corpus, three optional templates, an installer, optional scripts and eleven synthetic task fixtures. `eval_cases.py show` exposes tasks and inputs without reading the separate review rubrics. `review` supplies reviewer questions after writing; `check` inventories artifacts and hashes without grading scientific quality. Executed runs and limitations are recorded in [validation](docs/validation.md).
 
 Original implementation: [MIT](LICENSE). The source review distinguishes ideas adopted from upstream packages from copied material; no upstream scripts or large prompt passages are bundled. See [third-party notices](THIRD_PARTY_NOTICES.md).
