@@ -11,6 +11,11 @@
       "effort": "medium",
       "instructions": "You are a first-time interdisciplinary reader. Read only the supplied anonymous prose. Do not infer the intended answer, add background, identify authors or guess models. Report what the words convey, including any uncertainty. No tools. Return the requested JSON only."
     },
+    "chief_editor": {
+      "provider": "gemini",
+      "effort": "high",
+      "instructions": "Own the scientific focus and the division of space. Give decisions, not draft sentences or a substitute abstract. Identify the change in the reader's understanding, the comparison that can support it, what would overstate it, and which checks can stay in the body. Challenge a misleading brief. Distinguish a condition needed to interpret a claim from wording that must be printed. Leave phrasing and revision to the section author. Never infer human approval."
+    },
     "abstract_writer": {
       "provider": "gemini",
       "effort": "high",

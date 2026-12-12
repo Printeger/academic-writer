@@ -54,17 +54,31 @@ def author_request(packet):
     return (SKILL / "references/abstract-writer.md").read_text() + "\n" + packet
 
 
+def editor_request(data):
+    validate(data)
+    return json.dumps({"task": "Judge this brief for scope and emphasis in at most 130 words. "
+                       "Name one costly omission and one dispensable detail. No draft prose.",
+                       "material": data}, ensure_ascii=False, sort_keys=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("brief", type=Path)
     parser.add_argument("--draft", type=Path)
     parser.add_argument("--review", type=Path)
     parser.add_argument("--model")
+    parser.add_argument("--editor", action="store_true", help="Scientific framing only, no drafting")
     parser.add_argument("--authorized", action="store_true", help="Send this material to AGY")
     args = parser.parse_args()
-    packet = compose(json.loads(args.brief.read_text()), draft=args.draft and args.draft.read_text(),
-                     feedback=args.review and args.review.read_text())
-    job = ("abstract_writer", "main", args.model, author_request(packet))
+    data = json.loads(args.brief.read_text())
+    if args.editor:
+        if args.draft or args.review:
+            parser.error("Section revisions belong to the author")
+        job = ("chief_editor", "main", args.model, editor_request(data))
+    else:
+        packet = compose(data, draft=args.draft and args.draft.read_text(),
+                         feedback=args.review and args.review.read_text())
+        job = ("abstract_writer", "main", args.model, author_request(packet))
     if args.authorized:
         receipt, output = agy_text.execute(*job, authorized=True)
         result = {"receipt": receipt, "output": output}

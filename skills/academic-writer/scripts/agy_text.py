@@ -27,7 +27,7 @@ def parse_stream(job, stream):
     return receipt, output
 
 
-def execute(role, mode, model, brief, *, authorized=False, timeout=300):
+def execute(role, mode, model, brief, *, authorized=False, timeout=600):
     job = routing.request(role, mode, model, brief)
     if authorized is not True or job["provider"] != "gemini" or not model:
         raise ValueError("An authorized Gemini role and model are required")

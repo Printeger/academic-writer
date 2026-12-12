@@ -1,6 +1,7 @@
 """Score blinded pilot records. Keep unavailable observations in their original denominators."""
 import argparse
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from pilot_calls import Pilot, digest, encode, load
 from abstract_eval import (READERS, check_rank, check_recall, final_text, layout,
@@ -51,7 +52,8 @@ def reader_records(root, reader):
 def audit(p, readers):
     # The independent fact reader never receives arm names, votes or preferences.
     groups = layout(p.root, "audit")
-    for group in groups:
+
+    def check_group(group):
         abstracts = {a: final_text(p.root, k) for a, k in group.items()}
         task = ("No tools. Check each anonymous abstract against the supplied manuscript. "
                 "Major means a false number, wrong denominator, material overclaim, reversed "
@@ -62,7 +64,8 @@ def audit(p, readers):
         answer = parsed(p.call("facts-" + next(iter(group)), "scientist",
                                encode(dict(task=task, abstracts=abstracts, body=p.source["body"]))))
         validate_audit(answer, group, "major")
-    for reader in readers:
+
+    def check_reader(reader):
         _, reads = reader_records(p.root, reader)
         inputs = {a: reads[k] for g in groups for a, k in g.items()}
         task = ("No tools. Evaluate reader recall against the supplied source. Pass only if the "
@@ -73,6 +76,11 @@ def audit(p, readers):
         answer = parsed(p.call("score-" + reader, "scientist",
                                encode(dict(task=task, recall=inputs, body=p.source["body"]))))
         validate_audit(answer, inputs, "success")
+
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(check_group, groups))
+        list(pool.map(check_reader, readers))
 
 
 def validate_audit(answer, keys, field):

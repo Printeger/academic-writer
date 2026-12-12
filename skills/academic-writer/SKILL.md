@@ -23,7 +23,7 @@ Keep the manuscript language unless translation is requested. Chinese instructio
 
 ## Experimental section author
 
-For an explicit request to use the independent Abstract Writer, read the [author guide](references/abstract-writer.md). Use the [brief schema](assets/abstract-brief.schema.json) after checking body claims and contrary evidence. [Prepare the request](scripts/abstract_writer.py) with verified original exemplars. Preview is local. An authorized [native AGY call](scripts/agy_text.py) uses a fresh session. Review the draft independently against the full evidence and with a clean reader, then return corrections to the same writing role. Keep the original full-paper path and simple wording edits unchanged.
+For an explicit request to use the independent Abstract Writer, read the [author guide](references/abstract-writer.md). Use the [brief schema](assets/abstract-brief.schema.json) after checking body claims and contrary evidence. [Prepare the request](scripts/abstract_writer.py) with verified original exemplars. Preview is local. Use the optional --editor pass for an independent focus decision before writing. Resolve any change to the scientific brief against the evidence, then give the author the agreed brief without committee notes. An authorized [native AGY call](scripts/agy_text.py) uses a fresh session. Review the draft independently against the full evidence and with a clean reader, then return corrections to the same writing role. Keep the original full-paper path and simple wording edits unchanged.
 
 ## Four creative loops
 

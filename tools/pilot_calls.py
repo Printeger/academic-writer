@@ -39,10 +39,17 @@ class Pilot:
             raise ValueError("Frozen IAP materials changed")
         self.source = json.loads(raw)
 
+    def codex_model(self, key):
+        # Fixed, disclosed amendment after repeated Sol capacity errors. No automatic fallback.
+        if key == "upstream-scientist" or key in {
+                "1B-check", "1C-check", "2A-check", "2B-check", "2C-check"}:
+            return "gpt-6.2-sol"
+        return "gpt-6.3-astra"
+
     def call(self, key, role, brief, mode="main"):
         spec = routing.request(role, mode, None, brief)
         model = ("gemini-4-neon-" + spec["effort"] if spec["provider"] == "gemini"
-                 else "gpt-6.2-sol")
+                 else self.codex_model(key))
         request = routing.request(role, mode, model, brief)
         fingerprint = digest(encode(request))
         path = self.root / "calls" / (key + ".json")

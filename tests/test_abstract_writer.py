@@ -32,6 +32,14 @@ class AuthorTests(unittest.TestCase):
             abstract_writer.compose(data, draft="old")
         self.assertEqual(json.loads(abstract_writer.compose(data, draft="old", feedback="note"))["review"], "note")
 
+    def test_chief_cannot_take_the_author_slot(self):
+        packet = abstract_writer.editor_request(fixture())
+        self.assertNotIn("draft", json.loads(packet))
+        preview = routing.request("chief_editor", "main", None, packet)
+        self.assertEqual((preview["provider"], preview["effort"]), ("gemini", "high"))
+        self.assertNotEqual(preview["instructions"],
+                            routing.request("editor", "main", None, packet)["instructions"])
+
     def test_no_leaks_or_orphans(self):
         for mutate in (lambda d: d.update(log="full log"),
                        lambda d: d["claims"][0].update(gold="prior answer"),
