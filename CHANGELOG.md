@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 — 2026-12-12
+
+- Isolate paper state, role identity and editorial decisions, not reusable execution infrastructure. Permit compatible neutral bridges, including implementations derived from Forge; do not run its persona/task lifecycle as an Academic Writer role.
+- Require assigned provider and effort for full-paper roles and relevant delegated revision passes. Discover authenticated native/CLI routes before API adapters. No automatic substitution with the host model. Record actual route evidence and unfinished assignments.
+- Add a native Codex CLI dispatcher for Visualist, Scientist and Skeptic, using the existing CLI login, a neutral working directory, read-only execution, explicit model and effort, and paper-local receipts. Retain the optional API adapter and local Quick route.
+- Add seven offline dispatcher tests. Real account/model availability and cross-provider calls require a local smoke test.
+
 ## 0.5.0 — 2026-12-10
 
 - Route local edits, continuing revisions and full papers separately. Retire the external workflow integration contract and isolate all optional state in the current paper.

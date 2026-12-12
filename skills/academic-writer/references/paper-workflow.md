@@ -14,7 +14,7 @@ Index evidence before proposing novelty. Identify selected checkpoints, data exc
 
 Build a manuscript-specific study of 10–20 relevant leading papers using the [corpus guide](corpus-guide.md). Inspect both prose and real figure designs. Extract writing and visual choices that solve problems in this paper. Test the novelty claim against current closest work independently. Do not start a fresh search for a revision with adequate unchanged sources. Reopen only gaps affected by the change.
 
-Give the specialists the same evidence basis. Collect independent initial judgments before settling on a story. Compare two plausible leads if the emphasis is genuinely undecided. For each ask what readers gain, which figure or analysis would make them believe it, and what rival explanation survives. Select the most valuable supported answer. Reject both a release narrative and an exciting unsupported mechanism.
+Before assigning specialists, complete the [routing preflight](editorial-team.md) and select the actual provider/model/effort for every required role. Reuse authorized neutral execution infrastructure, never a foreign persona/task lifecycle. Give the specialists the same evidence basis. Collect independent initial judgments on the assigned routes before settling on a story. If some cannot run, state the incomplete review and keep the useful draft; do not automatically fill missing Codex roles with Gemini. Compare two plausible leads if the emphasis is genuinely undecided. For each ask what readers gain, which figure or analysis would make them believe it, and what rival explanation survives. Select the most valuable supported answer. Reject both a release narrative and an exciting unsupported mechanism.
 
 ## 3. Design the paper, figures and experiments together
 
@@ -38,7 +38,7 @@ Keep one scientific master. Derive a separate target copy if shortening, anonymi
 
 ## 5. Correct, reread and return to the right decision
 
-Run a clean scientific read, a separate Editor language pass and an actual page inspection as applicable. Use [revision workflow](revision-workflow.md) for disposition and evidence of closure. Check for a buried contribution as seriously as a claim beyond the evidence. A reviewer worry becomes manuscript text only if it changes interpretation.
+Run a clean scientific read, a separate Editor language pass and an actual page inspection as applicable. Recheck actual specialist route receipts and applicable passes before calling the review complete; preserve partial work and unknown model metadata honestly. Use [revision workflow](revision-workflow.md) for disposition and evidence of closure. Check for a buried contribution as seriously as a claim beyond the evidence. A reviewer worry becomes manuscript text only if it changes interpretation.
 
 | Discovery | Return to | Recheck |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Academic Writer
 
-**v0.5.0 · 先读同行的好论文，设计主线、图和实验，再逐轮写成一篇有作者声音的论文。**
+**v0.5.1 · 先读同行的好论文，设计主线、图和实验，再逐轮写成一篇有作者声音的论文。**
 
 Academic Writer 将 Academic Humanizer v0.1.0 的表达修订能力融入论文工作流。写初稿时就写清楚，修改时保护科学含义；只想润色一段，也能直接使用。
 
@@ -8,7 +8,7 @@ Academic Writer 将 Academic Humanizer v0.1.0 的表达修订能力融入论文�
 
 ## 从哪里开始
 
-安装后只需调用 `$academic-writer`，用自然语言说明材料和希望停在哪一步。已有项目保留原目录与已确认的决定。Academic Writer 独立运行，不读取或更新 Maverick 的角色、配置、任务和状态。
+安装后只需调用 `$academic-writer`，用自然语言说明材料和希望停在哪一步。已有项目保留原目录与已确认的决定。Academic Writer 独立管理角色、任务、决策及状态，可复用 Codex/AGY CLI 和不注入其他工作流的通用桥接设施，不启动或改写 Maverick 工作流。
 
 | 需求 | 调用示例 | 工作范围 |
 |---|---|---|
@@ -18,7 +18,7 @@ Academic Writer 将 Academic Humanizer v0.1.0 的表达修订能力融入论文�
 
 **主编兼任 Humanizer。** 起草就要写清同行为什么值得读下去，末轮再从干净稿复读。审查同时找夸大和埋没贡献的地方。以[虚构短文](tests/scientific_narrative_cases/observed/v0.5.0/manuscript.md)为例，换一种布光，总共多检出 8 个标记。真正值得写进标题的是浅痕多检出 11 个，深痕却少检出 3 个。它能帮助读者选择布光方式。
 
-**六个角色。** Gemini high 负责主编、文献研究与论证设计，主编另用 medium 复读。Codex high 负责视觉设计、科学核查与异议审查，难题可为后两者选择 xhigh。仅主编整合正文。缺少指定模型时明确说明，在当前会话分次处理。默认不向外部 API 发稿。模型偏好和实际执行分开记录。
+**六个角色。** Gemini high 负责主编、文献研究与论证设计，主编另用 medium 复读。Codex high 负责视觉设计、科学核查与异议审查，难题可为后两者选择 xhigh。仅主编整合正文。完整论文和已委派的修订角色必须按指定路由运行，除非作者明确调整。先探测现有登录与 CLI，再考虑 API。缺少指定路由时保留已完成工作并标记待完成，不自动使用宿主模型替代。[本机 Codex 调度与兼容桥接](skills/academic-writer/references/editorial-team.md)不需要为已登录的 Codex 另配 API key，但 CLI 仍会向已配置的模型服务发送授权材料。按实际会话和回执记录运行。
 
 **图先在论文里看。** 概念图先选素材、写构图提示词、生成并审看预览，插回工作稿迭代。你确认该版后才重建可编辑 Draw.io。临时合成照片须标明 `Synthetic placeholder — replace` 并在定稿前替换。证据图只按真实数据和可复现脚本绘制。
 
@@ -217,6 +217,7 @@ $academic-writer
 | `skills/academic-writer/assets/` | 可选项目记录、审查修订记录与回复模板 |
 | `skills/academic-writer/scripts/paper.py` | 记录项目阶段、阅读覆盖及需要复核的工作 |
 | `skills/academic-writer/scripts/role.py` | 本地准备角色任务或显式委派文本任务 |
+| `skills/academic-writer/scripts/codex_dispatch.py` | 复用已登录 Codex CLI 运行三位独立专家，保存实际回执，不自动降级 |
 | `skills/academic-writer/scripts/manuscript_check.py` | 只读文字检查器 |
 | `tools/install.py` | 用户级、项目级、自定义目录安装与更新 |
 | `tools/validate_package.py` | 包结构、引用路径、元数据和Python语法检查 |

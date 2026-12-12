@@ -1,6 +1,6 @@
 # Academic Writer
 
-**v0.5.0 · Study the field, design the paper and its figures, then write and revise in one authorial voice.**
+**v0.5.1 · Study the field, design the paper and its figures, then write and revise in one authorial voice.**
 
 [中文说明](README.md) · [Design](docs/design.md) · [Lessons into practice](docs/usage-lessons.md) · [Scientific narrative](docs/scientific-narrative.md) · [Paper corpus](docs/corpus-sources.md) · [Validation](docs/validation.md) · [Changelog](CHANGELOG.md)
 
@@ -12,9 +12,9 @@ Academic Writer integrates Academic Humanizer v0.1.0 into manuscript planning, d
 - **Revision.** Find the active edition, reuse decisions and revisit dependent claims, artwork, captions and summaries when inputs change.
 - **Full paper.** Check the current venue rules, then study 10–20 leading papers close to the question. Track text and actual figure inspection separately. Build a paragraph blueprint, figure storyboard and matched experiment or analysis plan before prose. Use a separate target copy when compression or anonymization could lose material.
 
-The Editor owns Humanizer, authors the manuscript, checks for buried discoveries and overclaims, then rereads the clean copy. Editor, Scholar and Architect prefer Gemini high. A fresh copyedit uses medium. Visualist, Scientist and Skeptic prefer Codex high, with optional xhigh for difficult scientific disputes. These preferences do not imply that a provider ran. The workflow is independent of Maverick and never needs its files or settings.
+The Editor owns Humanizer, authors the manuscript, checks for buried discoveries and overclaims, then rereads the clean copy. Editor, Scholar and Architect use Gemini high. A fresh copyedit uses medium. Visualist, Scientist and Skeptic use Codex high, with optional xhigh for difficult scientific disputes. Full and delegated revision assignments require these routes unless explicitly changed by the user. Reuse authenticated native clients and neutral execution bridges; do not start or inherit the Maverick workflow. Actual sessions, requested/reported routing and incomplete assignments are recorded separately.
 
-Use the [role guide](skills/academic-writer/references/editorial-team.md) for offline briefs and optional, explicitly authorized text dispatch. The bundled adapter uses Gemini and OpenAI APIs with caller-selected model IDs and API keys. It does not inherit CLI logins. For a live panel, explicitly authorize sharing reviews with the Editor. The host supplies literature access, rendering and image tools.
+Use the [role guide](skills/academic-writer/references/editorial-team.md) for routing preflight, authenticated native Codex CLI dispatch and optional, explicitly authorized text dispatch. The separate API adapter uses Gemini and OpenAI APIs with caller-selected model IDs and API keys. Missing API keys do not imply missing native CLI login. No automatic host-model substitution. For a live panel, explicitly authorize sharing reviews with the Editor. The host supplies literature access, rendering and image tools.
 
 [Visualist](skills/academic-writer/references/figure-studio.md) places concept previews in the draft and requires author approval of the exact version before editable Draw.io reconstruction. Label synthetic photos and replace them before final use. Use only real evidence for plots. The [notebook](skills/academic-writer/references/notebook.md) tracks stages and fingerprints under the active paper’s own `.academic-writer/`. Existing project records remain usable.
 
