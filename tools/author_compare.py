@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 from pilot_calls import Pilot, Sessions, digest, encode, load
 from author_trial import record
-from iap_authors import ROUTES, originals, materials
+from iap_authors import ROUTES, originals, materials, assignment
 from author_practice import practice
 from author_eval import evaluate
 import authorship as studio
@@ -45,7 +45,7 @@ def compare(run, stage, response=None):
             texts.update({name + "-" + k: text for k, text in before.items()})
             continue
         data = materials(run.source, name)
-        selected, decision = studio.pick(run, data, name, before)
+        selected, decision = assignment(run, name, data, before)
         result = studio.finish(run, data, name, before[selected], roles[int(selected)],
                                decision, practice(run, run.source))
         texts[name] = result["abstract"]

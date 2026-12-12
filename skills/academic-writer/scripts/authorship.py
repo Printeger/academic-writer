@@ -82,15 +82,27 @@ def blind(run, name, texts):
     return lookup, [{"id": a, "text": texts[k]} for a, k in lookup.items()]
 
 
+class Declined(ValueError):
+    """A completed editorial rejection, separate from an invalid response."""
+
+    def __init__(self, raw):
+        super().__init__("No editorial selection. Inspect the decision")
+        self.decision = unpack(raw)
+        self.fingerprint = digest(raw)
+
+
 def pick(run, data, name, texts):
     lookup, candidates = blind(run, name + "-chief", texts)
     task = ("Read these anonymous abstracts before seeing the evidence. Select one intact "
             "argument worth commissioning, or reject all. Do not merge them. Return JSON only "
             "with pick (exact ID or null), reader_question, expected_evidence, reason (strings).")
-    answer = unpack(run.call(name + "-pick", "author_chief",
-                             encode(dict(task=task, audience=data["audience"], candidates=candidates))))
-    if answer.get("pick") is None:
-        raise ValueError("No editorial selection. Inspect the decision")
+    raw = run.call(name + "-pick", "author_chief",
+                   encode(dict(task=task, audience=data["audience"], candidates=candidates)))
+    answer = unpack(raw)
+    if "pick" not in answer:
+        raise ValueError("Missing selection")
+    if answer["pick"] is None:
+        raise Declined(raw)
     if (answer["pick"] not in lookup or not all(isinstance(answer.get(k), str)
             and answer[k].strip() for k in ("reason", "reader_question", "expected_evidence"))):
         raise ValueError("Incomplete selection")
@@ -236,7 +248,11 @@ def main():
         print(encode(dict(status="revise" if issues else "exploratory", abstract=text, issues=issues)))
         return
     texts = drafts(run, data)
-    winner, decision = pick(run, data, "paper", texts)
+    try:
+        winner, decision = pick(run, data, "paper", texts)
+    except Declined as exc:
+        print(encode(dict(status="declined", decision=exc.decision)))
+        return
     if example:
         lesson["practice"] = exercise(run, example["excerpts"], example["original"])
     result = finish(run, data, "paper", texts[winner], AUTHORS[int(winner)], decision, lesson)

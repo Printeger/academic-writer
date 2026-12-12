@@ -27,17 +27,20 @@ def parse_stream(job, stream):
     return receipt, output
 
 
-def execute(role, mode, model, brief, *, authorized=False, timeout=1200):
+def execute(role, mode, model, brief, *, authorized=False, timeout=None):
     job = routing.request(role, mode, model, brief)
     if authorized is not True or job["provider"] != "gemini" or not model:
         raise ValueError("An authorized Gemini role and model are required")
+    studio = json.loads(routing.roles.CONFIG.read_text())["roles"][role].get("studio")
+    if timeout is None:
+        timeout = 1200 if studio else 600
     command = ["agy", "--model", model, "--effort", job["effort"], "--disable-slash-commands",
                "--input-format", "stream-json", "--output-format", "stream-json",
                "--print-timeout", str(timeout) + "s", "--print", ""]
     prompt = ("Independent Academic Writer text-only assignment. No tools, files, outside "
               "context, delegation or other workflows. Return only what is requested.\n"
               + job["instructions"] + "\nAssignment and source data:\n" + brief)
-    if json.loads(routing.roles.CONFIG.read_text())["roles"][role].get("studio"):
+    if studio:
         prompt = job["instructions"] + "\n" + brief
     packet = json.dumps({"event": "user", "message": {"content": prompt}}) + "\n"
     with tempfile.TemporaryDirectory(prefix="aw-text-") as work:

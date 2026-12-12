@@ -143,3 +143,25 @@ class Authorship(unittest.TestCase):
         for patch_ in [dict(edition="other"), dict(answers=[]), dict(picks=["P8"])]:
             with self.assertRaises(ValueError):
                 human(dict(vote, **patch_), lookup, edition)
+
+    def test_supplement_bound_to_actual_rejection(self):
+        from iap_authors import assignment
+        from pilot_calls import digest, save
+        response = '{"pick":null,"reason":"No fit"}'
+        texts = {"0": "first", "1": "second"}
+        with patch.object(self.runbook, "call", return_value=response) as fn:
+            with self.assertRaises(studio.Declined):
+                assignment(self.runbook, "control", self.data, texts)
+            save(self.root/"private"/"control-supplement.json",
+                 dict(response=digest(response), id="P1", reason="Illustration"))
+            selected, decision = assignment(self.runbook, "control", self.data, texts)
+            self.assertIn(selected, texts)
+            self.assertIsNone(decision["pick"])
+            with self.assertRaises(studio.Declined):
+                studio.pick(self.runbook, self.data, "control", texts)
+            fn.return_value = '{"pick":null,"reason":"Changed"}'
+            with self.assertRaisesRegex(ValueError, "Unrelated"):
+                assignment(self.runbook, "control", self.data, texts)
+            fn.return_value = '{}'
+            with self.assertRaisesRegex(ValueError, "Missing selection"):
+                studio.pick(self.runbook, self.data, "control", texts)
