@@ -12,7 +12,7 @@ def parse_stream(job, stream):
             or any(e.get("event") != "step_update" or
                    e["step_update"]["step_type"] not in ("user_input", "agent_response")
                    for e in events[1:-1])):
-        raise ValueError("Expected one clean text call without tools")
+        raise ValueError("Expected one clean text call without tools: " + str({e.get("step_update", {}).get("step_type", e.get("event")) for e in events}))
     result = events[-1]["result"]
     if (result.get("status") != "SUCCESS" or result.get("num_turns") != 1
             or result.get("conversation_id") != events[0].get("conversation_id")):
@@ -27,7 +27,7 @@ def parse_stream(job, stream):
     return receipt, output
 
 
-def execute(role, mode, model, brief, *, authorized=False, timeout=600):
+def execute(role, mode, model, brief, *, authorized=False, timeout=1200):
     job = routing.request(role, mode, model, brief)
     if authorized is not True or job["provider"] != "gemini" or not model:
         raise ValueError("An authorized Gemini role and model are required")
@@ -37,6 +37,8 @@ def execute(role, mode, model, brief, *, authorized=False, timeout=600):
     prompt = ("Independent Academic Writer text-only assignment. No tools, files, outside "
               "context, delegation or other workflows. Return only what is requested.\n"
               + job["instructions"] + "\nAssignment and source data:\n" + brief)
+    if json.loads(routing.roles.CONFIG.read_text())["roles"][role].get("studio"):
+        prompt = job["instructions"] + "\n" + brief
     packet = json.dumps({"event": "user", "message": {"content": prompt}}) + "\n"
     with tempfile.TemporaryDirectory(prefix="aw-text-") as work:
         result = subprocess.run(command, input=packet, text=True, cwd=work, timeout=timeout + 15,

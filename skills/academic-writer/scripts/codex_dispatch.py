@@ -76,6 +76,10 @@ def dispatch(args, binary, version):
     if any(not Path(path).is_file() for path in sources):
         raise ValueError("Each evidence path must name a regular file")
     prompt = "\n\n".join(["Academic Writer only. You are a single independent, read-only specialist, not a project coordinator. Do not invoke other workflows, agents, or hooks. Use only the brief and explicitly supplied evidence. Do not write files, launch experiments, submit, or apply edits. Report actual source coverage and missing access. Return advisory findings.", config["shared"], spec["instructions"], task["instructions"] if args.deep else "", "Authorized evidence paths:\n" + "\n".join(sources + images), "Task and supplied material:\n" + brief])
+    if spec.get("studio"):
+        if args.model != spec["model"] or sources or images:
+            raise ValueError("Expected the assigned text-only authorship route")
+        prompt = config["authorship"] + "\n" + spec["instructions"] + "\n" + brief
     base = root / ".academic-writer"
     dest = base / "dispatch"
     for path in (base, dest):

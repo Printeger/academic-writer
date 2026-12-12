@@ -103,7 +103,9 @@ def plan():
 def make_request(config, role, mode, model, brief):
     spec = config["roles"][role]
     task = spec.get(mode, spec)
-    instructions = [config["shared"]]
+    if spec.get("studio") and model not in (None, spec["model"]):
+        raise ValueError("Model does not match the selected authorship role")
+    instructions = [config["authorship" if spec.get("studio") else "shared"]]
     if mode == "deep":
         instructions.append(spec["instructions"])
     instructions.append(task["instructions"])
