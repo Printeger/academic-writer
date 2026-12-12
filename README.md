@@ -1,12 +1,18 @@
 # Academic Writer
 
-**v0.6.0 · Scientific Editorial Studio**
+**v0.7.1 · Scientific Editorial Studio**
 
 一篇论文最值得让同行记住什么？先用证据选定答案，再安排每一节、每张图和每个关键句。
 
 Academic Writer 将 Academic Humanizer v0.1.0 的表达修订能力融入论文工作流。写初稿时就写清楚，修改时保护科学含义；只想润色一段，也能直接使用。
 
 [English](README.en.md) · [设计说明](docs/design.md) · [实战经验如何成为规范](docs/usage-lessons.md) · [科学叙事](docs/scientific-narrative.md) · [真实论文语料](docs/corpus-sources.md) · [验证记录](docs/validation.md) · [更新记录](CHANGELOG.md)
+
+## v0.7.1 · 先让三位作者独立写摘要
+
+可以直接说“根据正文重新构思英文摘要。给三位作者独立选题，主编匿名选一份。把需要调整正文的方案单列，保留原稿。”也可以指定必须回答的研究问题。只润色原句时仍走轻量编辑。
+
+[使用与模型分工](skills/academic-writer/references/authorship.md) · [IAP 比较设计](docs/v0.7.1-trial.md) · [独立探索](docs/v0.7.1-exploration.md)。这是实验性摘要流程，尚未确立跨论文优势。
 
 ## 新版怎么用
 

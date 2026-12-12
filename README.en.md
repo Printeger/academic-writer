@@ -1,10 +1,14 @@
 # Academic Writer
 
-**v0.6.0 · Scientific Editorial Studio**
+**v0.7.1 · Scientific Editorial Studio**
 
 [中文说明](README.md) · [Design](docs/design.md) · [Lessons into practice](docs/usage-lessons.md) · [Scientific narrative](docs/scientific-narrative.md) · [Paper corpus](docs/corpus-sources.md) · [Validation](docs/validation.md) · [Changelog](CHANGELOG.md)
 
 Academic Writer integrates Academic Humanizer v0.1.0 into manuscript planning, drafting, editing, translation, citation checking, figures, review and rebuttal. Natural prose is a shared requirement throughout the workflow; a paragraph edit remains a paragraph edit.
+
+## New in v0.7.1
+
+For an original abstract, ask three authors to frame the paper independently or give them a fixed question. The chief chooses anonymously. Scientific reviewers flag material errors and the selected role revises. Keep repositioning proposals separate from the original manuscript. Local edits and legacy projects retain their existing routes. See the [experimental guide](skills/academic-writer/references/authorship.md) and [IAP trial design](docs/v0.7.1-trial.md).
 
 ## The four loops
 

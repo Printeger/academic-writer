@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>读完摘要之后 · 匿名初读</title>
+<style>
+body{margin:4em auto;padding:0 1.2rem;max-width:44rem;background:#faf9f5;color:#1c3034;font:17px/1.7 system-ui}
+header{border-bottom:1px solid #aac0bb;color:#216458;letter-spacing:.13em;padding-bottom:.7em}
+article{font:1.22rem/1.72 Georgia,serif;margin:1.2em 0 2em}
+button,textarea,select{font:inherit;padding:.6em .9em;border:1px solid #8aaba2;border-radius:5px;background:white}
+button{color:white;background:#20584d;cursor:pointer}button:hover{background:#143f37}
+textarea{box-sizing:border-box;display:block;width:100%;margin:.4em 0 1em}small{color:#44635c}
+pre{white-space:pre-wrap;background:white;overflow-wrap:anywhere;max-height:45vh;overflow:auto;padding:1em}
+</style>
+<header>论文阅读室　 /　 匿名初读</header>
+<main></main>
+<script>
+const bundle=__BUNDLE__, entries=bundle.entries, main=document.querySelector("main")
+let index=0, answers=[], decision
+function show(html){main.innerHTML=html;window.scrollTo(0,0)}
+function read(){
+ const entry=entries[index]
+ show('<h2>摘要 '+(index+1)+' / '+entries.length+'</h2><small>请读一遍，然后合上摘要，凭印象回答两个问题。刷新会重新开始。仅供本地阅读。</small><article lang="en"></article><button>合上摘要</button>')
+ main.querySelector("article").textContent=entry.text
+ main.querySelector("button").onclick=()=>{
+  show('<h2>读完后，你记住了什么？</h2><form><label>用自己的话复述主要发现<textarea required name="idea"></textarea></label><label>翻开正文，你最想看哪幅图或哪组对照？<textarea required name="expect"></textarea></label><button>记录并继续</button></form>')
+  main.querySelector("form").onsubmit=e=>{
+   e.preventDefault()
+   const answer=Object.fromEntries(new FormData(e.target))
+   if(!answer.idea.trim()||!answer.expect.trim())return
+   answers.push({id:entry.id,...answer})
+   index++
+   if(index<entries.length) read()
+   else choose()
+  }
+ }
+}
+function choose(){
+ show('<h2>你会先翻开哪篇论文？</h2><section></section><form><label>并列时可多选，全部留空表示都不想读。</label><p></p><label>说说决定你选择的那句话或那个疑问<textarea required name="why"></textarea></label><button>锁定偏好，核对原文</button></form>')
+ for(const entry of entries){
+  const a=document.createElement("article")
+  a.textContent=entry.id+" · "+entry.text
+  main.querySelector("section").append(a)
+  main.querySelector("p").insertAdjacentHTML("beforeend",'<label><input type="checkbox" name="pick" value="'+entry.id+'">'+entry.id+'　</label>')
+ }
+ main.querySelector("form").onsubmit=e=>{
+  e.preventDefault()
+  const f=new FormData(e.target)
+  if(!f.get("why").trim())return
+  decision={edition:bundle.edition,answers,picks:f.getAll("pick"),reason:f.get("why")}
+  check()
+ }
+}
+function check(){
+ show('<h2>正文兑现了预期吗？</h2><section></section><aside></aside><form><label>写下对应的证据位置或缺口。无法判断时可直接注明。<textarea required name="support"></textarea></label><button>保存我的评阅记录</button></form><small>文件只保存在本机，不会上传。</small>')
+ for(const answer of answers){
+  const p=document.createElement("p")
+  p.textContent=answer.id+" · "+answer.expect
+  main.querySelector("section").append(p)
+ }
+ for(const [k,v] of Object.entries(bundle.body)){
+  const d=document.createElement("details"), s=document.createElement("summary"), p=document.createElement("pre")
+  s.textContent=k;p.textContent=v;d.append(s,p);main.querySelector("aside").append(d)
+ }
+ main.querySelector("form").onsubmit=e=>{
+  e.preventDefault()
+  const support=new FormData(e.target).get("support").trim()
+  if(!support)return
+  const a=document.createElement("a")
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({...decision,support},null,2)],{type:"application/json"}))
+  a.download="reader.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }
+}
+read()
+</script></html>

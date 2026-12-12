@@ -118,3 +118,28 @@ class Authorship(unittest.TestCase):
         with self.assertRaises(ValueError):
             Sessions(self.root).call("test", "inventor", "text")
         self.assertFalse(list(self.root.iterdir()))
+
+    def test_retelling_drops_the_catalogue(self):
+        note = dict(idea="one idea", question="why", test="Fig", conditions="two exceptions",
+                    discard="other work")
+        with patch.object(self.runbook, "call", side_effect=[encode(note), "result"]) as fn:
+            self.assertEqual(studio.retell(self.runbook, self.data), "result")
+            packet = fn.call_args.args[2]
+            self.assertNotIn("other work", packet)
+            self.assertNotIn("author_facts", packet)
+            self.assertNotIn("HIDDEN", packet)
+            self.assertIn("two exceptions", packet)
+
+    def test_reader_isolation_and_response(self):
+        from author_compare import reader_page, human
+        lookup, edition = reader_page(self.runbook, {"control":"</script>", "fixed":"hello"}, {"body":"source"})
+        raw = (self.root/"reader.html").read_text()
+        self.assertEqual(raw.count("</script>"), 1)
+        self.assertNotIn('"control"', raw)
+        vote = dict(picks=[], edition=edition, reason="decline", support="missing",
+                    answers=[dict(id=k, idea="test", expect="Fig") for k in lookup])
+        self.assertEqual(human(vote, lookup, edition)["selected"], [])
+        self.assertEqual(len(human(dict(vote, picks=list(lookup)), lookup, edition)["selected"]), 2)
+        for patch_ in [dict(edition="other"), dict(answers=[]), dict(picks=["P8"])]:
+            with self.assertRaises(ValueError):
+                human(dict(vote, **patch_), lookup, edition)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 · 2026-12-13 · Abstract authorship
+
+- Introduce three independently routed authors, anonymous editorial selection, a masked exemplar exercise, claim-level review, author revision and a final check against the manuscript.
+- Add a separate retelling exercise and local storage of explicitly confirmed author decisions. Preserve the original full-paper workflow and older abstract experiments.
+- Add the IAP development trial, independent model ballots, session replay and a private human reading page. The release number identifies the code, with adoption pending independent evaluation.
+
 ## 0.6.0 · 2026-12-12 · Scientific Editorial Studio
 
 - Keep a single six-role skill. Add manuscript-specific research, a design decision, chapter collaboration, blind reverse outlines and a fresh medium Literary Critic before final authorship.

@@ -1,9 +1,9 @@
 ---
 name: academic-writer
-description: "Plan, write and revise Chinese or English academic papers iteratively, from studying field exemplars to a figure-led outline, evidence and authorial prose. Use for 论文写作、科学问题提炼、顶刊范文精读、论文骨架、实验设计、插图预览、论文重构、数学审查、主张与证据核查、迭代修改、去AI味、学术润色、文献综合、引用核查、论文图表、模拟审稿、返修回复、投稿检查; or manuscript planning, drafting, editing, mathematical audit, claim-evidence review, reproducibility, translation, figures, peer review and rebuttals. Integrates Academic Humanizer. Do not activate for unrelated coding, casual writing, or AI-detection scoring."
+description: "Plan, write and revise Chinese or English academic papers iteratively, from studying field exemplars to a figure-led outline, evidence and authorial prose. Use for 论文写作、摘要创作、科学问题提炼、顶刊范文精读、论文骨架、实验设计、插图预览、论文重构、数学审查、主张与证据核查、迭代修改、去AI味、学术润色、文献综合、引用核查、论文图表、模拟审稿、返修回复、投稿检查; or manuscript planning, drafting, editing, mathematical audit, claim-evidence review, reproducibility, translation, figures, peer review and rebuttals. Integrates Academic Humanizer. Do not activate for unrelated coding, casual writing, or AI-detection scoring."
 ---
 
-# Academic Writer · Scientific Editorial Studio 0.6.0
+# Academic Writer · Scientific Editorial Studio 0.7.1
 
 Write for the peer who might use the finding. Make the strongest specific contribution the evidence supports easy to see, understand and remember. Let the Editor own the scientific story, the choices of emphasis and the Humanizer work from the first line through the last caption.
 
@@ -15,11 +15,15 @@ Read the request and supplied materials. Identify the active edition, deliverabl
 2. **Revision.** Resume from the active manuscript, author decisions and [project context](references/project-context.md). Follow [revision workflow](references/revision-workflow.md). Inspect changed inputs, reopen dependent findings and reuse valid work. A supplied short paper needing corrections does not automatically require fresh field research.
 3. **Full paper.** For a new paper plan, manuscript, substantial new multi-section draft or fundamental repositioning, follow [paper workflow](references/paper-workflow.md) and [editorial team](references/editorial-team.md) before drafting. Reuse an adequate prior study. A plan-only request includes the decisive visual and the extent of source study when relevant, and ends at the requested plan. For a complete new paper default to one author decision about the core design before writing chapters. Reuse a confirmed design or honor explicit write-through authority. Record the latter separately. It never approves artwork.
 
-**Separate workflows, reuse execution infrastructure.** Academic Writer owns its six roles, briefs, decisions and paper-local records. Do not activate or inherit another workflow's personas, task state, hooks or coordination lifecycle. Reuse a trusted CLI, SDK or neutral cross-model bridge, including shared dispatch infrastructure, when it preserves these boundaries. Do not forbid a tool merely because it was built for another workflow.
+**Separate workflows, reuse execution infrastructure.** Academic Writer owns its full-paper and abstract roles, briefs, decisions and paper-local records. Do not activate or inherit another workflow's personas, task state, hooks or coordination lifecycle. Reuse a trusted CLI, SDK or neutral cross-model bridge, including shared dispatch infrastructure, when it preserves these boundaries. Do not forbid a tool merely because it was built for another workflow.
 
 For Full paper and any delegated Revision pass, enforce the assigned provider and reasoning effort in [role settings](assets/roles.json), unless the user explicitly requests a different route. Perform the [routing preflight](references/editorial-team.md) before recruiting specialists. Prefer authenticated native sessions and CLI dispatch (including [Codex CLI dispatch](scripts/codex_dispatch.py)); only use the [text API adapter](scripts/provider_api.py) as an authorized alternative. Missing API keys do not establish missing CLI access. If the required route fails, keep the useful authorized work, mark the role and associated review incomplete, and ask for a route change only if needed. Do not silently substitute the host model or label same-model work a cross-model review. Quick wording edits still use the current session. Do not transmit unpublished material without authorization.
 
 Keep the manuscript language unless translation is requested. Chinese instructions about English text normally call for English prose and Chinese explanation. Preserve Simplified/Traditional Chinese and the selected English spelling variant. Ask only when a missing fact or choice blocks a faithful result, after doing independent work.
+
+## New or substantially reframed abstracts
+
+For a standalone original abstract or a request to rethink the research focus, use the [abstract authorship guide](references/authorship.md) and [local entry point](scripts/authorship.py). This is an experimental route. Preserve any fixed question. Give three independent authors the scientific material with counterexamples before revealing exemplars or old drafts. The chief reads anonymous drafts, commissions one argument and checks its fit with the paper. The original role owns revision. Keep unsupported claims out of deliverables, show repositioning separately and protect the manuscript. Keep simple edits and translations on Quick. Resume previous projects on their original route unless explicitly migrated.
 
 ## Experimental section author
 

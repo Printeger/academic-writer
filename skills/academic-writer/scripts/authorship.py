@@ -91,6 +91,9 @@ def pick(run, data, name, texts):
                              encode(dict(task=task, audience=data["audience"], candidates=candidates))))
     if answer.get("pick") is None:
         raise ValueError("No editorial selection. Inspect the decision")
+    if (answer["pick"] not in lookup or not all(isinstance(answer.get(k), str)
+            and answer[k].strip() for k in ("reason", "reader_question", "expected_evidence"))):
+        raise ValueError("Incomplete selection")
     return lookup[answer["pick"]], answer
 
 
@@ -198,6 +201,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("material", type=Path)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--retell", action="store_true",
+                        help="Separate exploratory manuscript and independent factual check")
     parser.add_argument("--practice", type=Path, help="Inspected excerpts and original abstract")
     parser.add_argument("--cases", nargs=3, metavar=("DIRECTORY", "GENRE", "ISSUE"))
     mode = parser.add_mutually_exclusive_group()
@@ -206,6 +211,8 @@ def main():
     args = parser.parse_args()
     data = load(args.material)
     view = public(data)
+    if args.retell and (args.practice or args.cases):
+        parser.error("The isolated retelling exercise uses only the supplied scientific material")
     lesson = {}
     if args.cases:
         from author_cases import recall
@@ -217,12 +224,17 @@ def main():
             or not example["original"].get("source")):
         raise ValueError("Expected anonymized excerpts and inspected original with source and text")
     if not args.authorized and not args.replay:
-        print(encode(dict(preview=view, authors=AUTHORS, practice=bool(example),
+        print(encode(dict(preview=view, authors=["storyteller"] if args.retell else AUTHORS, practice=bool(example),
                           cases=len(lesson.get("author_decisions", [])))))
         return
     if args.authorized:
         args.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     run = Sessions(args.directory, authorized=args.authorized)
+    if args.retell:
+        text = retell(run, data, "probe")
+        issues = science(run, "probe-verify", "author_scientist", data, text)
+        print(encode(dict(status="revise" if issues else "exploratory", abstract=text, issues=issues)))
+        return
     texts = drafts(run, data)
     winner, decision = pick(run, data, "paper", texts)
     if example:
@@ -230,6 +242,30 @@ def main():
     result = finish(run, data, "paper", texts[winner], AUTHORS[int(winner)], decision, lesson)
     print(encode(dict(status=result["status"], abstract=result["abstract"],
                       record=str(run.root / "private" / "paper-result.json"))))
+
+
+def retell(run, data, name="paper", role="storyteller"):
+    """Exploratory two-pass composition. The second session sees a single chosen test."""
+    view = public(data)
+    task = ("What would you want a colleague to explain at the board the next day? Pick ONE "
+            "discovery and ONE decisive test. Make the physical explanation intuitive. "
+            "Write private notes, not prose. JSON only with nonempty strings: question, "
+            "idea, test (one comparison, source location, numerical support), conditions "
+            "(scope and exceptions essential for that comparison), discard (what else you "
+            "chose to leave out and why). No survey of results. Keep the notes under 170 words.")
+    card = unpack(run.call(name + "-choice", role, encode(dict(task=task, material=view))))
+    fields = ("question", "idea", "test", "conditions")
+    if not all(isinstance(card.get(k), str) and card[k].strip() for k in (*fields, "discard")):
+        raise ValueError("Incomplete editorial choice")
+    task = ("Write your abstract from these notes. Make a colleague see the physical reason "
+            "behind one surprising comparison. Spend words on the reasoning. Give the one "
+            "piece of evidence that earns the conclusion and keep essential exceptions. "
+            "You can finish far below the ceiling. Never mention notes or locations. "
+            "Give only the abstract.")
+    packet = dict(task=task, audience=data["audience"], format=data["format"],
+                  question=data["question"], claim_conditions=data["claim_conditions"],
+                  choice={k: card[k] for k in fields})
+    return run.call(name + "-retold", role, encode(packet))
 
 
 if __name__ == "__main__":
