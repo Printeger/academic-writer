@@ -10,7 +10,7 @@ from test_reading_map import article
 from reading_map import assignments
 from deep_session import preflight_eof,route,DeepSessions
 from review_reader import prose_notes
-from deep_panel import coverage_report, make_round, reading, review_data, collect, finish
+from deep_panel import linked, link_summary, coverage_report, make_round, reading, review_data, collect, finish
 
 
 def response():
@@ -90,6 +90,19 @@ class DeepPanel(unittest.TestCase):
             finish(run,record,'memo0',self.pages)
             (Path(tmp)/'summary.md').write_text('changed')
             with self.assertRaises(ValueError):finish(run,record,'memo0',self.pages)
+
+    def test_missing_chair_ids_and_unknown_references(self):
+        record=dict(language='zh',comments=[dict(id='A1-02',kind='change',page=1,title='Scope')])
+        self.assertFalse(linked(record,'No IDs'))
+        self.assertFalse(linked(record,'A1-02, W1-90'))
+        self.assertTrue(linked(record,'合并 A1-02。'))
+        with patch('deep_panel.dispatch',return_value=dict(session='fix',text='A1-02')) as d:
+            self.assertEqual(link_summary(None,record,'missing',self.pages)['session'],'fix')
+            self.assertEqual(d.call_args.args[1],'C2_repair')
+            self.assertIn('A1-02',d.call_args.args[2]['index'])
+            d.return_value['text']='A1-12'
+            with self.assertRaises(ValueError):
+                link_summary(None,record,'missing',self.pages)
 
     def test_only_retry_confirmed_zero_turn(self):
         x=dict(event='result',result=dict(conversation_id='',status='ERROR',num_turns=0,
