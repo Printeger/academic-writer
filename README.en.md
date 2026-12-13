@@ -2,7 +2,7 @@
 
 **v0.7.3 · Scientific Editorial Studio**
 
-[Revise an existing manuscript](skills/academic-writer/references/manuscript-revision.md) · [GLIO3 trial](docs/v0.7.3-trial.md)
+[Revise an existing manuscript](skills/academic-writer/references/manuscript-revision.md) · [GLIO3 trial](docs/v0.7.3-trial.md) · [Results](docs/glio3-v0.7.3-result.md)
 
 Request focused changes to a chapter or revise connected passages across the paper. Keep the original intact and inspect the new source, side-by-side comparison and patch. Apply local edits offline or commission the writing team for a substantive revision.
 
