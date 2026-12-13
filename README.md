@@ -4,7 +4,7 @@
 
 新版默认由三位作者独立构思，通讯作者帮助入选作者写清贡献。支持实验待补稿、引用与虚构描述校对，以及从论文范图到 Codex 制图的工作流。
 
-[Writing](skills/academic-writer/references/collaborative-writing.md) · [Figures](skills/academic-writer/references/figure-production.md)
+[摘要协作](skills/academic-writer/references/collaborative-writing.md) · [插图制作](skills/academic-writer/references/figure-production.md) · [IAP 验证结果](docs/iap-v0.7.2-result.md)
 
 一篇论文最值得让同行记住什么？先用证据选定答案，再安排每一节、每张图和每个关键句。
 

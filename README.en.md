@@ -4,7 +4,7 @@
 
 Three authors draft independently. A corresponding author helps one writer finish. Planned studies, light source checking and Codex figure production are supported.
 
-[Writing](skills/academic-writer/references/collaborative-writing.md) · [Figures](skills/academic-writer/references/figure-production.md)
+[Writing](skills/academic-writer/references/collaborative-writing.md) · [Figures](skills/academic-writer/references/figure-production.md) · [IAP results](docs/iap-v0.7.2-result.md)
 
 [中文说明](README.md) · [Design](docs/design.md) · [Lessons into practice](docs/usage-lessons.md) · [Scientific narrative](docs/scientific-narrative.md) · [Paper corpus](docs/corpus-sources.md) · [Validation](docs/validation.md) · [Changelog](CHANGELOG.md)
 
