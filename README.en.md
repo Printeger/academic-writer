@@ -1,10 +1,10 @@
 # Academic Writer
 
-**v0.8.0 · Scientific Editorial Studio**
+**v0.8.1 · Scientific Editorial Studio**
 
-[Coauthor readings](skills/academic-writer/references/coauthor-review.md) · [GLIO3 trial](docs/v0.8.0-trial.md) · [GLIO3 results](docs/glio3-v0.8.0-result.md)
+[Deep review](skills/academic-writer/references/coauthor-review.md) · [Acceptance criteria](docs/v0.8.1-deep-review.md)
 
-Start with a completed draft. Seven perspectives independently read the draft before the corresponding author synthesizes their advice. Inspect native colored comments on a PDF copy or filter the offline companion by reviewer. Review alone leaves the manuscript untouched. Connect adopted IDs to edits and reread affected passages. Local polishing stays direct.
+The default deep review follows an independent overview with six chapter readings and a cross-chapter reread. Inspect sentence-level abstract decisions, a proposed alternative, prose coverage, targeted evidence and rendered figure reviews. The corresponding author first reads alone, then synthesizes and returns to the original. Review leaves the manuscript untouched.
 
 PDF markup uses PyMuPDF. Live readings use the authorized AGY CLI. Local comments and offline replay are supported.
 

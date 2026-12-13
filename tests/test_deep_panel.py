@@ -9,7 +9,8 @@ sys.path.insert(0,str(Path(os.environ.get('ACADEMIC_WRITER_SKILL_DIR',Path(__fil
 from test_reading_map import article
 from reading_map import assignments
 from deep_session import preflight_eof,route,DeepSessions
-from deep_panel import make_round, reading, review_data, collect, finish
+from review_reader import prose_notes
+from deep_panel import coverage_report, make_round, reading, review_data, collect, finish
 
 
 def response():
@@ -58,6 +59,16 @@ class DeepPanel(unittest.TestCase):
         self.assertEqual(len(record['coverage']),2)
         self.assertEqual(record['comments'][0]['id'],'W1-01')
         self.assertEqual(len(record['comments']),1)
+        for uid,unit in record['coverage'].items():
+            self.assertEqual(unit['decision']['action']=='KEEP',
+                             coverage_report(record)['units'][uid]['comment'] is None)
+        record['abstract']='<candidate>'
+        fragment=''.join(prose_notes(record))
+        self.assertIn('&lt;candidate&gt;',fragment)
+        self.assertIn('U1_1 · KEEP',fragment)
+        self.assertIn('U1_2 · POLISH',fragment)
+        with self.assertRaises(ValueError):
+            coverage_report(dict(record,comments=[]))
         r['sessions'][0]='r'
         with self.assertRaises(ValueError):make_round(*args)
 

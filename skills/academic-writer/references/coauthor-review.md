@@ -4,16 +4,34 @@ Use the first complete draft or the edition the user chose. For a new paper writ
 
 ## Read independently
 
-Work on a copy. Use Python with PyMuPDF (tested on 1.25.5) and the configured AGY CLI for live readings. Run from the skill directory. PDF is an existing searchable paper. RUN, OUT and other destinations are fresh paths outside the manuscript. Prepare SKIM as plain UTF-8 text containing the actual title, abstract, key captions, contributions and conclusion, without answers or earlier reviews. Omitting --skim uses page one. For anonymous reading supply a redacted copy of the actual materials and check the preview, including figure pages. No automatic anonymization.
+Work on a copy. Use Python with PyMuPDF (tested on 1.25.5) and the configured AGY CLI for live readings. Run from the skill directory. PDF is an existing searchable paper. RUN, OUT and other destinations are fresh paths outside the manuscript. Prepare SKIM as plain UTF-8 text containing the actual title, abstract, key captions, contributions and conclusion, without answers or earlier reviews. Deep review requires --skim. For anonymous reading supply a redacted copy of the actual materials and check the preview, including figure pages. No automatic anonymization.
+
+### Default deep review
 
 ~~~sh
-python3 -B scripts/review_round.py "$PDF" "$RUN" --skim "$SKIM"
-python3 -B scripts/review_round.py "$PDF" "$RUN" --skim "$SKIM" --authorized
-python3 -B scripts/review_round.py "$PDF" "$RUN" --skim "$SKIM" --replay
+python3 -B scripts/review_deep.py "$PDF" "$RUN" --skim "$SKIM" --index > index.json
+~~~
+
+Inspect the page:line index against the actual typeset paper. Copy its plan object to plan.json and check every boundary. Use these keys.
+
+* starts maps abstract, intro, related, method, experiment and conclusion to inclusive page:line strings in printed reading order. Set abstract_end immediately after the abstract, end just before the references or to "end". Both ends are exclusive. For nonstandard headings assign the actual functional equivalents. Don't invent absent sections. Use scoped local review for incomplete manuscripts and state missing coverage.
+* breaks lists each subsequent paragraph start in intro through conclusion, excluding section starts. Include captions, table notes and displayed items as appropriate. Check column flow, equations, page continuations and footnotes. Optional running_header removes an exact repeated first line and its page number. Automatic sentence splits in the abstract are a draft. Check abbreviations, decimals and line wraps before dispatch. If necessary set abstract_sentences to the ordered original sentences without the heading. The combined text must match the PDF. chunk controls maximum prose units per call, default 16. Review only after inspecting the proposed units.
+* methods, experiments and visuals are separate lists of pairs, each with a descriptive question or object group and a list of actual page numbers. For example, use [["Gravity prior and its covariance",[5,6,7]],["Gating and state transitions",[7,8]]] for two method studies. Give each mechanism and experimental question its own read. Cover every method and experiment page. Identify every figure, table and algorithm for the visualist, grouping related panels and including relevant caption, method and callout pages. Use page groups for the remaining layout so that all pages receive a full-resolution read. Review slide-like overviews separately from full-resolution images.
+
+~~~sh
+python3 -B scripts/review_deep.py "$PDF" "$RUN" --skim "$SKIM" --plan plan.json --preview-images images > preview.json
+python3 -B scripts/review_deep.py "$PDF" "$RUN" --skim "$SKIM" --plan plan.json --authorized
+python3 -B scripts/review_deep.py "$PDF" "$RUN" --skim "$SKIM" --plan plan.json --replay
 python3 -B scripts/review_markup.py "$PDF" "$RUN/round.json" "$OUT"
 ~~~
 
-Preview locally first. Include --preview-images DIR on the preview command to render the exact images into a fresh directory for inspection. Inspect recipients, page ranges and actual images before sending. Use --authorized only for permitted sharing with these roles. Same arguments resume completed calls. Replay verifies recorded sessions offline. Choose --language for commentary, --workers for parallelism and --batch for the number of pages per image call. Text reviewers receive all extracted pages. The visual reviewer receives rendered pages without existing annotations. Keep missing, unreadable or truncated coverage visible. Use OCR on a separate copy for scans and verify anchors against the page. No independent review claims from host-written examples.
+Preview is offline. Inspect materials, image sheets, assignments, models, language, and identity before sending. Use --authorized only with permission for these materials and services. Estimate cost from assignment_count. Use --language and --workers as appropriate. Use the same edition and arguments to resume. --until overview runs the initial memos, --until sections runs independent section/specialty reads without waiting for the chair, --until read includes cross-reads and the independent chair memo. Default final also runs chair synthesis and reread. Permit one separate correction call for malformed or incomplete structured responses. Inspect failures and never count them as coverage. Only confirmed preflight EOF with no turn gets bounded automatic retries.
+
+A, W and L read the whole paper, each chapter, then the paper again with their own observations. W uses the review-only high prose and xhigh abstract passes. Check each KEEP reason or concrete alternative, including the handling of scanner signals. W1's full draft is a proposal only. E follows the experimental questions, S checks six classes of internal evidence, V inspects sheets, each named group and the whole layout again. R keeps its skim separate. C0 reads independently, C1 groups real IDs and disagreements, C2 rereads the original against that advice and proposes a final alternative for comparison with W1. Check coverage in round.json against actual page content and inspect the draft for changed facts. Do not count a model’s assertion that it read everything as independent proof. Deliver the verified summary.md and abstract-proposal.md with the marked copy and offline reader. Report calls, missing units and unresolved claims.
+
+### Existing records and role identities
+
+Keep scripts/review_round.py for pre-0.8.1 replay and local imports. Do not pass off these paths as deep readings. The standalone chair command below is for legacy or local rounds only. Keep PDF and HTML anchor recovery identical for all versions.
 
 | Key | Existing role | Reading task |
 |---|---|---|

@@ -8,6 +8,9 @@ import routing
 
 def parse_stream(job, stream):
     events = [json.loads(line) for line in stream.splitlines() if line.strip()]
+    if events and events[-1].get('event')=='result' and events[-1].get('result',{}).get('status')!='SUCCESS':
+        end = events[-1]['result']
+        raise ValueError("Incomplete AGY session "+str(end.get("conversation_id",""))+": "+str(end.get("error","unknown"))[:250])
     if (not events or events[0].get("event") != "init" or events[-1].get("event") != "result"
             or any(e.get("event") != "step_update" or
                    e["step_update"]["step_type"] not in ("user_input", "agent_response")

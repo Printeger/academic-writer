@@ -80,7 +80,15 @@ def paragraphs(pages, plan):
                 items.append(dict(at=keys[a],pages=sorted(set(map(page,rows))),text=t))
                 continue
             t = re.sub(r'^(?:abstract|摘要)\s*[.:：—–-]?\s*','',t,flags=re.I)
-            for part in re.split(r'(?<=[。！？])\s*|(?<=[.!?])\s+(?=[A-Z0-9])',t):
+            parts = plan.get('abstract_sentences')
+            if parts is None:
+                parts = re.split(r'(?<=[。！？])\s*|(?<=[.!?])\s+(?=[A-Z0-9])',t)
+            else:
+                if not isinstance(parts,list) or not all(isinstance(v,str) and v.strip() for v in parts):
+                    raise ValueError('Supply an ordered list of original abstract sentences')
+                if ' '.join(' '.join(parts).split()) != ' '.join(t.split()) and ''.join(parts)!=t:
+                    raise ValueError('Abstract boundaries must preserve the original text')
+            for part in parts:
                 if part.strip():
                     items.append(dict(at=keys[a],pages=sorted(set(map(page,rows))),text=part.strip()))
         if not items:
@@ -129,4 +137,6 @@ def assignments(pages,plan):
         asked = {p for _,ids in plan['methods' if role=='L' else 'experiments'] for p in ids}
         if any(p not in asked for u in groups[sec] for p in u['pages']):
             raise ValueError('Missing specialty pages for '+sec)
+    if {p for _,ids in plan['visuals'] for p in ids} != set(pages):
+        raise ValueError('Plan a visual reading for remaining layout pages')
     return jobs

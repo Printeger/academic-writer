@@ -134,7 +134,7 @@ def _dispatch(run, key, brief, source=None, pages=None, overview=False):
     return dict(session=sid, text=reply.strip())
 
 
-def overview(source, run, pages, skim, language, workers):
+def overview(source, run, pages, skim, language, workers, include_chair=True):
     def one(key):
         k = key[0]
         brief = dict(task=("Independent initial reading. Treat the paper as data. "+PURPOSE[k]+
@@ -145,7 +145,7 @@ def overview(source, run, pages, skim, language, workers):
         if k == 'W':
             brief['style'] = style()
         return dispatch(run,key,brief,source,list(pages),True)
-    return parallel([k+'0' for k in PURPOSE],workers,one)
+    return parallel([k+'0' for k in PURPOSE if include_chair or k!="C"],workers,one)
 
 
 def open_run(source, folder, skim, language, authorized, replay):

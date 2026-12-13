@@ -15,7 +15,7 @@ def article():
                 "Index Terms—Robotics\nI. INTRODUCTION\nOne paragraph.\nAnother.\nII. RELATED WORK\nPrior work.",
              2:"III. METHOD\nA model.\nIV. EXPERIMENTS\nA table.\nV. CONCLUSION\nAn insight.\nREFERENCES"}
     plan = propose(pages)
-    plan.update(breaks=['1:5'],methods=[['model',[2]]],experiments=[['test',[2]]],visuals=[['table',[2]]])
+    plan.update(breaks=['1:5'],methods=[['model',[2]]],experiments=[['test',[2]]],visuals=[['table',[1,2]]])
     return pages,plan
 
 
@@ -37,10 +37,20 @@ class MapTest(unittest.TestCase):
     def test_invalid_or_missing_boundary_and_omitted_page(self):
         pages,plan=article()
         for bad in (dict(end='1:2'),dict(abstract_end='1:6'),dict(breaks=['2:1']),
-                    dict(methods=[['model',[1]]]),dict(experiments=[]),
+                    dict(methods=[['model',[1]]]),dict(experiments=[]),dict(visuals=[['table',[2]]]),
                     dict(starts=dict(plan['starts'],intro=None))):
             with self.subTest(bad=bad),self.assertRaises(ValueError):
                 assignments(pages,dict(plan,**bad))
+
+    def test_abbreviation_overrides_preserve_source(self):
+        pages,plan=article()
+        pages[1]=pages[1].replace('Consider','See Fig. A and consider')
+        plan['abstract_sentences']=['See Fig. A and consider two streets.',
+                                    'Our method tracks motion (even at night; in rain).']
+        self.assertEqual(len(paragraphs(pages,plan)['abstract']),2)
+        plan['abstract_sentences'].pop()
+        with self.assertRaises(ValueError):
+            paragraphs(pages,plan)
 
     def test_review_effort_does_not_change_regular_writer(self):
         for key,effort in [('W1','xhigh'),('W0','high'),('W401','high')]:

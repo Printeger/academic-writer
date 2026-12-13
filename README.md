@@ -1,10 +1,10 @@
 # Academic Writer
 
-**v0.8.0 · Scientific Editorial Studio**
+**v0.8.1 · Scientific Editorial Studio**
 
-[合作者审阅](skills/academic-writer/references/coauthor-review.md) · [GLIO3 验收设计](docs/v0.8.0-trial.md) · [GLIO3 实测](docs/glio3-v0.8.0-result.md)
+[深度审阅](skills/academic-writer/references/coauthor-review.md) · [验收约定](docs/v0.8.1-deep-review.md)
 
-先完成一份可通读的初稿，已有论文直接从指定版本开始。初读、架构、文笔、逻辑、结果、图表和来源七个视角独立审阅，通讯作者随后归纳分歧和修改顺序。彩色批注保留在原稿副本上，离线网页支持按角色筛选。明确只审阅时不修改正文。接受的意见按编号连接到实际改稿和复查。只改一句仍可直接处理。
+现有论文和完整初稿默认先通读，再按摘要、引言、相关工作、方法、实验、结论精读。文笔编辑逐句判断摘要，给出整篇摘要建议稿，其他段落记录保留或调整理由。结构与逻辑编辑跨章节复读，实验、图表和来源另做专项检查。通讯作者独读、综合、回读原稿。七色原生 PDF 批注和可筛选的离线网页独立交付，只审阅时不改稿。
 
 完整 PDF 交付使用 PyMuPDF，独立会话使用获授权的 AGY CLI。支持离线导入本地意见和回放。原研究数据和稿件不进入安装包。
 

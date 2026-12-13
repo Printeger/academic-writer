@@ -13,7 +13,7 @@ def main():
     p.add_argument('--language',default='简体中文')
     p.add_argument('--workers',type=int,default=4)
     p.add_argument('--preview-images',type=Path)
-    p.add_argument('--until',choices=['overview','read','final'],default='final')
+    p.add_argument('--until',choices=['overview','sections','read','final'],default='final')
     p.add_argument("--index",action="store_true",help="Offline page:line index and editable section template")
     p.add_argument('--plan',type=Path)
     mode = p.add_mutually_exclusive_group()

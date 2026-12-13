@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 · 2026-12-13 · Deep manuscript review
+
+- Add inspected chapter maps, prose decisions with an abstract alternative, topic-specific follow-ups, three chair readings and offline coverage inspection. Preserve earlier imports, replay and revision IDs.
+
 ## 0.8.0 · 2026-12-13 · Collaborative manuscript review
 
 - Add independent first impressions, six specialist perspectives, rendered page inspection, editable color-coded PDF comments, offline filtering, editorial synthesis, scoped chapter writing and targeted rechecks. Support local imports and resumable role records.

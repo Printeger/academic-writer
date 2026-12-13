@@ -22,6 +22,7 @@ background:white;box-shadow:0 3px 14px #142e4810}img{width:100%;display:block}
 figure a{position:absolute;background:var(--c);opacity:.31;mix-blend-mode:multiply}
 figure a.box{border:2px solid var(--c);opacity:.95;background:transparent}
 figure a:hover,figure a.focus{opacity:.95;outline:2px solid var(--c);background:transparent}
+article p, details p{white-space:pre-line}details q{display:block;white-space:pre-line}
 section{max-height:95vh;overflow:auto;padding-right:6px}article,details{padding:15px 19px;
 margin:0 0 12px;background:white;border-radius:6px;border-left:5px solid var(--c);
 overflow-wrap:anywhere;scroll-margin-top:130px}details{border:none}summary{cursor:pointer}
@@ -36,7 +37,11 @@ const all=s=>Array.from(document.querySelectorAll(s));
 function choose(btn){
  all('button[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));
  const k=btn.dataset.filter;
- all('[data-role]').forEach(x=>x.hidden=!!k && x.dataset.role!==k);
+ all('[data-role]').forEach(x=>x.hidden=k==='abstract' ? x.dataset.job!=='W1' : !!k && x.dataset.role!==k);
+ all('details[id]').forEach(d=>{
+  d.hidden=k==='abstract' ? d.id!=='abstract' : !!k && k!=='W';
+  if(k==='abstract' && d.id==='abstract') d.open=true;
+ });
  all('main').forEach(x=>x.hidden=!x.querySelector('article:not([hidden])'));
 }
 all('button[data-filter]').forEach(b=>b.onclick=()=>choose(b));
@@ -48,6 +53,31 @@ document.querySelector('#wide').onclick=()=>document.body.classList.toggle('wide
 </script></html>"""
 
 
+def prose_notes(record):
+    if not record.get("coverage"):
+        return []
+    groups = {}
+    for item in record["coverage"].values():
+        groups.setdefault(item["section"],[]).append(item)
+    names = {"abstract":"摘要","intro":"引言","related":"相关工作","method":"方法",
+             "experiment":"实验","conclusion":"结论"}
+    out = []
+    for key,title in names.items():
+        rows = sorted(groups.get(key,[]),key=lambda row:int(row["id"].split("_")[-1]))
+        out.append(f'<details id="{key}"><summary>{title} · 文笔判断 {len(rows)} 条</summary>')
+        if key=="abstract":
+            out.append('<h2>文笔编辑的完整建议稿 · 未改动原文</h2><p>'+escape(record['abstract'])+'</p>')
+        for row in rows:
+            d = row['decision']
+            out.append('<hr><b>'+escape(row['id']+' · '+d['action'])+'</b>　原稿页 '+
+                       escape(', '.join(map(str,row['pages'])))+'<q>'+escape(row['text'])+'</q><p>'+
+                       escape(d['why'])+'</p>')
+            if d['action']!='KEEP':
+                out.append('<p>'+escape(d['suggest'])+'</p><p lang="en">'+escape(d['replacement'])+'</p>')
+        out.append('</details>')
+    return out
+
+
 def render(source, record, items, pending, output):
     roles = {r["job"][0]:r for r in record["reviews"]}
     out = [HEAD, "<header><small>ACADEMIC WRITER　/　COLLABORATIVE REVIEW</small>",
@@ -55,6 +85,8 @@ def render(source, record, items, pending, output):
            f'{record["pages"]} 页　{len(record["comments"])} 条意见　{len(pending)} 处待定位',
            '　点击标记查看意见，按角色筛选。</header><nav>',
            '<button data-filter="" class="active">全部</button>']
+    if record.get("coverage"):
+        out.append('<button data-filter="abstract">摘要精读</button>')
     for k,r in roles.items():
         if not re.fullmatch("[A-Z]",k) or not re.fullmatch("[0-9A-F]{6}", r["color"]):
             raise ValueError("Unknown palette")
@@ -66,6 +98,7 @@ def render(source, record, items, pending, output):
         out.append('<div data-role="'+r["job"][0]+'"><b>'+escape(r["job"]+" · "+r["name"])
                    +'</b><p>'+escape(r["summary"])+'</p></div>')
     out.append('</details>')
+    out.extend(prose_notes(record))
     with pdf.open(source) as doc:
         for page in doc:
             rows = [r for r in items+pending if r["page"]==page.number+1]
@@ -80,7 +113,8 @@ def render(source, record, items, pending, output):
                 key = f'p{page.number+1}n{n}'
                 if not re.fullmatch("[A-Z][0-9]*-[0-9]+",r["id"]):
                     raise ValueError("Invalid review ID")
-                attr = f'data-role="{r["id"][0]}" style="--c:#{r["color"]};'
+                job = r["id"].split("-")[0]
+                attr = f'data-job="{job}" data-role="{r["id"][0]}" style="--c:#{r["color"]};'
                 for x,y,u,v in r.get("display",[]):
                     w,h = page.rect.width/100,page.rect.height/100
                     cls = "box" if r["region"] else ""

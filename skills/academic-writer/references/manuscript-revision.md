@@ -1,4 +1,4 @@
-# Revising an existing paper · 0.8.0
+# Revising an existing paper · 0.8.1
 
 Read the paper as its coauthor. Identify the strongest idea already in it and which passages let readers discover that idea. Retain good sentences. Show the proposed writing itself. The researcher chooses the research direction and scope. Keep scientific audits, extra experiments and referee panels out of writing assignments.
 
