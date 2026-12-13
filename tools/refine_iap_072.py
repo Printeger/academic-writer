@@ -41,6 +41,8 @@ def edition(art):
     script=original.read_text()
     script=script[:script.index("def aircraft(")]+DRONE+script[script.index("def north_arrow("):]
     for old,new in [
+        ("covariance(ax, *t(u, 165), z=7)", "covariance(ax, *t(u, 165), scale=0.82, z=7)"),
+        ('65.5, 398.0, "Reflected"', '63.5, 400.0, "Reflected"'),
         ("Matched covariance","Matched variances"),
         ("with matched covariance","with matched variances"),
         ("Conceptual schematic (not literal experimental geometry)", "Schematic of the mirrored layouts"),

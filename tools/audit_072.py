@@ -73,6 +73,11 @@ def audit(previous,root,repo,export=None):
         record=load(art/(name+".json"))
         unique(record["session"])
         costs[name]=round(record["seconds"],1)
+    proof=root/"proof"
+    inspect(proof,[proof/"earlier/paper/page.png"],(art/"brief.txt").read_text(),False,True)
+    feedback=load(proof/"inspect.json")
+    unique(feedback["session"])
+    costs["proof"]=round(feedback["seconds"],1)
     final=art/"final"
     if artifacts(final,True)!=load(final/"manifest.json") or verify_csv(repo,final)!=6:
         raise ValueError("Check the final artwork")
