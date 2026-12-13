@@ -47,6 +47,12 @@ class DeepPanel(unittest.TestCase):
             with self.subTest(key=key),self.assertRaises((KeyError,ValueError)):
                 review_data('W1',self.job,json.dumps(x))
 
+    def test_wrong_sentence_on_same_page(self):
+        x=response()
+        x['judgments']['U1_2']['quote']='Consider two streets.'
+        with self.assertRaisesRegex(ValueError,'does not belong'):
+            review_data('W1',self.job,json.dumps(x))
+
     def test_repair_and_duplicate_session(self):
         replies=[dict(text='{}',session='i'),dict(text=json.dumps(response()),session='j')]
         with patch('deep_panel.dispatch',side_effect=replies) as d:
