@@ -85,6 +85,12 @@ class Revision(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.apply({"first":r"See \ref{eq:x}\input{unknown}"})
 
+    def test_tex_ranges_retain_signs_and_percent_units(self):
+        inv=checker.inventory(r"0.80--1.87 m, -3---1 m, 40.3\%")
+        self.assertEqual(dict(inv["numbers"]),{"0.80":1,"1.87":1,"-3":1,"-1":1,"40.3":1})
+        self.assertIn("40.3 %",inv["measurements"])
+        self.assertIn("-1 m",inv["measurements"])
+
     def test_multiline_formula_and_macro_protection(self):
         self.assertEqual(patch.protected("$a+\nb$"),patch.protected("$a+b$"))
         self.assertNotEqual(patch.protected(r"$\B T$"),patch.protected(r"$\BT$"))

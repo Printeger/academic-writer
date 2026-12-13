@@ -103,13 +103,20 @@ def clean_doi(value):
     return value.lower()
 
 
+def quantity_prose(text):
+    # In manuscript prose the TeX range 0.8--1.87 has two positive endpoints.
+    # Keep explicit signs, including the negative end of a range such as -3---1.
+    text = re.sub(r"(?<=\d)--(?=-?\d)", "–", text)
+    return text.replace(r"\%", "%")
+
+
 def inventory(text):
     citations = []
     for match in TEX_CITE.finditer(text):
         citations.extend(key.strip() for key in match.group(1).split(",") if key.strip())
     citations.extend(match.group(1).rstrip(".:,;") for match in PANDOC_CITE.finditer(text))
     # Mask identifiers before extracting quantities: DOI digits are not measurements.
-    quantity_text = DOI.sub(" ", text)
+    quantity_text = DOI.sub(" ", quantity_prose(text))
     quantity_text = TEX_CITE.sub(" ", quantity_text)
     quantity_text = PANDOC_CITE.sub(" ", quantity_text)
     measurements = list(MEASUREMENT.finditer(quantity_text))
@@ -144,7 +151,7 @@ def associations(text):
     """Pair local clause context with its quantities. Reordered clauses compare equal."""
     result = Counter()
     for clause in re.split(r"(?<=[.!?])\s+|[。！？；;]|\n\s*\n", text):
-        clause = DOI.sub("", TEX_CITE.sub("", clause))
+        clause = DOI.sub("", TEX_CITE.sub("", quantity_prose(clause)))
         values = tuple(m.group() for m in NUMBER.finditer(clause))
         if values:
             context = " ".join(NUMBER.sub("#", clause).split())
