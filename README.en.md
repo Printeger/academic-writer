@@ -4,7 +4,7 @@
 
 Revisions now include clean and word-level blue editions by default. For trusted LaTeX, the second PDF includes editable comments explaining each change in place. Retained words stay black.
 
-[Revise an existing manuscript](skills/academic-writer/references/manuscript-revision.md) · [GLIO3 trial](docs/v0.7.3-trial.md) · [Results](docs/glio3-v0.7.3-result.md)
+[Revise an existing manuscript](skills/academic-writer/references/manuscript-revision.md) · [GLIO3 trial](docs/v0.7.4-trial.md) · [Results](docs/glio3-v0.7.4-result.md)
 
 Request focused changes to a chapter or revise connected passages across the paper. Keep the original intact and inspect the new source, side-by-side comparison and patch. Apply local edits offline or commission the writing team for a substantive revision.
 

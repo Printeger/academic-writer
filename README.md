@@ -4,7 +4,7 @@
 
 修改已有论文时，默认同时交付干净版和逐词标蓝版。可信 LaTeX 稿件会生成两份 PDF。打开审阅版的批注面板，即可看到每处改动的具体理由。保留的文字仍为黑色。
 
-[已有论文改稿](skills/academic-writer/references/manuscript-revision.md) · [GLIO3 验收设计](docs/v0.7.3-trial.md) · [实测结果](docs/glio3-v0.7.3-result.md)
+[已有论文改稿](skills/academic-writer/references/manuscript-revision.md) · [GLIO3 验收设计](docs/v0.7.4-trial.md) · [实测结果](docs/glio3-v0.7.4-result.md)
 
 可以直接说“用原稿重写引言和方法开头，把图 1 的信息流讲清楚。保留公式和实验表，交付新稿与逐段对照”。只改一句时直接编辑。深度改稿由原作者代理人梳理原意，创作总监和三位作者示范改法，通讯作者统稿。可完全离线应用本地修改，或按授权调用写作团队。
 
