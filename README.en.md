@@ -2,7 +2,7 @@
 
 **v0.8.0 · Scientific Editorial Studio**
 
-[Coauthor readings](skills/academic-writer/references/coauthor-review.md) · [GLIO3 trial](docs/v0.8.0-trial.md)
+[Coauthor readings](skills/academic-writer/references/coauthor-review.md) · [GLIO3 trial](docs/v0.8.0-trial.md) · [GLIO3 results](docs/glio3-v0.8.0-result.md)
 
 Start with a completed draft. Seven perspectives independently read the draft before the corresponding author synthesizes their advice. Inspect native colored comments on a PDF copy or filter the offline companion by reviewer. Review alone leaves the manuscript untouched. Connect adopted IDs to edits and reread affected passages. Local polishing stays direct.
 
