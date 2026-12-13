@@ -119,12 +119,25 @@ def apply(root, paper, edits, moves, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("root", "spec", "edition", "output"):
-        parser.add_argument(name, type=Path)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("spec", type=Path)
+    parser.add_argument("edition", type=Path, nargs="?")
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--local", action="store_true",
+                        help="Use a complete local replacement map without role records")
     parser.add_argument("--edits", type=Path, help="Explicit local corrections to the handoff")
     args = parser.parse_args()
     spec = load(args.spec)
     paper = freeze(args.root, spec)
+    if args.local:
+        if args.edition or not args.edits:
+            parser.error("Use ROOT SPEC OUTPUT --local --edits FILE without a run directory")
+        apply(args.root, paper, load(args.edits), spec.get("moves", {}), args.output)
+        return
+    if not args.edition or not (args.edition/"handoff.json").is_file():
+        parser.error("Complete the writing handoff or use ROOT SPEC OUTPUT --local --edits FILE")
+    if args.output.resolve().is_relative_to(args.edition.resolve()):
+        parser.error("Keep output outside the run")
     if paper != load(args.edition/"edition.json"):
         parser.error("Source or scope changed. Use the correct original.")
     text = load(args.edition/"handoff.json")["revised"]

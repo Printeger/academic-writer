@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.3 · 2026-12-13 · Revision of existing manuscripts
+
+- Add author stewardship, creative alternatives, chapter assignment and continuity and source checks. Keep scientific review separate.
+- Preview inputs and recipients offline, apply local or routed edits to a new tree and provide a patch and comparison. Compare literal LaTeX inputs and inspect quantities in context.
+
 ## 0.7.2 · 2026-12-13 · Author-led writing and illustration
 
 - Carry intent and mentoring advice into revision. The default abstract writer no longer summons referees. Check only citations and concrete factual discrepancies. Support work in progress.

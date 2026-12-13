@@ -4,8 +4,8 @@ from collections import defaultdict
 from pathlib import Path
 import re
 
-from author_calls import Sessions, digest, encode, load, save
-from authorship import parallel, unpack
+from author_calls import Sessions, encode, load, save
+from authorship import parallel
 
 WRITERS = ("discovery_author", "invention_author", "narrative_author")
 ACTIONS = {"KEEP", "REFINE", "REWRITE", "MOVE", "MERGE", "INSERT"}
@@ -20,7 +20,7 @@ def freeze(root, spec):
     for name, bounds in spec["read"].items():
         path = root / name
         if (path.resolve(strict=True) != path or not path.is_relative_to(root)
-                or Path(name).is_absolute() or path.suffix not in {".tex", ".md", ".txt"}):
+                or Path(name).is_absolute() or Path(name).as_posix() != name or path.suffix not in {".tex", ".md", ".txt"}):
             raise ValueError("Use local manuscript paths")
         lines = path.read_text(encoding="utf8").splitlines()
         start, end = bounds or [1, len(lines)]
@@ -33,6 +33,8 @@ def freeze(root, spec):
         if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]*", key):
             raise ValueError("Invalid target ID")
         name, start, end, writer, action = row
+        if name not in files:
+            raise ValueError("Target missing from reading list")
         lines, lo, hi = files[name]
         if writer not in WRITERS or action not in ACTIONS:
             raise ValueError("Invalid author or action")
@@ -44,8 +46,17 @@ def freeze(root, spec):
         used.update(marks)
         targets[key] = dict(file=name, start=start, end=end, writer=writer, action=action,
                             original="\n".join(lines[start-1:end]))
-    return dict(goal=spec["goal"], decisions=spec.get("decisions", []),
-                manuscript=context, targets=targets)
+    paper = dict(goal=spec["goal"], decisions=spec.get("decisions", []),
+                 manuscript=context, targets=targets)
+    moves = spec.get("moves", {})
+    if set(moves) != {k for k,v in targets.items() if v["action"] == "MOVE"}:
+        raise ValueError("Specify a destination for every MOVE")
+    if moves:
+        for destination in moves.values():
+            if targets.get(destination, {}).get("action") != "KEEP":
+                raise ValueError("Use a fixed anchor for moves")
+        paper["moves"] = moves
+    return paper
 
 
 def bind(run, name, value):
@@ -152,6 +163,36 @@ def continue_revision(run, paper, intent, ideas, args):
     bind(run, "handoff", dict(revised=text, notes=notes))
 
 
+def preview(paper, args):
+    """Inventory caller-supplied inputs and recipients before any model calls."""
+    from author_calls import SKILL
+    roles = load(SKILL/"assets/roles.json")["roles"]
+    writers = sorted({v["writer"] for v in paper["targets"].values()
+                      if v["action"] not in ("KEEP", "MOVE")})
+    stages = [
+        ("read", ["author_steward"], ["paper"]),
+        ("ideas", ["creative_director", *WRITERS], ["paper", "steward memo"]),
+        ("plan", ["corresponding_author"], ["paper", "memo", "ideas", "visual_note"]),
+        ("write", writers, ["goal", "decisions", "manuscript", "assigned targets",
+                            "memo", "plan", "visual_note"]),
+        ("finish", ["corresponding_author", "source_scholar"],
+         ["manuscript", "targets", "revised passages including edits"]),
+    ]
+    result = {"dispatch":False, "paper":paper, "recipients":[]}
+    for stage, names, inputs in stages:
+        for name in names:
+            route = roles[name]
+            result["recipients"].append(dict(stage=stage, role=name, inputs=inputs,
+                                             model=route["model"], effort=route["effort"]))
+        if stage == "plan":
+            result["visual_note"] = args.visual_note.read_text(encoding="utf8") if args.visual_note else ""
+        if stage == "finish":
+            result["edits"] = load(args.edits) if args.edits else {}
+        if stage == args.until:
+            break
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -166,7 +207,7 @@ def main():
     args = parser.parse_args()
     paper = freeze(args.root, load(args.spec))
     if not args.authorized and not args.replay:
-        print(encode(paper))
+        print(encode(preview(paper, args)))
         return
     if args.edition.resolve().is_relative_to(args.root.resolve()):
         parser.error("Keep the edition outside the manuscript")

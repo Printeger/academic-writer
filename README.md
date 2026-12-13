@@ -1,6 +1,12 @@
 # Academic Writer
 
-**v0.7.2 · Scientific Editorial Studio**
+**v0.7.3 · Scientific Editorial Studio**
+
+[已有论文改稿](skills/academic-writer/references/manuscript-revision.md) · [GLIO3 验收设计](docs/v0.7.3-trial.md)
+
+可以直接说“用原稿重写引言和方法开头，把图 1 的信息流讲清楚。保留公式和实验表，交付新稿与逐段对照”。只改一句时直接编辑。深度改稿由原作者代理人梳理原意，创作总监和三位作者示范改法，通讯作者统稿。可完全离线应用本地修改，或按授权调用写作团队。
+
+## v0.7.2 · 摘要与插图
 
 新版默认由三位作者独立构思，通讯作者帮助入选作者写清贡献。支持实验待补稿、引用与虚构描述校对，以及从论文范图到 Codex 制图的工作流。
 

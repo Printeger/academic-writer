@@ -29,7 +29,8 @@ class Revision(unittest.TestCase):
                                   "last":["results.tex",3,3,"narrative_author","KEEP"]})
 
     def apply(self, edits, moves=None):
-        patch.apply(self.src, revise.freeze(self.src,self.spec), edits, moves or {}, self.out)
+        spec = dict(self.spec, moves=moves or {})
+        patch.apply(self.src, revise.freeze(self.src,spec), edits, moves or {}, self.out)
 
     def test_local_diff_and_preservation(self):
         self.apply({"first":"A took 8 ms."})
@@ -90,6 +91,34 @@ class Revision(unittest.TestCase):
         self.apply({"addition":"Intro."},{"first":"last"})
         self.assertEqual((self.out/"manuscript/results.tex").read_text(),
                          "Intro.\nMethod B took 3 ms.\nMethod A took 8 ms.\nClosing.\n")
+
+    def test_cli_offline_inputs_and_local_handoff(self):
+        import subprocess
+        spec, note, edits, run = [self.root/name for name in ("scope.json","note","edits.json","private")]
+        spec.write_text(json.dumps(self.spec))
+        note.write_text("Figure note")
+        edits.write_text(json.dumps(dict(first="Our method took 8 ms.")))
+        def call(script, *args):
+            return subprocess.check_output([sys.executable,"-B",SKILL/"scripts"/script,
+                                            self.src,spec,*args], text=True)
+        report = json.loads(call("revise.py",run,"--visual-note",note,"--edits",edits))
+        self.assertFalse(report["dispatch"])
+        self.assertFalse(run.exists())
+        self.assertEqual(report["visual_note"],note.read_text())
+        self.assertEqual(report["edits"],json.loads(edits.read_text()))
+        self.assertEqual([r["role"] for r in report["recipients"] if r["stage"]=="write"],
+                         ["discovery_author"])
+        self.assertFalse({"scientist","skeptic","author_skeptic"} &
+                         {r["role"] for r in report["recipients"]})
+        call("revision_patch.py",self.out,"--local","--edits",edits)
+        self.assertTrue((self.out/"manuscript/results.tex").read_text().startswith("Our method"))
+        self.assertFalse(run.exists())
+
+    def test_invalid_move_does_not_start_work(self):
+        self.spec["targets"]["first"][4]="MOVE"
+        for moves in ({},{"first":"first"},{"first":"wrong"}):
+            with self.assertRaises(ValueError):
+                revise.freeze(self.src,dict(self.spec,moves=moves))
 
     def test_merge(self):
         self.spec["targets"]["first"][2] = 2
