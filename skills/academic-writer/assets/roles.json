@@ -239,6 +239,8 @@
       "studio": true
     },
     "narrative_author": {
+      "prose": {"model": "gemini-4-neon-high", "effort": "high", "instructions": "Read as a senior academic prose editor. Preserve the author’s voice and write concrete alternatives."},
+      "abstract": {"model": "gemini-4-neon-xhigh", "effort": "xhigh", "instructions": "Read the abstract as a senior research author. Make the discovery memorable while preserving its evidence."},
       "provider": "gemini",
       "model": "gemini-4-neon-medium",
       "effort": "medium",

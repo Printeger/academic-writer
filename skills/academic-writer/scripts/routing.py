@@ -44,7 +44,7 @@ def request(role, mode, model, brief):
     if not isinstance(role, str) or role not in config["roles"]:
         raise ValueError("unknown Academic Writer role")
     spec = config["roles"][role]
-    if mode != "main" and (mode not in ("deep", "copyedit") or mode not in spec):
+    if mode != "main" and (mode not in ("deep", "copyedit", "prose", "abstract") or mode not in spec):
         raise ValueError("unsupported pass for this role")
     if model is not None and not _identifier(model):
         raise ValueError("invalid route model")
