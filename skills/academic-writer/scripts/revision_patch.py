@@ -29,10 +29,31 @@ def resolve_edits(paper, drafts, overrides):
     return edits
 
 
+def equations(text):
+    """Read brace-balanced equation blocks without evaluating manuscript macros."""
+    for match in re.finditer(r"\\eqblock\s*\{[^{}]*\}\s*\{", text):
+        depth = 1
+        for pos in range(match.end(),len(text)):
+            if text[pos] not in "{}" or text[pos-1] == "\\":
+                continue
+            depth += 1 if text[pos]=="{" else -1
+            if depth == 0:
+                yield text[match.start():pos+1]
+                break
+        else:
+            raise ValueError("Include a complete equation block in the editable range")
+
+
 def protected(text):
+    # A TeX control word ends at whitespace. Joining it to a following letter
+    # would incorrectly treat a changed macro as a line wrap.
     tokens = [m.group() for pattern in (STRUCTURE, TEX_CITE, MATH, DANGEROUS)
               for m in pattern.finditer(text)]
-    return Counter(re.sub(r"\s+", "", value) for value in tokens)
+    tokens.extend(equations(text))
+    def normalize(token):
+        token = re.sub(r"(\\[a-zA-Z]+)\s+(?=[a-zA-Z])", r"\1"+"\x00", token)
+        return re.sub(r"\s+", "", token)
+    return Counter(normalize(value) for value in tokens)
 
 
 def apply(root, paper, edits, moves, output):

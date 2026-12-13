@@ -58,7 +58,7 @@ MEASUREMENT = re.compile(
 UNIT_LABEL = re.compile(r"[\[(]\s*(" + UNITS + r")\s*[\])]", re.IGNORECASE)
 MATH = re.compile(
     r"\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|"
-    r"(?<![\\$])\$(?!\$)[^$\n]+?(?<!\\)\$(?!\$)|"
+    r"(?<![\\$])\$(?!\$)[^$]+?(?<!\\)\$(?!\$)|"
     r"\\begin\{(?:equation\*?|align\*?|gather\*?|multline\*?)\}[\s\S]*?"
     r"\\end\{(?:equation\*?|align\*?|gather\*?|multline\*?)\}"
 )

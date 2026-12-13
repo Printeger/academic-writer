@@ -85,6 +85,14 @@ class Revision(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.apply({"first":r"See \ref{eq:x}\input{unknown}"})
 
+    def test_multiline_formula_and_macro_protection(self):
+        self.assertEqual(patch.protected("$a+\nb$"),patch.protected("$a+b$"))
+        self.assertNotEqual(patch.protected(r"$\B T$"),patch.protected(r"$\BT$"))
+        self.assertNotEqual(patch.protected(r"\eqblock{1}{x_{12}=3}"),
+                            patch.protected(r"\eqblock{1}{x_{12}=4}"))
+        with self.assertRaises(ValueError):
+            patch.protected(r"\eqblock{1}{x_{12}=3")
+
     def test_insert_and_move(self):
         self.spec["targets"]["first"][4] = "MOVE"
         self.spec["targets"]["addition"] = ["results.tex",2,2,"narrative_author","INSERT"]
