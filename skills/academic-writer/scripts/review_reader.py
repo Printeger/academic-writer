@@ -36,8 +36,8 @@ JS = """<script>
 const all=s=>Array.from(document.querySelectorAll(s));
 function choose(btn){
  all('button[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));
- const k=btn.dataset.filter;
- all('[data-role]').forEach(x=>x.hidden=k==='abstract' ? x.dataset.job!=='W1' : !!k && x.dataset.role!==k);
+ const k=btn.getAttribute('data-filter');
+ all('[data-role]').forEach(x=>x.hidden=k==='abstract' ? x.getAttribute('data-job')!=='W1' : !!k && x.getAttribute('data-role')!==k);
  all('details[id]').forEach(d=>{
   d.hidden=k==='abstract' ? d.id!=='abstract' : !!k && k!=='W';
   if(k==='abstract' && d.id==='abstract') d.open=true;
@@ -66,7 +66,7 @@ def prose_notes(record):
         rows = sorted(groups.get(key,[]),key=lambda row:int(row["id"].split("_")[-1]))
         out.append(f'<details id="{key}"><summary>{title} · 文笔判断 {len(rows)} 条</summary>')
         if key=="abstract":
-            out.append('<h2>文笔编辑的完整建议稿 · 未改动原文</h2><p>'+escape(record['abstract'])+'</p>')
+            out.append('<h2>文笔编辑初稿 · 未改动原文，数字和比较范围请对照通讯作者回读意见</h2><p>'+escape(record['abstract'])+'</p>')
         for row in rows:
             d = row['decision']
             out.append('<hr><b>'+escape(row['id']+' · '+d['action'])+'</b>　原稿页 '+
