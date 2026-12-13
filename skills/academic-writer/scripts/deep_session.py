@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import tempfile
+import json
 import subprocess
 import time
 
@@ -23,6 +24,7 @@ PURPOSE = {
 
 
 def route(key):
+    key = key.split('_')[0]
     role = 'corresponding_author' if key[0] == 'C' else ROLES[key[0]][0]
     mode = ('abstract' if key == 'W1' else 'prose') if key.startswith('W') else 'main'
     spec = illustrate.route(role)
@@ -31,7 +33,7 @@ def route(key):
 
 class DeepSessions(ReviewSessions):
     def model_for(self, key, role, spec):
-        return route(key.split('_')[0])[2]
+        return route(key)[2]
 
 
 def style():
@@ -76,20 +78,41 @@ def images(source, dest, pages, overview=False):
 
 
 def dispatch(run, key, brief, source=None, pages=None, overview=False):
-    # Only retry an explicit preflight EOF. Never retry uncertain or billable turns.
-    for attempt in range(3):
-        try:
-            return _dispatch(run,key,brief,source,pages,overview)
-        except subprocess.CalledProcessError as exc:
-            output = exc.stdout or ""
-            if key.startswith("V"):
-                logs = list(run.root.glob(key+"-*/events.jsonl"))
-                if logs:
-                    output = max(logs,key=lambda p:p.stat().st_mtime_ns).read_text()
-            if attempt == 2 or "Eligibility check failed" not in output or "EOF" not in output or '"num_turns":0' not in output:
-                raise
-            print(key,"preflight EOF, no turn, retry",attempt+1,flush=True)
-            time.sleep((attempt+1)*5)
+    # A visual assignment has no Sessions lock. Cover its retries too.
+    lock = run.root/'active'/('visual-'+key)
+    visual = key.startswith('V') and run.authorized
+    if visual:
+        lock.parent.mkdir(exist_ok=True)
+        lock.mkdir()
+    try:
+        for attempt in range(3):
+            try:
+                return _dispatch(run,key,brief,source,pages,overview)
+            except subprocess.CalledProcessError as exc:
+                output = exc.stdout or ""
+                if visual:
+                    logs = list(run.root.glob(key+"-*/events.jsonl"))
+                    if logs:
+                        output = max(logs,key=lambda p:p.stat().st_mtime_ns).read_text()
+                if attempt == 2 or not preflight_eof(output):
+                    raise
+                print(key,"preflight EOF, no turn, retry",attempt+1,flush=True)
+                time.sleep((attempt+1)*5)
+    finally:
+        if visual:
+            lock.rmdir()
+
+
+def preflight_eof(output):
+    """An explicit zero-turn result only. Never infer a safe retry from generated text."""
+    try:
+        event = json.loads(output.strip().splitlines()[-1])
+        result = event["result"]
+        return (event["event"]=="result" and result["status"]=="ERROR" and
+                not result["conversation_id"] and result["num_turns"]==0 and
+                result["error"].startswith("Eligibility check failed") and "EOF" in result["error"])
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError):
+        return False
 
 
 def _dispatch(run, key, brief, source=None, pages=None, overview=False):
