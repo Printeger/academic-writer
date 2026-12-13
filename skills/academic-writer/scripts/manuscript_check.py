@@ -18,7 +18,7 @@ SUPPORTED = {".md", ".txt", ".tex"}
 MAX_BYTES = 10 * 1024 * 1024
 LIMITS = [
     "Signals are limited lexical heuristics, not proof of an error or validation of meaning, statistics, or authorship.",
-    "Multiset comparison does not bind a number, unit, citation, or negation to a particular claim. Swapping equal tokens between claims can go undetected.",
+    "Multiset counts alone miss swapped values. Clause comparisons flag possible reassignment of numbers. Rephrasing can trigger them. Meaning, attribution and scientific equivalence require reading the passages.",
     "Citation keys and DOI strings are extracted only; existence, metadata, retraction status, and support for a claim are not verified.",
     "Formula comparison checks text, not mathematical equivalence. TeX macros, comments, code, and complex citation syntax may produce misses or false positives.",
     "Unit detection is limited to known symbols next to values or inside parenthesized/bracketed labels; free-form unit descriptions may be missed.",
@@ -140,7 +140,51 @@ def location(text, match):
     }
 
 
+def associations(text):
+    """Pair local clause context with its quantities. Reordered clauses compare equal."""
+    result = Counter()
+    for clause in re.split(r"(?<=[.!?])\s+|[。！？；;]|\n\s*\n", text):
+        clause = DOI.sub("", TEX_CITE.sub("", clause))
+        values = tuple(m.group() for m in NUMBER.finditer(clause))
+        if values:
+            context = " ".join(NUMBER.sub("#", clause).split())
+            result[(context, values)] += 1
+    return result
+
+
+def related(entry):
+    if entry.suffix.lower() != ".tex":
+        return {}
+    import prose_lint
+    errors = []
+    files = {str(p.relative_to(entry.parent)): p
+             for p, _, _, _ in prose_lint.sources(entry, errors) if p != entry}
+    if errors:
+        raise ValueError("Unresolved manuscript inputs: " + " / ".join(errors))
+    return files
+
+
 def check(candidate, original=None):
+    report = check_file(candidate, original)
+    if original:
+        paths = related(Path(candidate).expanduser().resolve())
+        earlier = related(Path(original).expanduser().resolve())
+        if paths or earlier:
+            report["includes"] = sorted(paths)
+        for name in sorted(paths.keys() | earlier.keys()):
+            if name not in earlier or name not in paths:
+                report["signals"].append(dict(code="changed_include", file=name,
+                    message="Included source added" if name in paths else "Included source removed"))
+                continue
+            child = check_file(paths[name], earlier[name])
+            if child["candidate"]["sha256"] != child["original"]["sha256"]:
+                report["signals"].extend(dict(s, file=name) for s in child["signals"])
+        if report["signals"]:
+            report["status"] = "review_signals"
+    return report
+
+
+def check_file(candidate, original=None):
     path, text, digest = read_text(candidate)
     current = inventory(text)
     signals = []
@@ -153,6 +197,15 @@ def check(candidate, original=None):
         original_path, original_text, original_digest = read_text(original)
         previous = {"path": str(original_path), "sha256": original_digest}
         original_inventory = inventory(original_text)
+        if current["numbers"] == original_inventory["numbers"] and current["numbers"]:
+            before, after = associations(original_text), associations(text)
+            if before != after:
+                def examples(diff):
+                    return [dict(context=key[:200], values=values[:20])
+                            for key, values in list(diff)[:5]]
+                signals.append(dict(code="changed_quantity_context",
+                    message="Same numbers, changed clauses or order. Check which result belongs to which method.",
+                    before=examples(before-after), after=examples(after-before)))
         for category in current:
             removed = original_inventory[category] - current[category]
             added = current[category] - original_inventory[category]
@@ -177,7 +230,7 @@ def check(candidate, original=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("text", help="Candidate UTF-8 .md, .txt, or .tex file (never modified)")
-    parser.add_argument("--compare", metavar="ORIGINAL", help="Compare candidate token multisets with the original file")
+    parser.add_argument("--compare", metavar="ORIGINAL", help="Compare quantities and protected tokens, including literal TeX inputs")
     parser.add_argument("--json", action="store_true", help="Emit a machine-readable report")
     args = parser.parse_args(argv)
     try:
