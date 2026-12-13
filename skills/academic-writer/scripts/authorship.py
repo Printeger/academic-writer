@@ -209,7 +209,7 @@ def finish(run, data, name, text, role, decision, lesson=None):
     return result
 
 
-def main():
+def legacy_main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("material", type=Path)
     parser.add_argument("directory", type=Path)
@@ -282,6 +282,17 @@ def retell(run, data, name="paper", role="storyteller"):
                   question=data["question"], claim_conditions=data["claim_conditions"],
                   choice={k: card[k] for k in fields})
     return run.call(name + "-retold", role, encode(packet))
+
+
+def main():
+    import sys
+    if "--legacy" in sys.argv or "--retell" in sys.argv:
+        if "--legacy" in sys.argv:
+            sys.argv.remove("--legacy")
+        legacy_main()
+    else:
+        from collaborate import main as write
+        write()
 
 
 if __name__ == "__main__":
