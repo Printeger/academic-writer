@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.2 · 2026-12-13 · Author-led writing and illustration
+
+- Carry intent and mentoring advice into revision. The default abstract writer no longer summons referees. Check only citations and concrete factual discrepancies. Support work in progress.
+- Add actual image inspection, Codex plot generation, versioned figure outputs and local rendering from inspected source. Keep 0.7.1 replay and opt-in legacy behavior.
+
 ## 0.7.1 · 2026-12-13 · Abstract authorship
 
 - Introduce three independently routed authors, anonymous editorial selection, a masked exemplar exercise, claim-level review, author revision and a final check against the manuscript.

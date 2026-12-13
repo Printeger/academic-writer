@@ -29,9 +29,9 @@ Use a fixed question when the author has locked it. The full source should make 
 Run inside the skill directory. Use an empty private directory on the project data volume. The default previews the visible materials locally. Inspect the routes in [role settings](../assets/roles.json) and authenticated CLI availability. Live execution shares the relevant manuscript material with both providers. Use only within the user's authorization. Preserve the same arguments to resume with the same assignments.
 
 ~~~sh
-python3 scripts/authorship.py material.json private-run
-python3 scripts/authorship.py material.json private-run --practice example.json --authorized
-python3 scripts/authorship.py material.json private-run --practice example.json --replay
+python3 scripts/authorship.py --legacy material.json private-run
+python3 scripts/authorship.py --legacy material.json private-run --practice example.json --authorized
+python3 scripts/authorship.py --legacy material.json private-run --practice example.json --replay
 ~~~
 
 For supervised reading, provide an optional example file with an array of inspected title-free result passages in `excerpts`, and an `original` object with `source` and `text` for the published abstract. The Scholar predicts a lead and comparison before the reveal. Only the lesson and its exception enter revision. Never train on the test manuscript. Omit this option when no appropriate text is available. Do not report reading the paper from a title or metadata.
@@ -58,9 +58,9 @@ Case learning uses an external folder of actual human decisions. Record one JSON
 
 ~~~sh
 python3 scripts/author_cases.py cases decision.json --confirmed
-python3 scripts/authorship.py material.json new-run --cases cases robotics scope --authorized
+python3 scripts/authorship.py --legacy material.json new-run --cases cases robotics scope --authorized
 ~~~
 
 Only exact genre and issue matches enter revision. Reuse transfers the matching passages to the author model. Keep the decisions private. No model weights change.
 
-For a separate diagnostic, `python3 scripts/authorship.py material.json probe-run --retell --authorized` asks Storyteller to pick one test and compose from the selected notes in isolation. Its evidence card may itself be wrong. Compare with the source and do not deliver a blocked text. Never count this extra attempt as a registered winner.
+For a separate diagnostic, `python3 scripts/authorship.py --legacy material.json probe-run --retell --authorized` asks Storyteller to pick one test and compose from the selected notes in isolation. Its evidence card may itself be wrong. Compare with the source and do not deliver a blocked text. Never count this extra attempt as a registered winner.

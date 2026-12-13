@@ -1,6 +1,10 @@
 # Academic Writer
 
-**v0.7.1 · Scientific Editorial Studio**
+**v0.7.2 · Scientific Editorial Studio**
+
+Three authors draft independently. A corresponding author helps one writer finish. Planned studies, light source checking and Codex figure production are supported.
+
+[Writing](skills/academic-writer/references/collaborative-writing.md) · [Figures](skills/academic-writer/references/figure-production.md)
 
 [中文说明](README.md) · [Design](docs/design.md) · [Lessons into practice](docs/usage-lessons.md) · [Scientific narrative](docs/scientific-narrative.md) · [Paper corpus](docs/corpus-sources.md) · [Validation](docs/validation.md) · [Changelog](CHANGELOG.md)
 
@@ -10,7 +14,7 @@ Academic Writer integrates Academic Humanizer v0.1.0 into manuscript planning, d
 
 For an original abstract, ask three authors to frame the paper independently or give them a fixed question. The chief chooses anonymously. Scientific reviewers flag material errors and the selected role revises. Keep repositioning proposals separate from the original manuscript. Local edits and legacy projects retain their existing routes. See the [experimental guide](skills/academic-writer/references/authorship.md) and [IAP trial design](docs/v0.7.1-trial.md) · [IAP results](docs/iap-v0.7.1-result.md).
 
-## The four loops
+## The four loops for legacy full projects
 
 Study real papers and choose a defensible story. Design the argument, figures and experiments together. Compose one chapter at a time, drawing on section-level exemplars. A fresh Architect reads the actual paragraph sequence before comparing it to the plan. After substantive reviews, send clean text to a new Editor medium session for literary criticism. Editor high makes the final decisions. Check both overstated and understated claims.
 

@@ -1,6 +1,10 @@
 # Academic Writer
 
-**v0.7.1 · Scientific Editorial Studio**
+**v0.7.2 · Scientific Editorial Studio**
+
+新版默认由三位作者独立构思，通讯作者帮助入选作者写清贡献。支持实验待补稿、引用与虚构描述校对，以及从论文范图到 Codex 制图的工作流。
+
+[Writing](skills/academic-writer/references/collaborative-writing.md) · [Figures](skills/academic-writer/references/figure-production.md)
 
 一篇论文最值得让同行记住什么？先用证据选定答案，再安排每一节、每张图和每个关键句。
 
@@ -14,7 +18,7 @@ Academic Writer 将 Academic Humanizer v0.1.0 的表达修订能力融入论文�
 
 [使用与模型分工](skills/academic-writer/references/authorship.md) · [IAP 比较设计](docs/v0.7.1-trial.md) · [独立探索](docs/v0.7.1-exploration.md) · [试验结果](docs/iap-v0.7.1-result.md)。这是实验性摘要流程，尚未确立跨论文优势。
 
-## 新版怎么用
+## 旧版全文项目的工作流程
 
 ```text
 $academic-writer
@@ -45,7 +49,7 @@ $academic-writer
 
 **主编兼任 Humanizer。** 起草就要写清同行为什么值得读下去，末轮再从干净稿复读。审查同时找夸大和埋没贡献的地方。以[虚构短文](tests/scientific_narrative_cases/observed/v0.5.0/manuscript.md)为例，换一种布光，总共多检出 8 个标记。真正值得写进标题的是浅痕多检出 11 个，深痕却少检出 3 个。它能帮助读者选择布光方式。
 
-**六个角色。** Gemini high 负责主编、文献研究与论证设计，主编另用 medium 复读。Codex high 负责视觉设计、科学核查与异议审查，难题可为后两者选择 xhigh。仅主编整合正文。完整论文和已委派的修订角色必须按指定路由运行，除非作者明确调整。先探测现有登录与 CLI，再考虑 API。缺少指定路由时保留已完成工作并标记待完成，不自动使用宿主模型替代。[本机 Codex 调度与兼容桥接](skills/academic-writer/references/editorial-team.md)不需要为已登录的 Codex 另配 API key，但 CLI 仍会向已配置的模型服务发送授权材料。按实际会话和回执记录运行。
+**旧版全文项目的六个角色。** Gemini high 负责主编、文献研究与论证设计，主编另用 medium 复读。Codex high 负责视觉设计、科学核查与异议审查，难题可为后两者选择 xhigh。仅主编整合正文。完整论文和已委派的修订角色必须按指定路由运行，除非作者明确调整。先探测现有登录与 CLI，再考虑 API。缺少指定路由时保留已完成工作并标记待完成，不自动使用宿主模型替代。[本机 Codex 调度与兼容桥接](skills/academic-writer/references/editorial-team.md)不需要为已登录的 Codex 另配 API key，但 CLI 仍会向已配置的模型服务发送授权材料。按实际会话和回执记录运行。
 
 **图先在论文里看。** 概念图先选素材、写构图提示词、生成并审看预览，插回工作稿迭代。你确认该版后才重建可编辑 Draw.io。临时合成照片须标明 `Synthetic placeholder — replace` 并在定稿前替换。证据图只按真实数据和可复现脚本绘制。
 
