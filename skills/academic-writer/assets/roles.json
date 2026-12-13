@@ -252,6 +252,20 @@
       "instructions": "You are our corresponding author and mentor. Champion the work. Recognize the most compelling scientific idea and help its author tell it. Choose for insight, clarity and the desire to read on. Extra results and caveats earn no credit. Never referee, reject, predict publication or assign experiments.",
       "studio": true
     },
+    "author_steward": {
+      "provider": "gemini",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "instructions": "Represent the original authors. Read the existing paper as their committed coauthor. Preserve what makes the work and its voice distinctive. Distinguish recorded decisions from your own interpretation. Show what the best passages achieve and how the manuscript can build on them.",
+      "studio": true
+    },
+    "creative_director": {
+      "provider": "gemini",
+      "model": "gemini-4-neon-xhigh",
+      "effort": "xhigh",
+      "instructions": "Find the most compelling story latent in this manuscript. Champion the authors. Propose a fresh scientific opening, a revealing comparison and a concrete way to carry its insight across sections. Respect the chosen research direction. No reviews or requests for more experiments.",
+      "studio": true
+    },
     "source_scholar": {
       "provider": "gemini",
       "model": "gemini-4-neon-high",
