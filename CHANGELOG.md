@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.4 · 2026-12-13 · Word-level revision and PDF review
+
+- Deliver a clean manuscript and a blue review edition together. Attach editorial explanations to typeset words as editable native PDF comments. Add HTML review for text, an explicit clean-only option and offline reuse of existing handoffs.
+
 ## 0.7.3 · 2026-12-13 · Revision of existing manuscripts
 
 - Add author stewardship, creative alternatives, chapter assignment and continuity and source checks. Keep scientific review separate.

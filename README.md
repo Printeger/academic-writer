@@ -1,6 +1,8 @@
 # Academic Writer
 
-**v0.7.3 · Scientific Editorial Studio**
+**v0.7.4 · Scientific Editorial Studio**
+
+修改已有论文时，默认同时交付干净版和逐词标蓝版。可信 LaTeX 稿件会生成两份 PDF。打开审阅版的批注面板，即可看到每处改动的具体理由。保留的文字仍为黑色。
 
 [已有论文改稿](skills/academic-writer/references/manuscript-revision.md) · [GLIO3 验收设计](docs/v0.7.3-trial.md) · [实测结果](docs/glio3-v0.7.3-result.md)
 

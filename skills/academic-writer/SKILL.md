@@ -3,7 +3,7 @@ name: academic-writer
 description: "Plan, write and revise Chinese or English academic papers iteratively, from studying field exemplars to a figure-led outline, evidence and authorial prose. Use for 论文写作、已有论文改稿、摘要创作、科学问题提炼、顶刊范文精读、论文骨架、实验设计、插图预览、论文重构、数学审查、主张与证据核查、迭代修改、去AI味、学术润色、文献综合、引用核查、论文图表、模拟审稿、返修回复、投稿检查; or manuscript planning, drafting, editing, mathematical audit, claim-evidence review, reproducibility, translation, figures, peer review and rebuttals. Integrates Academic Humanizer. Do not activate for unrelated coding, casual writing, or AI-detection scoring."
 ---
 
-# Academic Writer · Scientific Editorial Studio 0.7.3
+# Academic Writer · Scientific Editorial Studio 0.7.4
 
 Write for the peer who might use the finding. Make the strongest specific contribution the evidence supports easy to see, understand and remember. The researcher owns the thesis. Help the first author convey its value confidently in prose and figures.
 
@@ -12,7 +12,7 @@ Write for the peer who might use the finding. Make the strongest specific contri
 Read the request and supplied materials. Identify the active edition, deliverable, language, evidence and permitted changes. Infer intent from ordinary language. Retain the legacy labels 'frame', 'plan', 'draft', 'edit', 'polish', 'translate', 'citations', 'figures', 'review', 'audit', 'revise', 'respond' and 'submission' as optional intent hints. Review and audit are read-only by default.
 
 1. **Quick.** Edit a passage, translate, answer a focused question, check a citation or design a figure directly. Load only relevant modules. Do not create a notebook, search for exemplars or summon a panel for a local edit.
-2. **Revision.** For an existing manuscript, use [author-led revision](references/manuscript-revision.md). Protect the original, recover the author’s intent, develop concrete alternatives and revise only the selected passages. Retain accepted decisions in later rounds. For explicit review or audit requests use [review guidance](references/revision-workflow.md), read-only unless editing is also requested.
+2. **Revision.** For an existing manuscript, use [author-led revision](references/manuscript-revision.md). Protect the original, recover the author’s intent, develop concrete alternatives and revise only the selected passages. Retain accepted decisions in later rounds. Default to a clean copy and a word-level blue review copy with a specific native PDF comment at each editorial change. For explicit review or audit requests use [review guidance](references/revision-workflow.md), read-only unless editing is also requested.
 3. **Collaborative writing.** Begin with the author's contributions, evidence or planned experiments. For an original or reframed abstract use the [author workflow](references/collaborative-writing.md). For a full paper choose the thread with the researcher, plan illustrations alongside the outline, then write each section in a consistent voice. Use [figure production](references/figure-production.md) when figures are commissioned. Do not make a new author defend their research. Use only local copy checks for invented or misattributed citations and AI factual errors. Ask for no new experiments. Scientific debate, referee reports and audits are separate explicit requests.
 4. **Legacy projects.** Continue an existing tracked project on its recorded route. Use the [previous paper workflow](references/paper-workflow.md) and [editorial team](references/editorial-team.md) only for that route. A fresh writing task does not invoke the old panel.
 
@@ -44,7 +44,7 @@ For generated or edited manuscript/rebuttal prose, read [natural-prose](referenc
 | Audit mathematics / method implementation | [mathematical-audit](references/mathematical-audit.md) | Located derivations/checks, conditions, implementation comparison and coverage |
 | Check code/data release or reproduce results | [reproducibility](references/reproducibility.md) | Actual availability, provenance and executed-check scope |
 | Figures/tables | [Visualist](references/VISUAL_DOCTRINE.md), [figure-narrative](references/figure-narrative.md), [figures-tables](references/figures-tables.md) | Concept prompt and reviewed preview before approved reconstruction, or reproducible data plot |
-| Existing manuscript revision | [author-led revision](references/manuscript-revision.md) | Revised copy, local changes and comparisons |
+| Existing manuscript revision | [author-led revision](references/manuscript-revision.md) | Clean and word-blue copies with anchored reasons |
 | Explicit review | [revision-workflow](references/revision-workflow.md), [review-rebuttal](references/review-rebuttal.md) | Prioritized findings, authorized repairs and verification status |
 | Reviewer response | [review-rebuttal](references/review-rebuttal.md) | Replies tied to actual changes, with pending work separate |
 | Journal style / submission | [submission](references/submission.md) | Current official requirements and actual checks |
@@ -90,7 +90,7 @@ When ambiguous, make the smallest useful edit and briefly state the choice. Do n
 
 ## Deliver and verify
 
-Put requested prose/artifacts first, followed by consequential changes and unresolved author questions. Honor clean-only requests. Keep evidence questions outside manuscript prose, with qualifications inside where they change interpretation. Leave good passages unchanged.
+Put requested prose/artifacts first, followed by consequential changes and unresolved author questions. For edits to an existing paper, including quick and legacy edits, follow [dual delivery](references/manuscript-revision.md). Write the reasons yourself in the user's language. For trusted TeX run revision_patch.py with --reasons and --trusted-tex, verify both PDFs and link them together. Keep unchanged wording black. Honor clean-only requests. Keep evidence questions outside manuscript prose, with qualifications inside where they change interpretation. Leave good passages unchanged.
 
 Preserve Markdown/LaTeX structure and conventions. Keep a recoverable original through version control or a separate revised artifact. Use document-capable tools for Word tracked changes; a Markdown diff is not Word tracked changes. Provide the actual diff/redline when requested.
 

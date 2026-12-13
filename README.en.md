@@ -1,6 +1,8 @@
 # Academic Writer
 
-**v0.7.3 · Scientific Editorial Studio**
+**v0.7.4 · Scientific Editorial Studio**
+
+Revisions now include clean and word-level blue editions by default. For trusted LaTeX, the second PDF includes editable comments explaining each change in place. Retained words stay black.
 
 [Revise an existing manuscript](skills/academic-writer/references/manuscript-revision.md) · [GLIO3 trial](docs/v0.7.3-trial.md) · [Results](docs/glio3-v0.7.3-result.md)
 
