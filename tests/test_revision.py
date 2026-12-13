@@ -100,6 +100,12 @@ class Revision(unittest.TestCase):
         self.assertEqual((self.out/"manuscript/results.tex").read_text(),
                          "Intro.\nMethod B took 3 ms.\nMethod A took 8 ms.\nClosing.\n")
 
+    def test_continuity_window_never_reintroduces_excluded_text(self):
+        self.spec["read"]["results.tex"]=[2,3]
+        self.spec["targets"].pop("first")
+        context = revise.boundaries(revise.freeze(self.src,self.spec),self.spec)
+        self.assertEqual(context["last"],dict(before="Method B took 3 ms.",after=""))
+
     def test_cli_offline_inputs_and_local_handoff(self):
         import subprocess
         spec, note, edits, run = [self.root/name for name in ("scope.json","note","edits.json","private")]

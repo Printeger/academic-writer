@@ -107,6 +107,19 @@ def proposals(text, expected):
     return result
 
 
+def boundaries(paper, spec, span=4):
+    """Neighbors from the authorized reading range only, in original coordinates."""
+    result = {}
+    for key, target in paper["targets"].items():
+        name = target["file"]
+        offset = (spec["read"][name] or [1])[0]
+        lines = paper["manuscript"][name].splitlines()
+        lo, hi = target["start"]-offset, target["end"]-offset+1
+        result[key] = dict(before="\n".join(lines[max(0,lo-span):lo]),
+                           after="\n".join(lines[hi:hi+span]))
+    return result
+
+
 def continue_revision(run, paper, intent, ideas, args):
     art = args.visual_note.read_text(encoding="utf8") if args.visual_note else ""
     targets = paper["targets"]
@@ -148,8 +161,13 @@ def continue_revision(run, paper, intent, ideas, args):
         return
     from revision_patch import resolve_edits
     text = resolve_edits(paper, drafts, load(args.edits) if args.edits else {})
-    packet = dict(original=targets, revised=text, manuscript=paper["manuscript"])
+
     def inspect(role):
+        packet = dict(original=targets, revised=text, moves=paper.get("moves", {}))
+        if role == "corresponding_author":
+            packet.update(plan=plan, original_neighbors=boundaries(paper, load(args.spec)))
+        else:
+            packet["manuscript"] = paper["manuscript"]
         task = ("Read the revised passages together as a corresponding author. Locate only concrete "
                 "transitions, redundancies or conflicting terminology across boundaries. Offer exact "
                 "replacement wording or state none. No scientific verdict." if role == "corresponding_author"
@@ -175,7 +193,9 @@ def preview(paper, args):
         ("plan", ["corresponding_author"], ["paper", "memo", "ideas", "visual_note"]),
         ("write", writers, ["goal", "decisions", "manuscript", "assigned targets",
                             "memo", "plan", "visual_note"]),
-        ("finish", ["corresponding_author", "source_scholar"],
+        ("finish", ["corresponding_author"],
+         ["targets", "plan", "original neighbors", "revised passages including edits"]),
+        ("finish", ["source_scholar"],
          ["manuscript", "targets", "revised passages including edits"]),
     ]
     result = {"dispatch":False, "paper":paper, "recipients":[]}
@@ -188,7 +208,7 @@ def preview(paper, args):
             result["visual_note"] = args.visual_note.read_text(encoding="utf8") if args.visual_note else ""
         if stage == "finish":
             result["edits"] = load(args.edits) if args.edits else {}
-        if stage == args.until:
+        if stage == args.until and stage != "finish":
             break
     return result
 
