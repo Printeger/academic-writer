@@ -1,6 +1,14 @@
 # Academic Writer
 
-**v0.7.4 · Scientific Editorial Studio**
+**v0.8.0 · Scientific Editorial Studio**
+
+[Coauthor readings](skills/academic-writer/references/coauthor-review.md) · [GLIO3 trial](docs/v0.8.0-trial.md)
+
+Start with a completed draft. Seven perspectives independently read the draft before the corresponding author synthesizes their advice. Inspect native colored comments on a PDF copy or filter the offline companion by reviewer. Review alone leaves the manuscript untouched. Connect adopted IDs to edits and reread affected passages. Local polishing stays direct.
+
+PDF markup uses PyMuPDF. Live readings use the authorized AGY CLI. Local comments and offline replay are supported.
+
+## 0.7.4 · Revision marking
 
 Revisions now include clean and word-level blue editions by default. For trusted LaTeX, the second PDF includes editable comments explaining each change in place. Retained words stay black.
 

@@ -1,6 +1,6 @@
 # Review and revise in verifiable stages
 
-Use for explicitly requested scientific reviews, their follow-up repairs and submission preparation. For ordinary manuscript improvements and continuing writing rounds use [author-led revision](manuscript-revision.md). Keep a local language edit local. Reuse the manuscript's existing decisions and issue record rather than create parallel plans.
+Use [coauthor review](coauthor-review.md) for full-draft readings and annotated comments. Use this document for explicitly requested scientific reviews, their follow-up repairs and submission preparation. For ordinary manuscript improvements and continuing writing rounds use [author-led revision](manuscript-revision.md). Keep a local language edit local. Reuse the manuscript's existing decisions and issue record rather than create parallel plans.
 
 ## Select the route from the request
 

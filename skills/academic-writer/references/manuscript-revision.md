@@ -1,10 +1,10 @@
-# Revising an existing paper · 0.7.4
+# Revising an existing paper · 0.8.0
 
 Read the paper as its coauthor. Identify the strongest idea already in it and which passages let readers discover that idea. Retain good sentences. Show the proposed writing itself. The researcher chooses the research direction and scope. Keep scientific audits, extra experiments and referee panels out of writing assignments.
 
 ## Decide what the reader needs
 
-- For a sentence, a local polish or a specific short repair, edit directly. Preserve the requested scope. For an explicitly requested critique, use [review](revision-workflow.md) read-only, then apply authorized revisions if requested.
+- For a sentence, a local polish or a specific short repair, edit directly. Preserve the requested scope. For a complete draft or substantive review, use [coauthor review](coauthor-review.md) first. Combine adopted IDs with the edits using review_actions.py. Use [scientific review](revision-workflow.md) for explicit audits.
 - For a substantive revision, start with the current edition, including figures and captions. Check for an original and later variants. Preserve any user edits. Recover prior [author decisions](project-context.md) from the latest edition. Distinguish an inferred preference from an instruction.
 - Use the original title, abstract, contribution list and opening of each section to reconstruct the argument. Locate where the reader first needs an explanation, comparison or picture. Pick an explicit set of edit targets and some anchors worth preserving. For new results, follow dependencies across abstract, methods, results, captions and conclusions. Keep other sections intact. For a reviewer response also use [response guidance](review-rebuttal.md).
 - With the user's authorization for the selected material and models, use [revise.py](../scripts/revise.py) for collaborative chapter or paper work. Otherwise work locally within scope and distinguish your work from a routed team. Keep the input, briefs, records and changes private. Never mix an existing project's legacy review workflow into this route.

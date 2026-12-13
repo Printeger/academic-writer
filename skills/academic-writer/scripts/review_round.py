@@ -111,6 +111,40 @@ def read_pages(source):
         return {p.number+1:p.get_text().strip() for p in pdf}
 
 
+def import_local(source, folder, data, language):
+    """Local readings can use the viewer without implying an independent session."""
+    pages = read_pages(source)
+    if not data or not set(data)<=set(ROLES):
+        raise ValueError("Use existing reviewer keys")
+    record = dict(source=illustrate.checksum(source),pages=len(pages),language=language,
+                  first="本地导入意见 · 未执行独立模型调用",reviews=[],comments=[],origin="local",
+                  no_text=[i for i,t in pages.items() if not t])
+    for k,entry in data.items():
+        assigned = entry["pages"]
+        if not assigned or any(type(i) is not int or i not in pages for i in assigned):
+            raise ValueError("Invalid local reading range")
+        validate(entry,assigned,k=="V")
+        role,name,color,_ = ROLES[k]
+        record["reviews"].append(dict(job=k,role=role,name=name+"（本地）",color=color,
+                                      pages=assigned,summary=entry["summary"]))
+        for i,comment in enumerate(entry["comments"],1):
+            record["comments"].append(dict(comment,id=f"{k}-{i:02}",job=k))
+    folder.mkdir(parents=True,mode=0o700)
+    save(folder/"round.json",record)
+    return dict(origin="local",sessions=0,comments=len(record["comments"]))
+
+
+def render_pages(source, dest, assigned):
+    import pymupdf
+    paths = []
+    with pymupdf.open(source) as pdf:
+        for i in assigned:
+            path = Path(dest)/f"page-{i}.png"
+            pdf[i-1].get_pixmap(matrix=pymupdf.Matrix(2,2),annots=False).save(path)
+            paths.append(path)
+    return paths
+
+
 def review(source, folder, *, authorized=False, replay=False, language="简体中文",
            skim=None, workers=3, batch=4):
     source, folder = Path(source), Path(folder)
@@ -141,13 +175,8 @@ def review(source, folder, *, authorized=False, replay=False, language="简体�
         role = ROLES[key][0]
         task = directions(key, language)
         if key == "V":
-            import pymupdf
-            with tempfile.TemporaryDirectory() as tmp, pymupdf.open(source) as pdf:
-                paths = []
-                for i in assigned:
-                    path = Path(tmp)/f"page-{i}.png"
-                    pdf[i-1].get_pixmap(matrix=pymupdf.Matrix(2,2),annots=False).save(path)
-                    paths.append(path)
+            with tempfile.TemporaryDirectory() as tmp:
+                paths = render_pages(source,tmp,assigned)
                 prompt = ("Open EACH listed PNG with view_file and inspect its actual pixels. "
                           "Only read these files. No shell, writing, browsing, delegation or other "
                           "workflows. The number in each filename is its PDF page. Files: "
@@ -208,7 +237,17 @@ if __name__ == "__main__":
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--authorized",action="store_true")
     mode.add_argument("--replay",action="store_true")
+    mode.add_argument("--local",type=Path,help="Import a JSON map of human or local readings, without dispatch")
+    p.add_argument("--preview-images",type=Path,help="Render the exact review images in a fresh local directory")
     a = p.parse_args()
+    if a.preview_images:
+        if a.authorized or a.replay or a.local:
+            p.error("Use --preview-images during offline preview only")
+        a.preview_images.mkdir(parents=True,mode=0o700)
+        render_pages(a.pdf,a.preview_images,read_pages(a.pdf))
+    if a.local:
+        print(encode(import_local(a.pdf,a.folder,load(a.local),a.language)))
+        raise SystemExit
     print(encode(review(a.pdf,a.folder,authorized=a.authorized,replay=a.replay,language=a.language,
                         skim=a.skim.read_text(encoding="utf8") if a.skim else None,
                         workers=a.workers,batch=a.batch)))

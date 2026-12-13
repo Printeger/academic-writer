@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 · 2026-12-13 · Collaborative manuscript review
+
+- Add independent first impressions, six specialist perspectives, rendered page inspection, editable color-coded PDF comments, offline filtering, editorial synthesis, scoped chapter writing and targeted rechecks. Support local imports and resumable role records.
+
 ## 0.7.4 · 2026-12-13 · Word-level revision and PDF review
 
 - Deliver a clean manuscript and a blue review edition together. Attach editorial explanations to typeset words as editable native PDF comments. Add HTML review for text, an explicit clean-only option and offline reuse of existing handoffs.

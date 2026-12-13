@@ -9,8 +9,8 @@ from unittest.mock import patch
 SKILL = Path(os.getenv("ACADEMIC_WRITER_SKILL_DIR",Path(__file__).resolve().parents[1]/"skills/academic-writer"))
 sys.path.insert(0,str(SKILL/"scripts"))
 from author_calls import load
-from review_round import review, validate, ROLES, parse
-from review_actions import plan,revise,assignments,check
+from review_round import review, validate, ROLES, import_local, render_pages
+from review_actions import plan,revise,assignments,check,chair,draft,verify_numbers
 from illustrate import checksum
 
 HAS_PDF = importlib.util.find_spec("pymupdf") is not None
@@ -25,6 +25,17 @@ def comment(id="A-01",quote="This example",page=1):
 
 
 class Decisions(unittest.TestCase):
+    def test_deleted_metric_between_source_lines(self):
+        target = dict(action="REFINE",original="ranged from 0.99 to 3.78 m online and from 0.80 to")
+        paper = dict(targets=dict(abstract=target))
+        edits = dict(abstract="ranged from 0.99 to")
+        with self.assertRaisesRegex(ValueError,"3.78"):
+            verify_numbers(paper,edits,{})
+        verify_numbers(paper,edits,dict(abstract={"0.80":"move comparison","3.78":"move comparison"}))
+        with self.assertRaises(ValueError):
+            verify_numbers(paper,edits,dict(abstract={"0.80":"missing other value"}))
+        verify_numbers(paper,dict(abstract=target["original"]),{})
+
     def test_require_concrete_action(self):
         validate(dict(summary="ok",comments=[comment()]),[1],False)
         for item in (comment(page=2),dict(comment(),kind="reject"),dict(comment(),suggest=""),
@@ -55,7 +66,7 @@ class Decisions(unittest.TestCase):
             folder = root.parent/"output"
             revise(record,root,spec,dict(one="Better sentence."),choices,folder)
             self.assertIn("A-01", (folder/"review.html").read_text())
-            self.assertEqual(list(check(record,folder,None)["text"]),["A"])
+            self.assertEqual(list(check(record,folder,None)["assignments"]),["A"])
             (folder/"manuscript/a.md").write_text("later change")
             with self.assertRaisesRegex(ValueError,"Changed source"):
                 assignments(record,folder)
@@ -93,6 +104,36 @@ class Paper(unittest.TestCase):
                 review(self.doc,self.dest,replay=True)
             self.assertFalse(self.dest.exists())
 
+    def test_local_identity_and_preview_pixels(self):
+        local = dict(W=dict(summary="Keep voice",pages=[1],comments=[comment()]))
+        with patch("review_round.ReviewSessions.call",side_effect=AssertionError):
+            self.assertEqual(import_local(self.doc,self.dest,local,"English")["sessions"],0)
+            record = load(self.dest/"round.json")
+            self.assertNotIn("independent readings",chair(record,None)["task"])
+            self.assertEqual(record["comments"][0]["id"],"W-01")
+            self.assertIn("本地",record["reviews"][0]["name"])
+            images = render_pages(self.doc,self.root,[2])
+            self.assertEqual(images[0].name,"page-2.png")
+            self.assertEqual(pdf.Pixmap(str(images[0])).width,1684)
+
+    def test_visual_recheck_needs_actual_revised_page(self):
+        root = self.root/"src"
+        root.mkdir()
+        (root/"a.md").write_text("Before")
+        spec = dict(read={"a.md":[]},goal="clarify",targets={"one":["a.md",1,1,"narrative_author","REFINE"]})
+        self.record.update(comments=[comment("V-01")],language="English")
+        choices = {"V-01":dict(decision="accept",reason="label",targets=["one"])}
+        preview = draft(self.record,root,spec,choices,None)
+        self.assertEqual(preview["writers"],["narrative_author"])
+        revise(self.record,root,spec,dict(one="After"),choices,self.dest)
+        self.assertEqual(len(check(self.record,self.dest,None)["visual_manual"]),1)
+        (self.dest/"clean.pdf").write_bytes(self.doc.read_bytes())
+        with self.assertRaisesRegex(ValueError,"valid revised pages"):
+            check(self.record,self.dest,None,{"V":[4]})
+        job = check(self.record,self.dest,None,{"V":[2]})
+        self.assertEqual(job["assignments"]["V"]["revised_pages"],["page-2.png"])
+        self.assertEqual(job["visual_manual"],[])
+
     def test_ambiguous_or_missing_and_repaired(self):
         self.record.update(comments=[comment(quote="Repeated word"),comment("R-01","absent")])
         self.assertEqual(publish(self.doc,self.record,self.dest),(0,2))
@@ -113,6 +154,9 @@ class Paper(unittest.TestCase):
             self.assertEqual(notes[0].info["content"],"Existing")
             self.assertEqual(len(set(tuple(a.colors["stroke"]) for a in notes[1:])),7)
             self.assertEqual(notes[2].type[1],"Underline")
+            self.assertEqual(notes[3].type[1],"Text")
+            self.assertIn("This example",notes[3].info["content"])
+            self.assertFalse(notes[3].rect.intersects(notes[4].rect))
         self.assertNotIn("前提 <script>",(self.dest/"review.html").read_text())
 
     def test_multi_page_and_no_text_region(self):

@@ -120,18 +120,8 @@ def boundaries(paper, spec, span=4):
     return result
 
 
-def continue_revision(run, paper, intent, ideas, args):
-    art = args.visual_note.read_text(encoding="utf8") if args.visual_note else ""
+def draft_sections(run, paper, plan, intent="", art=""):
     targets = paper["targets"]
-    task = ("Lead a revision. Pick a coherent through-line. Honor the author's actions and "
-            "protected passages. Decide concretely how each requested edit should work or suggest "
-            "KEEP if already strong. No study evaluation. Give one instruction per target, naming "
-            "each ID. Handle transitions, technical scope and voice. At most 350 words in English.")
-    plan = run.call("plan", "corresponding_author", encode(dict(
-        task=task, steward=intent, alternatives=ideas, visualist=art, **paper)))
-    bind(run, "plan", dict(intent=intent, ideas=ideas, plan=plan, visualist=art))
-    if args.until == "plan":
-        return
     groups = defaultdict(dict)
     for key, row in targets.items():
         if row["action"] not in ("KEEP", "MOVE"):
@@ -157,6 +147,22 @@ def continue_revision(run, paper, intent, ideas, args):
 
     drafts = {k:v for group in parallel(list(groups), draft).values() for k,v in group.items()}
     bind(run, "drafts", drafts)
+    return drafts
+
+
+def continue_revision(run, paper, intent, ideas, args):
+    art = args.visual_note.read_text(encoding="utf8") if args.visual_note else ""
+    targets = paper["targets"]
+    task = ("Lead a revision. Pick a coherent through-line. Honor the author's actions and "
+            "protected passages. Decide concretely how each requested edit should work or suggest "
+            "KEEP if already strong. No study evaluation. Give one instruction per target, naming "
+            "each ID. Handle transitions, technical scope and voice. At most 350 words in English.")
+    plan = run.call("plan", "corresponding_author", encode(dict(
+        task=task, steward=intent, alternatives=ideas, visualist=art, **paper)))
+    bind(run, "plan", dict(intent=intent, ideas=ideas, plan=plan, visualist=art))
+    if args.until == "plan":
+        return
+    drafts = draft_sections(run,paper,plan,intent,art)
     if args.until == "write":
         return
     from revision_patch import resolve_edits

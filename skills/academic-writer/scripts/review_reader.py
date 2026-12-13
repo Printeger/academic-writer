@@ -78,6 +78,8 @@ def render(source, record, items, pending, output):
             cards = []
             for n,r in enumerate(rows):
                 key = f'p{page.number+1}n{n}'
+                if not re.fullmatch("[A-Z][0-9]*-[0-9]+",r["id"]):
+                    raise ValueError("Invalid review ID")
                 attr = f'data-role="{r["id"][0]}" style="--c:#{r["color"]};'
                 for x,y,u,v in r.get("display",[]):
                     w,h = page.rect.width/100,page.rect.height/100
